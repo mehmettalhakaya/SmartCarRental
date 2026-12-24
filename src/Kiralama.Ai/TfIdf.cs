@@ -20,6 +20,7 @@ internal sealed class TfIdf
         foreach (Match eslesme in Regex.Matches(metin.ToLower(Turkce), @"[\p{L}\d]+"))
         {
             string kelime = eslesme.Value;
+            if (kelime.StartsWith("rezervasyon", StringComparison.Ordinal)) continue;
             if (kelime.Length < 3 || kelime is "nasıl" or "istiyorum" or "bir" or "için") continue;
             yield return "w:" + kelime;
             // Ekleri değişen sözcüklerin ortak gövdesini de karşılaştır.
