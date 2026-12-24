@@ -1,4 +1,4 @@
-﻿namespace Kiralama.Win {
+namespace Kiralama.Win {
     partial class KullaniciFormu {
         /// <summary>
         ///  Required designer variable.
@@ -72,7 +72,7 @@
             // 
             fluentFormDefaultManager1.Form = this;
             // 
-            // FluentDesignForm1
+            // KullaniciFormu
             // 
             AutoScaleDimensions = new SizeF(9F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -82,9 +82,9 @@
             Controls.Add(accordionControl1);
             Controls.Add(fluentDesignFormControl1);
             FluentDesignFormControl = fluentDesignFormControl1;
-            Name = "FluentDesignForm1";
+            Name = "KullaniciFormu";
             NavigationControl = accordionControl1;
-            Text = "FluentDesignForm1";
+            Text = "KullaniciFormu";
             ((System.ComponentModel.ISupportInitialize)accordionControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).EndInit();
