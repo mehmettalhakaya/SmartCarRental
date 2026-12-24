@@ -13,4 +13,9 @@
     <ProjectReference Include="../Kiralama.Ai/Kiralama.Ai.csproj" />
     <ProjectReference Include="../Kiralama.Data/Kiralama.Data.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="GirisFormu.cs" SubType="Form" />
+    <Compile Update="GirisFormu.Designer.cs" DependentUpon="GirisFormu.cs" />
+    <EmbeddedResource Update="GirisFormu.resx" DependentUpon="GirisFormu.cs" />
+  </ItemGroup>
 </Project>
