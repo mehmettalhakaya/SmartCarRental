@@ -212,7 +212,7 @@ namespace Kiralama.Win {
             this.lciPasswordTextEdit.Name = "lciPasswordTextEdit";
             this.lciPasswordTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
             this.lciPasswordTextEdit.Size = new System.Drawing.Size(400, 66);
-            this.lciPasswordTextEdit.Text = "Password";
+            this.lciPasswordTextEdit.Text = "Şifre";
             this.lciPasswordTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
             this.lciPasswordTextEdit.TextSize = new System.Drawing.Size(67, 17);
             // 
