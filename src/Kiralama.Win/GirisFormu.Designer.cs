@@ -305,7 +305,7 @@ namespace Kiralama.Win {
             this.headerTextLabel.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.headerTextLabel.Size = new System.Drawing.Size(442, 30);
             this.headerTextLabel.TabIndex = 3;
-            this.headerTextLabel.Text = "Log In";
+            this.headerTextLabel.Text = "Akıllı Araç Kiralama";
             // 
             // closeButton
             // 
