@@ -23,4 +23,9 @@
     <Compile Update="KullaniciFormu.Designer.cs" DependentUpon="KullaniciFormu.cs" />
     <EmbeddedResource Update="KullaniciFormu.resx" DependentUpon="KullaniciFormu.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="YoneticiFormu.cs" SubType="Form" />
+    <Compile Update="YoneticiFormu.Designer.cs" DependentUpon="YoneticiFormu.cs" />
+    <EmbeddedResource Update="YoneticiFormu.resx" DependentUpon="YoneticiFormu.cs" />
+  </ItemGroup>
 </Project>
