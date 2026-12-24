@@ -84,7 +84,7 @@ namespace Kiralama.Win {
             FluentDesignFormControl = fluentDesignFormControl1;
             Name = "KullaniciFormu";
             NavigationControl = accordionControl1;
-            Text = "KullaniciFormu";
+            Text = "Akıllı Araç Kiralama · Kullanıcı";
             ((System.ComponentModel.ISupportInitialize)accordionControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).EndInit();
