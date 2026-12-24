@@ -155,9 +155,7 @@ namespace Kiralama.Win {
             this.userNameTextEdit.MinimumSize = new System.Drawing.Size(0, 30);
             this.userNameTextEdit.Name = "userNameTextEdit";
             this.userNameTextEdit.Properties.Items.AddRange(new object[] {
-            "Admin",
-            "Viewer",
-            "Editor"});
+            });
             this.userNameTextEdit.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
             this.userNameTextEdit.Properties.ValidateOnEnterKey = false;
             this.userNameTextEdit.Size = new System.Drawing.Size(396, 30);
