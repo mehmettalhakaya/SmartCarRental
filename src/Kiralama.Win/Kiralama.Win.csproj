@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.5" />
+    <ProjectReference Include="../Kiralama.Core/Kiralama.Core.csproj" />
+    <ProjectReference Include="../Kiralama.Ai/Kiralama.Ai.csproj" />
+    <ProjectReference Include="../Kiralama.Data/Kiralama.Data.csproj" />
+  </ItemGroup>
+</Project>
