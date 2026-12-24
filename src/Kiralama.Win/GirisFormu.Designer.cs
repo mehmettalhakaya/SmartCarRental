@@ -29,7 +29,7 @@ namespace Kiralama.Win {
             this.dataLayoutControl1 = new DevExpress.XtraDataLayout.DataLayoutControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.rememberMeCheckEdit = new DevExpress.XtraEditors.CheckEdit();
+            this.sifremiUnuttum = new DevExpress.XtraEditors.CheckEdit();
             this.sbLogin = new DevExpress.XtraEditors.SimpleButton();
             this.userNameTextEdit = new DevExpress.XtraEditors.MRUEdit();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -49,7 +49,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)(this.passwordTextEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataLayoutControl1)).BeginInit();
             this.dataLayoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.rememberMeCheckEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sifremiUnuttum.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.userNameTextEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciSbLogin)).BeginInit();
@@ -84,7 +84,7 @@ namespace Kiralama.Win {
             this.dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
             this.dataLayoutControl1.Controls.Add(this.labelControl2);
             this.dataLayoutControl1.Controls.Add(this.labelControl1);
-            this.dataLayoutControl1.Controls.Add(this.rememberMeCheckEdit);
+            this.dataLayoutControl1.Controls.Add(this.sifremiUnuttum);
             this.dataLayoutControl1.Controls.Add(this.sbLogin);
             this.dataLayoutControl1.Controls.Add(this.passwordTextEdit);
             this.dataLayoutControl1.Controls.Add(this.userNameTextEdit);
@@ -125,14 +125,14 @@ namespace Kiralama.Win {
             this.labelControl1.TabIndex = 19;
             this.labelControl1.Text = "mtkaya.me hesabınızla giriş yapın";
             // 
-            // rememberMeCheckEdit
+            // sifremiUnuttum
             // 
-            this.rememberMeCheckEdit.Location = new System.Drawing.Point(40, 177);
-            this.rememberMeCheckEdit.Name = "rememberMeCheckEdit";
-            this.rememberMeCheckEdit.Properties.Caption = "Remember me";
-            this.rememberMeCheckEdit.Size = new System.Drawing.Size(396, 21);
-            this.rememberMeCheckEdit.StyleController = this.dataLayoutControl1;
-            this.rememberMeCheckEdit.TabIndex = 18;
+            this.sifremiUnuttum.Location = new System.Drawing.Point(40, 177);
+            this.sifremiUnuttum.Name = "sifremiUnuttum";
+            this.sifremiUnuttum.Properties.Caption = "Remember me";
+            this.sifremiUnuttum.Size = new System.Drawing.Size(396, 21);
+            this.sifremiUnuttum.StyleController = this.dataLayoutControl1;
+            this.sifremiUnuttum.TabIndex = 18;
             // 
             // sbLogin
             // 
@@ -218,7 +218,7 @@ namespace Kiralama.Win {
             // 
             // lciRememberMeCheckEdit
             // 
-            this.lciRememberMeCheckEdit.Control = this.rememberMeCheckEdit;
+            this.lciRememberMeCheckEdit.Control = this.sifremiUnuttum;
             this.lciRememberMeCheckEdit.Location = new System.Drawing.Point(0, 165);
             this.lciRememberMeCheckEdit.Name = "lciRememberMeCheckEdit";
             this.lciRememberMeCheckEdit.Size = new System.Drawing.Size(400, 25);
@@ -340,7 +340,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)(this.passwordTextEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataLayoutControl1)).EndInit();
             this.dataLayoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.rememberMeCheckEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sifremiUnuttum.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.userNameTextEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciSbLogin)).EndInit();
@@ -374,7 +374,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraEditors.SidePanel headerPanel;
         private DevExpress.XtraEditors.LabelControl headerTextLabel;
         private DevExpress.XtraEditors.SimpleButton closeButton;
-        private DevExpress.XtraEditors.CheckEdit rememberMeCheckEdit;
+        private DevExpress.XtraEditors.CheckEdit sifremiUnuttum;
         private DevExpress.XtraLayout.LayoutControlItem lciRememberMeCheckEdit;
         private DevExpress.XtraLayout.LayoutControlItem lciUserNameTextEdit;
         private DevExpress.XtraEditors.LabelControl labelControl1;
