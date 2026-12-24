@@ -145,7 +145,7 @@ namespace Kiralama.Win {
             this.sbLogin.Size = new System.Drawing.Size(85, 30);
             this.sbLogin.StyleController = this.dataLayoutControl1;
             this.sbLogin.TabIndex = 16;
-            this.sbLogin.Text = "Log In";
+            this.sbLogin.Text = "Giriş yap";
             // 
             // userNameTextEdit
             // 
