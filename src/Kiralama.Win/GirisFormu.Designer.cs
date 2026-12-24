@@ -234,7 +234,7 @@ namespace Kiralama.Win {
             this.lciUserNameTextEdit.Name = "lciUserNameTextEdit";
             this.lciUserNameTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
             this.lciUserNameTextEdit.Size = new System.Drawing.Size(400, 66);
-            this.lciUserNameTextEdit.Text = "User Name";
+            this.lciUserNameTextEdit.Text = "Kullanıcı adı veya e-posta";
             this.lciUserNameTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
             this.lciUserNameTextEdit.TextSize = new System.Drawing.Size(67, 17);
             // 
