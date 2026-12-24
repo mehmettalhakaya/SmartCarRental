@@ -129,7 +129,7 @@ namespace Kiralama.Win {
             // 
             this.sifremiUnuttum.Location = new System.Drawing.Point(40, 177);
             this.sifremiUnuttum.Name = "sifremiUnuttum";
-            this.sifremiUnuttum.Properties.Caption = "Remember me";
+            this.sifremiUnuttum.Properties.Caption = "Şifremi unuttum";
             this.sifremiUnuttum.Size = new System.Drawing.Size(396, 21);
             this.sifremiUnuttum.StyleController = this.dataLayoutControl1;
             this.sifremiUnuttum.TabIndex = 18;
