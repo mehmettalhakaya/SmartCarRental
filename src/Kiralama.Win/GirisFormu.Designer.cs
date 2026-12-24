@@ -123,7 +123,7 @@ namespace Kiralama.Win {
             this.labelControl1.Size = new System.Drawing.Size(396, 17);
             this.labelControl1.StyleController = this.dataLayoutControl1;
             this.labelControl1.TabIndex = 19;
-            this.labelControl1.Text = "Enter user name and password to proceed.";
+            this.labelControl1.Text = "mtkaya.me hesabınızla giriş yapın";
             // 
             // rememberMeCheckEdit
             // 
