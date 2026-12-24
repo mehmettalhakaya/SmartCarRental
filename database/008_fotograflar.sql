@@ -1,0 +1,9 @@
+USE arac_kiralama;
+CREATE TABLE IF NOT EXISTS hasar_fotograflari (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kaza_id BIGINT UNSIGNED NOT NULL,
+  tur ENUM('image/jpeg','image/png') NOT NULL,
+  icerik MEDIUMBLOB NOT NULL,
+  FOREIGN KEY (kaza_id) REFERENCES kazalar(id),
+  CHECK (OCTET_LENGTH(icerik) BETWEEN 1 AND 5242880)
+) ENGINE=InnoDB;
