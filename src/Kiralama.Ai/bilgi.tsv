@@ -1,0 +1,6 @@
+musaitlik	Teslim alma ve iade tarihlerini seçin. Araç, seçilen aralıkta iptal edilmemiş bir rezervasyonla çakışıyorsa gösterilmez. İade günü yeni kiralamanın başlangıcı olabilir.
+ucret	Günlük bedel, iade ve başlangıç günleri arasındaki farkla çarpılır. Seçilen her ek hizmetin bedeli toplam ücrete bir kez eklenir. Fiyatlar rezervasyon anında saklanır.
+iptal	Kendi rezervasyonlarınızdan ilgili kaydı seçerek iptal işlemini başlatabilirsiniz. İptal edilen rezervasyon tarihlerde yer tutmaz. İptal geçmişini korumak için kayıt silinmez.
+hasar	Kaza veya hasarı ilgili kiralama kaydına bağlayın. Olay zamanı ve açıklama girin. Her hasar fotoğrafı JPEG veya PNG biçiminde, en fazla 5 MiB olmalıdır.
+hizmet	Rezervasyon sırasında ek hizmetleri seçin. Bir hizmet aynı rezervasyona yalnızca bir kez eklenebilir. Seçimi tamamlamadan önce hizmet bedelini kontrol edin.
+sifre	Giriş formunda Şifremi unuttum seçeneğini işaretleyin. Kullanıcı adı veya e-posta girip Bağlantı al düğmesine basın. Kayıtlı hesap için sitenin gönderdiği e-postayı izleyin.
