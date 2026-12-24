@@ -1,0 +1,7 @@
+USE arac_kiralama;
+CREATE TABLE IF NOT EXISTS ek_hizmetler (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ad VARCHAR(100) NOT NULL UNIQUE,
+  bedel DECIMAL(12,2) NOT NULL,
+  CHECK (bedel >= 0 AND TRIM(ad) <> '')
+) ENGINE=InnoDB;
