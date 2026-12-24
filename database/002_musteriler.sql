@@ -1,0 +1,7 @@
+USE arac_kiralama;
+CREATE TABLE IF NOT EXISTS musteriler (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  site_kullanici_id INT NOT NULL UNIQUE,
+  olusturuldu TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CHECK (site_kullanici_id > 0)
+) ENGINE=InnoDB;
