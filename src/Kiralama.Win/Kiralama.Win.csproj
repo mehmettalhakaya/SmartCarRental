@@ -18,4 +18,9 @@
     <Compile Update="GirisFormu.Designer.cs" DependentUpon="GirisFormu.cs" />
     <EmbeddedResource Update="GirisFormu.resx" DependentUpon="GirisFormu.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="KullaniciFormu.cs" SubType="Form" />
+    <Compile Update="KullaniciFormu.Designer.cs" DependentUpon="KullaniciFormu.cs" />
+    <EmbeddedResource Update="KullaniciFormu.resx" DependentUpon="KullaniciFormu.cs" />
+  </ItemGroup>
 </Project>
