@@ -1,0 +1,42 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace Kiralama.Ai;
+
+internal sealed class TfIdf
+{
+    private readonly Dictionary<string, double> idf;
+    private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
+
+    public TfIdf(IReadOnlyCollection<string> metinler)
+    {
+        idf = metinler.SelectMany(m => Terimler(m).Distinct())
+            .GroupBy(t => t).ToDictionary(g => g.Key,
+                g => 1 + Math.Log((metinler.Count + 1d) / (g.Count() + 1d)));
+    }
+
+    private static IEnumerable<string> Terimler(string metin)
+    {
+        foreach (Match eslesme in Regex.Matches(metin.ToLower(Turkce), @"[\p{L}\d]+"))
+        {
+            string kelime = eslesme.Value;
+            if (kelime.Length < 3 || kelime is "nasıl" or "istiyorum" or "bir" or "için") continue;
+            yield return "w:" + kelime;
+            // Ekleri değişen sözcüklerin ortak gövdesini de karşılaştır.
+            for (int i = 0; i + 3 <= kelime.Length; i++)
+                yield return "g:" + kelime.Substring(i, 3);
+        }
+    }
+
+    public Dictionary<string, double> Donustur(string metin) =>
+        Birim(Terimler(metin).Where(idf.ContainsKey).GroupBy(t => t)
+            .ToDictionary(g => g.Key, g => (1 + Math.Log(g.Count())) * idf[g.Key]));
+
+    internal static Dictionary<string, double> Birim(Dictionary<string, double> vektor)
+    {
+        double uzunluk = Math.Sqrt(vektor.Values.Sum(v => v * v));
+        if (uzunluk > 0)
+            foreach (var t in vektor.Keys) vektor[t] /= uzunluk;
+        return vektor;
+    }
+}
