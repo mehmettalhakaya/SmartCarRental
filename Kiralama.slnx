@@ -5,4 +5,7 @@
     <Project Path="src/Kiralama.Data/Kiralama.Data.csproj" />
     <Project Path="src/Kiralama.Win/Kiralama.Win.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kiralama.Tests/Kiralama.Tests.csproj" />
+  </Folder>
 </Solution>
