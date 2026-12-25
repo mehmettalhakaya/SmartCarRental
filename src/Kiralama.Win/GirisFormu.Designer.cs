@@ -341,6 +341,9 @@ namespace Kiralama.Win {
             layoutControlItem3.Control = mruEdit1;
             layoutControlItem3.Location = new Point(0, 91);
             layoutControlItem3.Name = "layoutControlItem3";
+            layoutControlItem3.Text = "E-posta";
+            layoutControlItem3.TextLocation = DevExpress.Utils.Locations.Top;
+            layoutControlItem3.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
             layoutControlItem3.Size = new Size(470, 34);
             layoutControlItem3.TextSize = new Size(144, 13);
             // 
