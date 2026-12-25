@@ -30,6 +30,8 @@ namespace Kiralama.Win {
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
+            profilAyarlari1 = new ProfilAyarlari();
+            fluentDesignFormContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).BeginInit();
@@ -37,6 +39,7 @@ namespace Kiralama.Win {
             // 
             // fluentDesignFormContainer1
             // 
+            fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
             fluentDesignFormContainer1.Location = new Point(173, 31);
             fluentDesignFormContainer1.Margin = new Padding(2, 2, 2, 2);
@@ -76,6 +79,14 @@ namespace Kiralama.Win {
             // 
             fluentFormDefaultManager1.Form = this;
             // 
+            // profilAyarlari1
+            // 
+            profilAyarlari1.AutoValidate = AutoValidate.EnableAllowFocusChange;
+            profilAyarlari1.Location = new Point(50, 9);
+            profilAyarlari1.Name = "profilAyarlari1";
+            profilAyarlari1.Size = new Size(550, 458);
+            profilAyarlari1.TabIndex = 0;
+            // 
             // KullaniciFormu
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -90,6 +101,7 @@ namespace Kiralama.Win {
             Name = "KullaniciFormu";
             NavigationControl = accordionControl1;
             Text = "Akıllı Araç Kiralama · Kullanıcı";
+            fluentDesignFormContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)accordionControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).EndInit();
@@ -103,5 +115,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
+        private ProfilAyarlari profilAyarlari1;
     }
 }
