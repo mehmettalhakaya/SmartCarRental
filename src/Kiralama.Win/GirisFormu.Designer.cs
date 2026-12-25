@@ -50,6 +50,8 @@ namespace Kiralama.Win {
             layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             textEdit1 = new DevExpress.XtraEditors.TextEdit();
             layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
+            simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
+            layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)passwordTextEdit.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).BeginInit();
             dataLayoutControl1.SuspendLayout();
@@ -72,6 +74,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)layoutControlItem3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem5).BeginInit();
             SuspendLayout();
             // 
             // passwordTextEdit
@@ -90,6 +93,7 @@ namespace Kiralama.Win {
             // 
             dataLayoutControl1.AllowGeneratingCollectionProperties = DevExpress.Utils.DefaultBoolean.True;
             dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
+            dataLayoutControl1.Controls.Add(simpleButton1);
             dataLayoutControl1.Controls.Add(textEdit1);
             dataLayoutControl1.Controls.Add(mruEdit1);
             dataLayoutControl1.Controls.Add(labelControl2);
@@ -115,7 +119,7 @@ namespace Kiralama.Win {
             labelControl2.Appearance.Options.UseTextOptions = true;
             labelControl2.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
             labelControl2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Horizontal;
-            labelControl2.Location = new Point(40, 362);
+            labelControl2.Location = new Point(40, 328);
             labelControl2.Name = "labelControl2";
             labelControl2.Size = new Size(327, 12);
             labelControl2.StyleController = dataLayoutControl1;
@@ -148,7 +152,7 @@ namespace Kiralama.Win {
             // 
             sbLogin.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
             sbLogin.Appearance.Options.UseBackColor = true;
-            sbLogin.Location = new Point(421, 353);
+            sbLogin.Location = new Point(421, 319);
             sbLogin.MaximumSize = new Size(85, 30);
             sbLogin.MinimumSize = new Size(85, 30);
             sbLogin.Name = "sbLogin";
@@ -178,7 +182,7 @@ namespace Kiralama.Win {
             layoutControlGroup1.AppearanceItemCaption.Options.UseForeColor = true;
             layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup1.GroupBordersVisible = false;
-            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem3, layoutControlItem4 });
+            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem3, layoutControlItem4, layoutControlItem5 });
             layoutControlGroup1.Name = "Root";
             layoutControlGroup1.Padding = new DevExpress.XtraLayout.Utils.Padding(38, 38, 10, 38);
             layoutControlGroup1.Size = new Size(546, 423);
@@ -187,7 +191,7 @@ namespace Kiralama.Win {
             // lciSbLogin
             // 
             lciSbLogin.Control = sbLogin;
-            lciSbLogin.Location = new Point(381, 341);
+            lciSbLogin.Location = new Point(381, 307);
             lciSbLogin.Name = "lciSbLogin";
             lciSbLogin.Size = new Size(89, 34);
             lciSbLogin.TextVisible = false;
@@ -196,7 +200,7 @@ namespace Kiralama.Win {
             // 
             emptySpaceItem1.Location = new Point(0, 245);
             emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new Size(470, 96);
+            emptySpaceItem1.Size = new Size(470, 62);
             // 
             // lciPasswordTextEdit
             // 
@@ -245,14 +249,14 @@ namespace Kiralama.Win {
             // 
             layoutControlItem2.ContentVertAlignment = DevExpress.Utils.VertAlignment.Center;
             layoutControlItem2.Control = labelControl2;
-            layoutControlItem2.Location = new Point(0, 341);
+            layoutControlItem2.Location = new Point(0, 307);
             layoutControlItem2.Name = "layoutControlItem2";
             layoutControlItem2.Size = new Size(331, 34);
             layoutControlItem2.TextVisible = false;
             // 
             // emptySpaceItem2
             // 
-            emptySpaceItem2.Location = new Point(331, 341);
+            emptySpaceItem2.Location = new Point(331, 307);
             emptySpaceItem2.MinSize = new Size(1, 10);
             emptySpaceItem2.Name = "emptySpaceItem2";
             emptySpaceItem2.Size = new Size(50, 34);
@@ -360,6 +364,27 @@ namespace Kiralama.Win {
             layoutControlItem4.Size = new Size(470, 34);
             layoutControlItem4.TextSize = new Size(144, 13);
             // 
+            // simpleButton1
+            // 
+            simpleButton1.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
+            simpleButton1.Appearance.Options.UseBackColor = true;
+            simpleButton1.Location = new Point(40, 353);
+            simpleButton1.MaximumSize = new Size(85, 30);
+            simpleButton1.MinimumSize = new Size(85, 30);
+            simpleButton1.Name = "simpleButton1";
+            simpleButton1.Size = new Size(85, 30);
+            simpleButton1.StyleController = dataLayoutControl1;
+            simpleButton1.TabIndex = 7;
+            simpleButton1.Text = "Giriş yap";
+            // 
+            // layoutControlItem5
+            // 
+            layoutControlItem5.Control = simpleButton1;
+            layoutControlItem5.Location = new Point(0, 341);
+            layoutControlItem5.Name = "layoutControlItem5";
+            layoutControlItem5.Size = new Size(470, 34);
+            layoutControlItem5.TextVisible = false;
+            // 
             // GirisFormu
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -391,6 +416,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)layoutControlItem3).EndInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem5).EndInit();
             ResumeLayout(false);
 
         }
@@ -422,5 +448,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem3;
         private DevExpress.XtraEditors.TextEdit textEdit1;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
+        private DevExpress.XtraEditors.SimpleButton simpleButton1;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem5;
     }
 }
