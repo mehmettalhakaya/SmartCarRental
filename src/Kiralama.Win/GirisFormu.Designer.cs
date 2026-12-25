@@ -46,6 +46,8 @@ namespace Kiralama.Win {
             headerTextLabel = new DevExpress.XtraEditors.LabelControl();
             closeButton = new DevExpress.XtraEditors.SimpleButton();
             mvvmContext = new DevExpress.Utils.MVVM.MVVMContext(components);
+            mruEdit1 = new DevExpress.XtraEditors.MRUEdit();
+            layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)passwordTextEdit.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).BeginInit();
             dataLayoutControl1.SuspendLayout();
@@ -64,11 +66,13 @@ namespace Kiralama.Win {
             panelControl1.SuspendLayout();
             headerPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)mvvmContext).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)mruEdit1.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).BeginInit();
             SuspendLayout();
             // 
             // passwordTextEdit
             // 
-            passwordTextEdit.Location = new Point(40, 125);
+            passwordTextEdit.Location = new Point(40, 159);
             passwordTextEdit.MaximumSize = new Size(0, 30);
             passwordTextEdit.MinimumSize = new Size(0, 30);
             passwordTextEdit.Name = "passwordTextEdit";
@@ -76,12 +80,13 @@ namespace Kiralama.Win {
             passwordTextEdit.Properties.ValidateOnEnterKey = true;
             passwordTextEdit.Size = new Size(466, 30);
             passwordTextEdit.StyleController = dataLayoutControl1;
-            passwordTextEdit.TabIndex = 7;
+            passwordTextEdit.TabIndex = 3;
             // 
             // dataLayoutControl1
             // 
             dataLayoutControl1.AllowGeneratingCollectionProperties = DevExpress.Utils.DefaultBoolean.True;
             dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
+            dataLayoutControl1.Controls.Add(mruEdit1);
             dataLayoutControl1.Controls.Add(labelControl2);
             dataLayoutControl1.Controls.Add(labelControl1);
             dataLayoutControl1.Controls.Add(sifremiUnuttum);
@@ -109,7 +114,7 @@ namespace Kiralama.Win {
             labelControl2.Name = "labelControl2";
             labelControl2.Size = new Size(327, 12);
             labelControl2.StyleController = dataLayoutControl1;
-            labelControl2.TabIndex = 20;
+            labelControl2.TabIndex = 1;
             // 
             // labelControl1
             // 
@@ -127,12 +132,12 @@ namespace Kiralama.Win {
             // 
             // sifremiUnuttum
             // 
-            sifremiUnuttum.Location = new Point(40, 165);
+            sifremiUnuttum.Location = new Point(40, 199);
             sifremiUnuttum.Name = "sifremiUnuttum";
             sifremiUnuttum.Properties.Caption = "Şifremi unuttum";
             sifremiUnuttum.Size = new Size(466, 20);
             sifremiUnuttum.StyleController = dataLayoutControl1;
-            sifremiUnuttum.TabIndex = 18;
+            sifremiUnuttum.TabIndex = 4;
             // 
             // sbLogin
             // 
@@ -144,7 +149,7 @@ namespace Kiralama.Win {
             sbLogin.Name = "sbLogin";
             sbLogin.Size = new Size(85, 30);
             sbLogin.StyleController = dataLayoutControl1;
-            sbLogin.TabIndex = 16;
+            sbLogin.TabIndex = 5;
             sbLogin.Text = "Giriş yap";
             // 
             // userNameTextEdit
@@ -158,7 +163,7 @@ namespace Kiralama.Win {
             userNameTextEdit.Properties.ValidateOnEnterKey = false;
             userNameTextEdit.Size = new Size(466, 30);
             userNameTextEdit.StyleController = dataLayoutControl1;
-            userNameTextEdit.TabIndex = 7;
+            userNameTextEdit.TabIndex = 0;
             // 
             // layoutControlGroup1
             // 
@@ -168,7 +173,7 @@ namespace Kiralama.Win {
             layoutControlGroup1.AppearanceItemCaption.Options.UseForeColor = true;
             layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup1.GroupBordersVisible = false;
-            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2 });
+            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem3 });
             layoutControlGroup1.Name = "Root";
             layoutControlGroup1.Padding = new DevExpress.XtraLayout.Utils.Padding(38, 38, 10, 38);
             layoutControlGroup1.Size = new Size(546, 423);
@@ -184,16 +189,16 @@ namespace Kiralama.Win {
             // 
             // emptySpaceItem1
             // 
-            emptySpaceItem1.Location = new Point(0, 177);
+            emptySpaceItem1.Location = new Point(0, 211);
             emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new Size(470, 164);
+            emptySpaceItem1.Size = new Size(470, 130);
             // 
             // lciPasswordTextEdit
             // 
             lciPasswordTextEdit.Control = passwordTextEdit;
             lciPasswordTextEdit.ControlAlignment = ContentAlignment.TopLeft;
             lciPasswordTextEdit.CustomizationFormText = "Email";
-            lciPasswordTextEdit.Location = new Point(0, 91);
+            lciPasswordTextEdit.Location = new Point(0, 125);
             lciPasswordTextEdit.Name = "lciPasswordTextEdit";
             lciPasswordTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
             lciPasswordTextEdit.Size = new Size(470, 62);
@@ -204,7 +209,7 @@ namespace Kiralama.Win {
             // lciRememberMeCheckEdit
             // 
             lciRememberMeCheckEdit.Control = sifremiUnuttum;
-            lciRememberMeCheckEdit.Location = new Point(0, 153);
+            lciRememberMeCheckEdit.Location = new Point(0, 187);
             lciRememberMeCheckEdit.Name = "lciRememberMeCheckEdit";
             lciRememberMeCheckEdit.Size = new Size(470, 24);
             lciRememberMeCheckEdit.TextVisible = false;
@@ -309,6 +314,27 @@ namespace Kiralama.Win {
             mvvmContext.ContainerControl = this;
             mvvmContext.ViewModelType = typeof(GirisViewModel);
             // 
+            // mruEdit1
+            // 
+            mruEdit1.EditValue = "";
+            mruEdit1.Location = new Point(196, 103);
+            mruEdit1.MaximumSize = new Size(0, 30);
+            mruEdit1.MinimumSize = new Size(0, 30);
+            mruEdit1.Name = "mruEdit1";
+            mruEdit1.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
+            mruEdit1.Properties.ValidateOnEnterKey = false;
+            mruEdit1.Size = new Size(310, 30);
+            mruEdit1.StyleController = dataLayoutControl1;
+            mruEdit1.TabIndex = 2;
+            // 
+            // layoutControlItem3
+            // 
+            layoutControlItem3.Control = mruEdit1;
+            layoutControlItem3.Location = new Point(0, 91);
+            layoutControlItem3.Name = "layoutControlItem3";
+            layoutControlItem3.Size = new Size(470, 34);
+            layoutControlItem3.TextSize = new Size(144, 13);
+            // 
             // GirisFormu
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -336,6 +362,8 @@ namespace Kiralama.Win {
             headerPanel.ResumeLayout(false);
             headerPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)mvvmContext).EndInit();
+            ((System.ComponentModel.ISupportInitialize)mruEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).EndInit();
             ResumeLayout(false);
 
         }
@@ -363,5 +391,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem2;
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
         private DevExpress.XtraEditors.MRUEdit userNameTextEdit;
+        private DevExpress.XtraEditors.MRUEdit mruEdit1;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem3;
     }
 }
