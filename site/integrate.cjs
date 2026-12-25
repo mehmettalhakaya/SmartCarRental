@@ -10,5 +10,6 @@ module.exports = function integrate(source) {
   const route = "app.get('/api/me', authenticateToken,";
   change(route,
     "app.patch('/api/me', authLimiter, authenticateToken, require('./smartcar-profile.cjs')(pool, bcrypt));\n\n" + route);
+  change("from: 'mtkaya.me <admin@mtkaya.me>'", "from: 'mtkaya.me <noreply@mtkaya.me>'");
   return source;
 };
