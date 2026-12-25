@@ -22,339 +22,321 @@ namespace Kiralama.Win {
         /// Required method for Designer support - do not modify 
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GirisFormu));
-            this.passwordTextEdit = new DevExpress.XtraEditors.TextEdit();
-            this.dataLayoutControl1 = new DevExpress.XtraDataLayout.DataLayoutControl();
-            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.sifremiUnuttum = new DevExpress.XtraEditors.CheckEdit();
-            this.sbLogin = new DevExpress.XtraEditors.SimpleButton();
-            this.userNameTextEdit = new DevExpress.XtraEditors.MRUEdit();
-            this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
-            this.lciSbLogin = new DevExpress.XtraLayout.LayoutControlItem();
-            this.emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.lciPasswordTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lciRememberMeCheckEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lciUserNameTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.headerPanel = new DevExpress.XtraEditors.SidePanel();
-            this.headerTextLabel = new DevExpress.XtraEditors.LabelControl();
-            this.closeButton = new DevExpress.XtraEditors.SimpleButton();
-            this.mvvmContext = new DevExpress.Utils.MVVM.MVVMContext(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.passwordTextEdit.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataLayoutControl1)).BeginInit();
-            this.dataLayoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.sifremiUnuttum.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.userNameTextEdit.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciSbLogin)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciPasswordTextEdit)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciRememberMeCheckEdit)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciUserNameTextEdit)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
-            this.panelControl1.SuspendLayout();
-            this.headerPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.mvvmContext)).BeginInit();
-            this.SuspendLayout();
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            passwordTextEdit = new DevExpress.XtraEditors.TextEdit();
+            dataLayoutControl1 = new DevExpress.XtraDataLayout.DataLayoutControl();
+            labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            sifremiUnuttum = new DevExpress.XtraEditors.CheckEdit();
+            sbLogin = new DevExpress.XtraEditors.SimpleButton();
+            userNameTextEdit = new DevExpress.XtraEditors.MRUEdit();
+            layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
+            lciSbLogin = new DevExpress.XtraLayout.LayoutControlItem();
+            emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
+            lciPasswordTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
+            lciRememberMeCheckEdit = new DevExpress.XtraLayout.LayoutControlItem();
+            lciUserNameTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
+            layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
+            layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
+            emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
+            panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            headerPanel = new DevExpress.XtraEditors.SidePanel();
+            headerTextLabel = new DevExpress.XtraEditors.LabelControl();
+            closeButton = new DevExpress.XtraEditors.SimpleButton();
+            mvvmContext = new DevExpress.Utils.MVVM.MVVMContext(components);
+            ((System.ComponentModel.ISupportInitialize)passwordTextEdit.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).BeginInit();
+            dataLayoutControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)sifremiUnuttum.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)userNameTextEdit.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lciSbLogin).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lciPasswordTextEdit).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lciRememberMeCheckEdit).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lciUserNameTextEdit).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)emptySpaceItem2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
+            panelControl1.SuspendLayout();
+            headerPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)mvvmContext).BeginInit();
+            SuspendLayout();
             // 
             // passwordTextEdit
             // 
-            this.passwordTextEdit.Location = new System.Drawing.Point(40, 137);
-            this.passwordTextEdit.MaximumSize = new System.Drawing.Size(0, 30);
-            this.passwordTextEdit.MinimumSize = new System.Drawing.Size(0, 30);
-            this.passwordTextEdit.Name = "passwordTextEdit";
-            this.passwordTextEdit.Properties.UseSystemPasswordChar = true;
-            this.passwordTextEdit.Properties.ValidateOnEnterKey = true;
-            this.passwordTextEdit.Size = new System.Drawing.Size(396, 30);
-            this.passwordTextEdit.StyleController = this.dataLayoutControl1;
-            this.passwordTextEdit.TabIndex = 7;
+            passwordTextEdit.Location = new Point(40, 125);
+            passwordTextEdit.MaximumSize = new Size(0, 30);
+            passwordTextEdit.MinimumSize = new Size(0, 30);
+            passwordTextEdit.Name = "passwordTextEdit";
+            passwordTextEdit.Properties.UseSystemPasswordChar = true;
+            passwordTextEdit.Properties.ValidateOnEnterKey = true;
+            passwordTextEdit.Size = new Size(466, 30);
+            passwordTextEdit.StyleController = dataLayoutControl1;
+            passwordTextEdit.TabIndex = 7;
             // 
             // dataLayoutControl1
             // 
-            this.dataLayoutControl1.AllowGeneratingCollectionProperties = DevExpress.Utils.DefaultBoolean.True;
-            this.dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
-            this.dataLayoutControl1.Controls.Add(this.labelControl2);
-            this.dataLayoutControl1.Controls.Add(this.labelControl1);
-            this.dataLayoutControl1.Controls.Add(this.sifremiUnuttum);
-            this.dataLayoutControl1.Controls.Add(this.sbLogin);
-            this.dataLayoutControl1.Controls.Add(this.passwordTextEdit);
-            this.dataLayoutControl1.Controls.Add(this.userNameTextEdit);
-            this.dataLayoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataLayoutControl1.Location = new System.Drawing.Point(2, 33);
-            this.dataLayoutControl1.Name = "dataLayoutControl1";
-            this.dataLayoutControl1.Root = this.layoutControlGroup1;
-            this.dataLayoutControl1.Size = new System.Drawing.Size(476, 301);
-            this.dataLayoutControl1.TabIndex = 3;
-            this.dataLayoutControl1.Text = "dataLayoutControl1";
+            dataLayoutControl1.AllowGeneratingCollectionProperties = DevExpress.Utils.DefaultBoolean.True;
+            dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
+            dataLayoutControl1.Controls.Add(labelControl2);
+            dataLayoutControl1.Controls.Add(labelControl1);
+            dataLayoutControl1.Controls.Add(sifremiUnuttum);
+            dataLayoutControl1.Controls.Add(sbLogin);
+            dataLayoutControl1.Controls.Add(passwordTextEdit);
+            dataLayoutControl1.Controls.Add(userNameTextEdit);
+            dataLayoutControl1.Dock = DockStyle.Fill;
+            dataLayoutControl1.Location = new Point(2, 33);
+            dataLayoutControl1.Name = "dataLayoutControl1";
+            dataLayoutControl1.Root = layoutControlGroup1;
+            dataLayoutControl1.Size = new Size(546, 423);
+            dataLayoutControl1.TabIndex = 3;
+            dataLayoutControl1.Text = "dataLayoutControl1";
             // 
             // labelControl2
             // 
-            this.labelControl2.Appearance.FontSizeDelta = -1;
-            this.labelControl2.Appearance.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
-            this.labelControl2.Appearance.Options.UseFont = true;
-            this.labelControl2.Appearance.Options.UseForeColor = true;
-            this.labelControl2.Appearance.Options.UseTextOptions = true;
-            this.labelControl2.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
-            this.labelControl2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Horizontal;
-            this.labelControl2.Location = new System.Drawing.Point(40, 238);
-            this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(277, 15);
-            this.labelControl2.StyleController = this.dataLayoutControl1;
-            this.labelControl2.TabIndex = 20;
+            labelControl2.Appearance.FontSizeDelta = -1;
+            labelControl2.Appearance.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
+            labelControl2.Appearance.Options.UseFont = true;
+            labelControl2.Appearance.Options.UseForeColor = true;
+            labelControl2.Appearance.Options.UseTextOptions = true;
+            labelControl2.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
+            labelControl2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Horizontal;
+            labelControl2.Location = new Point(40, 362);
+            labelControl2.Name = "labelControl2";
+            labelControl2.Size = new Size(327, 12);
+            labelControl2.StyleController = dataLayoutControl1;
+            labelControl2.TabIndex = 20;
             // 
             // labelControl1
             // 
-            this.labelControl1.Appearance.FontStyleDelta = System.Drawing.FontStyle.Bold;
-            this.labelControl1.Appearance.Options.UseFont = true;
-            this.labelControl1.Appearance.Options.UseTextOptions = true;
-            this.labelControl1.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labelControl1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-            this.labelControl1.Location = new System.Drawing.Point(40, 18);
-            this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(396, 17);
-            this.labelControl1.StyleController = this.dataLayoutControl1;
-            this.labelControl1.TabIndex = 19;
-            this.labelControl1.Text = "mtkaya.me hesabınızla giriş yapın";
+            labelControl1.Appearance.FontStyleDelta = FontStyle.Bold;
+            labelControl1.Appearance.Options.UseFont = true;
+            labelControl1.Appearance.Options.UseTextOptions = true;
+            labelControl1.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            labelControl1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+            labelControl1.Location = new Point(40, 18);
+            labelControl1.Name = "labelControl1";
+            labelControl1.Size = new Size(466, 13);
+            labelControl1.StyleController = dataLayoutControl1;
+            labelControl1.TabIndex = 19;
+            labelControl1.Text = "mtkaya.me hesabınızla giriş yapın";
             // 
             // sifremiUnuttum
             // 
-            this.sifremiUnuttum.Location = new System.Drawing.Point(40, 177);
-            this.sifremiUnuttum.Name = "sifremiUnuttum";
-            this.sifremiUnuttum.Properties.Caption = "Şifremi unuttum";
-            this.sifremiUnuttum.Size = new System.Drawing.Size(396, 21);
-            this.sifremiUnuttum.StyleController = this.dataLayoutControl1;
-            this.sifremiUnuttum.TabIndex = 18;
+            sifremiUnuttum.Location = new Point(40, 165);
+            sifremiUnuttum.Name = "sifremiUnuttum";
+            sifremiUnuttum.Properties.Caption = "Şifremi unuttum";
+            sifremiUnuttum.Size = new Size(466, 20);
+            sifremiUnuttum.StyleController = dataLayoutControl1;
+            sifremiUnuttum.TabIndex = 18;
             // 
             // sbLogin
             // 
-            this.sbLogin.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
-            this.sbLogin.Appearance.Options.UseBackColor = true;
-            this.sbLogin.Location = new System.Drawing.Point(351, 231);
-            this.sbLogin.MaximumSize = new System.Drawing.Size(85, 30);
-            this.sbLogin.MinimumSize = new System.Drawing.Size(85, 30);
-            this.sbLogin.Name = "sbLogin";
-            this.sbLogin.Size = new System.Drawing.Size(85, 30);
-            this.sbLogin.StyleController = this.dataLayoutControl1;
-            this.sbLogin.TabIndex = 16;
-            this.sbLogin.Text = "Giriş yap";
+            sbLogin.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
+            sbLogin.Appearance.Options.UseBackColor = true;
+            sbLogin.Location = new Point(421, 353);
+            sbLogin.MaximumSize = new Size(85, 30);
+            sbLogin.MinimumSize = new Size(85, 30);
+            sbLogin.Name = "sbLogin";
+            sbLogin.Size = new Size(85, 30);
+            sbLogin.StyleController = dataLayoutControl1;
+            sbLogin.TabIndex = 16;
+            sbLogin.Text = "Giriş yap";
             // 
             // userNameTextEdit
             // 
-            this.userNameTextEdit.EditValue = "";
-            this.userNameTextEdit.Location = new System.Drawing.Point(40, 71);
-            this.userNameTextEdit.MaximumSize = new System.Drawing.Size(0, 30);
-            this.userNameTextEdit.MinimumSize = new System.Drawing.Size(0, 30);
-            this.userNameTextEdit.Name = "userNameTextEdit";
-            this.userNameTextEdit.Properties.Items.AddRange(new object[] {
-            });
-            this.userNameTextEdit.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
-            this.userNameTextEdit.Properties.ValidateOnEnterKey = false;
-            this.userNameTextEdit.Size = new System.Drawing.Size(396, 30);
-            this.userNameTextEdit.StyleController = this.dataLayoutControl1;
-            this.userNameTextEdit.TabIndex = 7;
+            userNameTextEdit.EditValue = "";
+            userNameTextEdit.Location = new Point(40, 63);
+            userNameTextEdit.MaximumSize = new Size(0, 30);
+            userNameTextEdit.MinimumSize = new Size(0, 30);
+            userNameTextEdit.Name = "userNameTextEdit";
+            userNameTextEdit.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
+            userNameTextEdit.Properties.ValidateOnEnterKey = false;
+            userNameTextEdit.Size = new Size(466, 30);
+            userNameTextEdit.StyleController = dataLayoutControl1;
+            userNameTextEdit.TabIndex = 7;
             // 
             // layoutControlGroup1
             // 
-            this.layoutControlGroup1.AppearanceItemCaption.FontStyleDelta = System.Drawing.FontStyle.Bold;
-            this.layoutControlGroup1.AppearanceItemCaption.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
-            this.layoutControlGroup1.AppearanceItemCaption.Options.UseFont = true;
-            this.layoutControlGroup1.AppearanceItemCaption.Options.UseForeColor = true;
-            this.layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
-            this.layoutControlGroup1.GroupBordersVisible = false;
-            this.layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
-            this.lciSbLogin,
-            this.emptySpaceItem1,
-            this.lciPasswordTextEdit,
-            this.lciRememberMeCheckEdit,
-            this.lciUserNameTextEdit,
-            this.layoutControlItem1,
-            this.layoutControlItem2,
-            this.emptySpaceItem2});
-            this.layoutControlGroup1.Name = "Root";
-            this.layoutControlGroup1.Padding = new DevExpress.XtraLayout.Utils.Padding(38, 38, 10, 38);
-            this.layoutControlGroup1.Size = new System.Drawing.Size(476, 301);
-            this.layoutControlGroup1.TextVisible = false;
+            layoutControlGroup1.AppearanceItemCaption.FontStyleDelta = FontStyle.Bold;
+            layoutControlGroup1.AppearanceItemCaption.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
+            layoutControlGroup1.AppearanceItemCaption.Options.UseFont = true;
+            layoutControlGroup1.AppearanceItemCaption.Options.UseForeColor = true;
+            layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
+            layoutControlGroup1.GroupBordersVisible = false;
+            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2 });
+            layoutControlGroup1.Name = "Root";
+            layoutControlGroup1.Padding = new DevExpress.XtraLayout.Utils.Padding(38, 38, 10, 38);
+            layoutControlGroup1.Size = new Size(546, 423);
+            layoutControlGroup1.TextVisible = false;
             // 
             // lciSbLogin
             // 
-            this.lciSbLogin.Control = this.sbLogin;
-            this.lciSbLogin.Location = new System.Drawing.Point(311, 219);
-            this.lciSbLogin.Name = "lciSbLogin";
-            this.lciSbLogin.Size = new System.Drawing.Size(89, 34);
-            this.lciSbLogin.TextSize = new System.Drawing.Size(0, 0);
-            this.lciSbLogin.TextVisible = false;
+            lciSbLogin.Control = sbLogin;
+            lciSbLogin.Location = new Point(381, 341);
+            lciSbLogin.Name = "lciSbLogin";
+            lciSbLogin.Size = new Size(89, 34);
+            lciSbLogin.TextVisible = false;
             // 
             // emptySpaceItem1
             // 
-            this.emptySpaceItem1.AllowHotTrack = false;
-            this.emptySpaceItem1.Location = new System.Drawing.Point(0, 190);
-            this.emptySpaceItem1.Name = "emptySpaceItem1";
-            this.emptySpaceItem1.Size = new System.Drawing.Size(400, 29);
-            this.emptySpaceItem1.TextSize = new System.Drawing.Size(0, 0);
+            emptySpaceItem1.Location = new Point(0, 177);
+            emptySpaceItem1.Name = "emptySpaceItem1";
+            emptySpaceItem1.Size = new Size(470, 164);
             // 
             // lciPasswordTextEdit
             // 
-            this.lciPasswordTextEdit.Control = this.passwordTextEdit;
-            this.lciPasswordTextEdit.ControlAlignment = System.Drawing.ContentAlignment.TopLeft;
-            this.lciPasswordTextEdit.CustomizationFormText = "Email";
-            this.lciPasswordTextEdit.Location = new System.Drawing.Point(0, 99);
-            this.lciPasswordTextEdit.Name = "lciPasswordTextEdit";
-            this.lciPasswordTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            this.lciPasswordTextEdit.Size = new System.Drawing.Size(400, 66);
-            this.lciPasswordTextEdit.Text = "Şifre";
-            this.lciPasswordTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
-            this.lciPasswordTextEdit.TextSize = new System.Drawing.Size(67, 17);
+            lciPasswordTextEdit.Control = passwordTextEdit;
+            lciPasswordTextEdit.ControlAlignment = ContentAlignment.TopLeft;
+            lciPasswordTextEdit.CustomizationFormText = "Email";
+            lciPasswordTextEdit.Location = new Point(0, 91);
+            lciPasswordTextEdit.Name = "lciPasswordTextEdit";
+            lciPasswordTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
+            lciPasswordTextEdit.Size = new Size(470, 62);
+            lciPasswordTextEdit.Text = "Şifre";
+            lciPasswordTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
+            lciPasswordTextEdit.TextSize = new Size(144, 13);
             // 
             // lciRememberMeCheckEdit
             // 
-            this.lciRememberMeCheckEdit.Control = this.sifremiUnuttum;
-            this.lciRememberMeCheckEdit.Location = new System.Drawing.Point(0, 165);
-            this.lciRememberMeCheckEdit.Name = "lciRememberMeCheckEdit";
-            this.lciRememberMeCheckEdit.Size = new System.Drawing.Size(400, 25);
-            this.lciRememberMeCheckEdit.TextSize = new System.Drawing.Size(0, 0);
-            this.lciRememberMeCheckEdit.TextVisible = false;
+            lciRememberMeCheckEdit.Control = sifremiUnuttum;
+            lciRememberMeCheckEdit.Location = new Point(0, 153);
+            lciRememberMeCheckEdit.Name = "lciRememberMeCheckEdit";
+            lciRememberMeCheckEdit.Size = new Size(470, 24);
+            lciRememberMeCheckEdit.TextVisible = false;
             // 
             // lciUserNameTextEdit
             // 
-            this.lciUserNameTextEdit.Control = this.userNameTextEdit;
-            this.lciUserNameTextEdit.ControlAlignment = System.Drawing.ContentAlignment.TopLeft;
-            this.lciUserNameTextEdit.CustomizationFormText = "UserName";
-            this.lciUserNameTextEdit.Location = new System.Drawing.Point(0, 33);
-            this.lciUserNameTextEdit.Name = "lciUserNameTextEdit";
-            this.lciUserNameTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            this.lciUserNameTextEdit.Size = new System.Drawing.Size(400, 66);
-            this.lciUserNameTextEdit.Text = "Kullanıcı adı veya e-posta";
-            this.lciUserNameTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
-            this.lciUserNameTextEdit.TextSize = new System.Drawing.Size(67, 17);
+            lciUserNameTextEdit.Control = userNameTextEdit;
+            lciUserNameTextEdit.ControlAlignment = ContentAlignment.TopLeft;
+            lciUserNameTextEdit.CustomizationFormText = "UserName";
+            lciUserNameTextEdit.Location = new Point(0, 29);
+            lciUserNameTextEdit.Name = "lciUserNameTextEdit";
+            lciUserNameTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
+            lciUserNameTextEdit.Size = new Size(470, 62);
+            lciUserNameTextEdit.Text = "Kullanıcı adı veya e-posta";
+            lciUserNameTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
+            lciUserNameTextEdit.TextSize = new Size(144, 13);
             // 
             // layoutControlItem1
             // 
-            this.layoutControlItem1.Control = this.labelControl1;
-            this.layoutControlItem1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            this.layoutControlItem1.Size = new System.Drawing.Size(400, 33);
-            this.layoutControlItem1.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem1.TextVisible = false;
+            layoutControlItem1.Control = labelControl1;
+            layoutControlItem1.Location = new Point(0, 0);
+            layoutControlItem1.Name = "layoutControlItem1";
+            layoutControlItem1.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
+            layoutControlItem1.Size = new Size(470, 29);
+            layoutControlItem1.TextVisible = false;
             // 
             // layoutControlItem2
             // 
-            this.layoutControlItem2.ContentVertAlignment = DevExpress.Utils.VertAlignment.Center;
-            this.layoutControlItem2.Control = this.labelControl2;
-            this.layoutControlItem2.Location = new System.Drawing.Point(0, 219);
-            this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(281, 34);
-            this.layoutControlItem2.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem2.TextVisible = false;
+            layoutControlItem2.ContentVertAlignment = DevExpress.Utils.VertAlignment.Center;
+            layoutControlItem2.Control = labelControl2;
+            layoutControlItem2.Location = new Point(0, 341);
+            layoutControlItem2.Name = "layoutControlItem2";
+            layoutControlItem2.Size = new Size(331, 34);
+            layoutControlItem2.TextVisible = false;
             // 
             // emptySpaceItem2
             // 
-            this.emptySpaceItem2.AllowHotTrack = false;
-            this.emptySpaceItem2.Location = new System.Drawing.Point(281, 219);
-            this.emptySpaceItem2.MinSize = new System.Drawing.Size(1, 10);
-            this.emptySpaceItem2.Name = "emptySpaceItem2";
-            this.emptySpaceItem2.Size = new System.Drawing.Size(30, 34);
-            this.emptySpaceItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.emptySpaceItem2.TextSize = new System.Drawing.Size(0, 0);
+            emptySpaceItem2.Location = new Point(331, 341);
+            emptySpaceItem2.MinSize = new Size(1, 10);
+            emptySpaceItem2.Name = "emptySpaceItem2";
+            emptySpaceItem2.Size = new Size(50, 34);
+            emptySpaceItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             // 
             // panelControl1
             // 
-            this.panelControl1.CausesValidation = false;
-            this.panelControl1.Controls.Add(this.dataLayoutControl1);
-            this.panelControl1.Controls.Add(this.headerPanel);
-            this.panelControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelControl1.Location = new System.Drawing.Point(0, 0);
-            this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(480, 336);
-            this.panelControl1.TabIndex = 0;
+            panelControl1.CausesValidation = false;
+            panelControl1.Controls.Add(dataLayoutControl1);
+            panelControl1.Controls.Add(headerPanel);
+            panelControl1.Dock = DockStyle.Fill;
+            panelControl1.Location = new Point(0, 0);
+            panelControl1.Name = "panelControl1";
+            panelControl1.Size = new Size(550, 458);
+            panelControl1.TabIndex = 0;
             // 
             // headerPanel
             // 
-            this.headerPanel.AllowResize = false;
-            this.headerPanel.Controls.Add(this.headerTextLabel);
-            this.headerPanel.Controls.Add(this.closeButton);
-            this.headerPanel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.headerPanel.Location = new System.Drawing.Point(2, 2);
-            this.headerPanel.MaximumSize = new System.Drawing.Size(0, 31);
-            this.headerPanel.MinimumSize = new System.Drawing.Size(0, 31);
-            this.headerPanel.Name = "headerPanel";
-            this.headerPanel.Size = new System.Drawing.Size(476, 31);
-            this.headerPanel.TabIndex = 27;
+            headerPanel.AllowResize = false;
+            headerPanel.Controls.Add(headerTextLabel);
+            headerPanel.Controls.Add(closeButton);
+            headerPanel.Dock = DockStyle.Top;
+            headerPanel.Location = new Point(2, 2);
+            headerPanel.MaximumSize = new Size(0, 31);
+            headerPanel.MinimumSize = new Size(0, 31);
+            headerPanel.Name = "headerPanel";
+            headerPanel.Size = new Size(546, 31);
+            headerPanel.TabIndex = 27;
             // 
             // headerTextLabel
             // 
-            this.headerTextLabel.Appearance.FontStyleDelta = System.Drawing.FontStyle.Bold;
-            this.headerTextLabel.Appearance.Options.UseFont = true;
-            this.headerTextLabel.Appearance.Options.UseTextOptions = true;
-            this.headerTextLabel.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.headerTextLabel.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.headerTextLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.headerTextLabel.Location = new System.Drawing.Point(0, 0);
-            this.headerTextLabel.Name = "headerTextLabel";
-            this.headerTextLabel.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.headerTextLabel.Size = new System.Drawing.Size(442, 30);
-            this.headerTextLabel.TabIndex = 3;
-            this.headerTextLabel.Text = "Akıllı Araç Kiralama";
+            headerTextLabel.Appearance.FontStyleDelta = FontStyle.Bold;
+            headerTextLabel.Appearance.Options.UseFont = true;
+            headerTextLabel.Appearance.Options.UseTextOptions = true;
+            headerTextLabel.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            headerTextLabel.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            headerTextLabel.Dock = DockStyle.Fill;
+            headerTextLabel.Location = new Point(0, 0);
+            headerTextLabel.Name = "headerTextLabel";
+            headerTextLabel.Padding = new Padding(16, 0, 0, 0);
+            headerTextLabel.Size = new Size(536, 30);
+            headerTextLabel.TabIndex = 3;
+            headerTextLabel.Text = "Akıllı Araç Kiralama";
             // 
             // closeButton
             // 
-            this.closeButton.AllowFocus = false;
-            this.closeButton.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Danger;
-            this.closeButton.Appearance.Options.UseBackColor = true;
-            this.closeButton.AutoSize = true;
-            this.closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.closeButton.Dock = System.Windows.Forms.DockStyle.Right;
-            this.closeButton.Location = new System.Drawing.Point(442, 0);
-            this.closeButton.Name = "closeButton";
-            this.closeButton.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.closeButton.PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light;
-            this.closeButton.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
-            this.closeButton.Size = new System.Drawing.Size(34, 30);
-            this.closeButton.TabIndex = 2;
-            this.closeButton.TabStop = false;
+            closeButton.AllowFocus = false;
+            closeButton.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Danger;
+            closeButton.Appearance.Options.UseBackColor = true;
+            closeButton.AutoSize = true;
+            closeButton.DialogResult = DialogResult.Cancel;
+            closeButton.Dock = DockStyle.Right;
+            closeButton.Location = new Point(536, 0);
+            closeButton.Name = "closeButton";
+            closeButton.Padding = new Padding(6, 0, 6, 0);
+            closeButton.PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light;
+            closeButton.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+            closeButton.Size = new Size(10, 30);
+            closeButton.TabIndex = 2;
+            closeButton.TabStop = false;
             // 
             // mvvmContext
             // 
-            this.mvvmContext.ContainerControl = this;
-            this.mvvmContext.ViewModelType = typeof(Kiralama.Win.GirisViewModel);
+            mvvmContext.ContainerControl = this;
+            mvvmContext.ViewModelType = typeof(GirisViewModel);
             // 
             // GirisFormu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
-            this.Controls.Add(this.panelControl1);
-            this.Name = "GirisFormu";
-            this.Size = new System.Drawing.Size(480, 336);
-            ((System.ComponentModel.ISupportInitialize)(this.passwordTextEdit.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataLayoutControl1)).EndInit();
-            this.dataLayoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.sifremiUnuttum.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.userNameTextEdit.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciSbLogin)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciPasswordTextEdit)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciRememberMeCheckEdit)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciUserNameTextEdit)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
-            this.panelControl1.ResumeLayout(false);
-            this.headerPanel.ResumeLayout(false);
-            this.headerPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.mvvmContext)).EndInit();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoValidate = AutoValidate.EnableAllowFocusChange;
+            ClientSize = new Size(550, 458);
+            Controls.Add(panelControl1);
+            Name = "GirisFormu";
+            ((System.ComponentModel.ISupportInitialize)passwordTextEdit.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).EndInit();
+            dataLayoutControl1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)sifremiUnuttum.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)userNameTextEdit.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lciSbLogin).EndInit();
+            ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lciPasswordTextEdit).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lciRememberMeCheckEdit).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lciUserNameTextEdit).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)emptySpaceItem2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)panelControl1).EndInit();
+            panelControl1.ResumeLayout(false);
+            headerPanel.ResumeLayout(false);
+            headerPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)mvvmContext).EndInit();
+            ResumeLayout(false);
 
         }
 
