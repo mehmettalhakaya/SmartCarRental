@@ -375,7 +375,7 @@ namespace Kiralama.Win {
             simpleButton1.Size = new Size(85, 30);
             simpleButton1.StyleController = dataLayoutControl1;
             simpleButton1.TabIndex = 6;
-            simpleButton1.Text = "Giriş yap";
+            simpleButton1.Text = "Kayıt ol";
             // 
             // layoutControlItem5
             // 
