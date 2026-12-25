@@ -364,6 +364,9 @@ namespace Kiralama.Win {
             layoutControlItem4.Control = textEdit1;
             layoutControlItem4.Location = new Point(0, 187);
             layoutControlItem4.Name = "layoutControlItem4";
+            layoutControlItem4.Text = "Şifre tekrarı";
+            layoutControlItem4.TextLocation = DevExpress.Utils.Locations.Top;
+            layoutControlItem4.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
             layoutControlItem4.Size = new Size(470, 34);
             layoutControlItem4.TextSize = new Size(144, 13);
             // 
