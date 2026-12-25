@@ -34,3 +34,18 @@ test('Beklenmeyen site sürümü üzerinde değişiklik yapmaz', () => {
   assert.throws(() => integrate(''));
   assert.throws(() => integrate("subject: 'Şifre Sıfırlama — mtkaya.me',\n      html: 'diğer',\n    });"));
 });
+
+const preview = require('./preview-reset-mail.cjs');
+const source = "subject: 'Şifre Sıfırlama — mtkaya.me',\n      ...require('./smartcar-reset-mail.cjs')(user.username, resetUrl),";
+
+test('Test konusu Türkçe karakterleri ve uzun çizgiyi korur', () => {
+  const result = preview(source);
+  assert.equal(result.subject, '[TEST] \u015eifre S\u0131f\u0131rlama \u2014 mtkaya.me');
+  assert.doesNotMatch(result.html + result.text, /#token=/);
+});
+
+test('Bozuk veya belirsiz e-posta konusu gönderime hazırlanmaz', () => {
+  assert.throws(() => preview(source.replace('Ş', '\ufffd')));
+  assert.throws(() => preview(source + source));
+  assert.throws(() => preview(''));
+});
