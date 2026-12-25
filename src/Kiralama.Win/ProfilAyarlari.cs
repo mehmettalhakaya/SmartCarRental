@@ -18,18 +18,18 @@ public partial class ProfilAyarlari : XtraUserControl
         InitializeComponent();
         if (mvvmContext.IsDesignMode) return;
         Disposed += (_, _) => iptal.Cancel();
-        simpleButton1.Click += (_, _) => OturumuKapat?.Invoke("");
+        cikisDugmesi.Click += (_, _) => OturumuKapat?.Invoke("");
         closeButton.Click += (_, _) => OturumuKapat?.Invoke("");
-        sbLogin.Click += Kaydet;
-        sifremiUnuttum.CheckedChanged += (_, _) => ParolaSecimi();
+        kaydetDugmesi.Click += Kaydet;
+        sifreDegistir.CheckedChanged += (_, _) => ParolaSecimi();
         ParolaSecimi();
     }
 
     private void ParolaSecimi()
     {
-        textEdit1.Text = "";
-        textEdit1.Enabled = sifremiUnuttum.Checked;
-        labelControl2.Text = sifremiUnuttum.Checked ? "Yeni şifre en az 8 karakter olmalı." : "";
+        yeniSifreAlani.Text = "";
+        yeniSifreAlani.Enabled = sifreDegistir.Checked;
+        durum.Text = sifreDegistir.Checked ? "Yeni şifre en az 8 karakter olmalı." : "";
     }
 
     internal async Task BaglaAsync(Oturum kullanici, IProfilServisi hesaplar)
@@ -41,11 +41,11 @@ public partial class ProfilAyarlari : XtraUserControl
         {
             profil = await hesaplar.OkuAsync(kullanici, iptal.Token);
             if (IsDisposed) return;
-            userNameTextEdit.Text = profil.KullaniciAdi;
-            mruEdit1.Text = profil.Eposta;
+            kullaniciAdiAlani.Text = profil.KullaniciAdi;
+            epostaAlani.Text = profil.Eposta;
             headerTextLabel.Text = profil.Rol == Rol.Yonetici ? "Yönetici profili" : "Kullanıcı profili";
-            labelControl1.Text = "Değişiklikleri mevcut şifrenizle onaylayın.";
-            sbLogin.Text = "Kaydet";
+            yonlendirme.Text = "Değişiklikleri mevcut şifrenizle onaylayın.";
+            kaydetDugmesi.Text = "Kaydet";
         });
     }
 
@@ -60,13 +60,13 @@ public partial class ProfilAyarlari : XtraUserControl
 
         await CalistirAsync(async () =>
         {
-            string ad = userNameTextEdit.Text.Trim();
-            string eposta = mruEdit1.Text.Trim();
-            string? yeni = sifremiUnuttum.Checked ? textEdit1.Text : null;
+            string ad = kullaniciAdiAlani.Text.Trim();
+            string eposta = epostaAlani.Text.Trim();
+            string? yeni = sifreDegistir.Checked ? yeniSifreAlani.Text : null;
             if (yeni == null && ad.Equals(profil.KullaniciAdi, StringComparison.OrdinalIgnoreCase)
                 && eposta.Equals(profil.Eposta, StringComparison.OrdinalIgnoreCase))
                 throw new HesapHatasi("Önce bir hesap bilgisini değiştirin.");
-            await servis.GuncelleAsync(oturum, ad, eposta, passwordTextEdit.Text, yeni, iptal.Token);
+            await servis.GuncelleAsync(oturum, ad, eposta, mevcutSifreAlani.Text, yeni, iptal.Token);
             if (!IsDisposed) OturumuKapat?.Invoke("Profil güncellendi. Yeni bilgilerinizle giriş yapın.");
         });
     }
@@ -75,11 +75,11 @@ public partial class ProfilAyarlari : XtraUserControl
     {
         mesgul = true;
         dataLayoutControl1.Enabled = false;
-        labelControl2.Text = "Lütfen bekleyin…";
+        durum.Text = "Lütfen bekleyin…";
         try
         {
             await islem();
-            if (!IsDisposed) labelControl2.Text = "";
+            if (!IsDisposed) durum.Text = "";
         }
         catch (OturumGecersiz hata)
         {
@@ -89,10 +89,10 @@ public partial class ProfilAyarlari : XtraUserControl
         {
             if (!IsDisposed)
             {
-                labelControl2.Text = "";
-                labelControl1.Text = hata.Message;
-                if (profil == null) sbLogin.Text = "Tekrar dene";
-                passwordTextEdit.Text = "";
+                durum.Text = "";
+                yonlendirme.Text = hata.Message;
+                if (profil == null) kaydetDugmesi.Text = "Tekrar dene";
+                mevcutSifreAlani.Text = "";
             }
         }
         catch (OperationCanceledException) when (iptal.IsCancellationRequested) { }
@@ -102,9 +102,9 @@ public partial class ProfilAyarlari : XtraUserControl
             if (!IsDisposed)
             {
                 dataLayoutControl1.Enabled = true;
-                userNameTextEdit.Enabled = mruEdit1.Enabled = passwordTextEdit.Enabled =
-                    sifremiUnuttum.Enabled = profil != null;
-                textEdit1.Enabled = profil != null && sifremiUnuttum.Checked;
+                kullaniciAdiAlani.Enabled = epostaAlani.Enabled = mevcutSifreAlani.Enabled =
+                    sifreDegistir.Enabled = profil != null;
+                yeniSifreAlani.Enabled = profil != null && sifreDegistir.Checked;
             }
         }
     }
