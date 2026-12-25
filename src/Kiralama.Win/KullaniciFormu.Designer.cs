@@ -62,7 +62,7 @@ namespace Kiralama.Win {
             // accordionControlElement1
             // 
             accordionControlElement1.Name = "accordionControlElement1";
-            accordionControlElement1.Text = "Ana sayfa";
+            accordionControlElement1.Text = "Hesap ayarları";
             // 
             // fluentDesignFormControl1
             // 
