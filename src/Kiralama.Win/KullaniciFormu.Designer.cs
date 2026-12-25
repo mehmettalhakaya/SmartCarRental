@@ -22,7 +22,8 @@ namespace Kiralama.Win {
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             components = new System.ComponentModel.Container();
             fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
@@ -37,19 +38,21 @@ namespace Kiralama.Win {
             // fluentDesignFormContainer1
             // 
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
-            fluentDesignFormContainer1.Location = new Point(259, 46);
+            fluentDesignFormContainer1.Location = new Point(173, 31);
+            fluentDesignFormContainer1.Margin = new Padding(2, 2, 2, 2);
             fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
-            fluentDesignFormContainer1.Size = new Size(432, 427);
+            fluentDesignFormContainer1.Size = new Size(666, 493);
             fluentDesignFormContainer1.TabIndex = 0;
             // 
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
             accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement1 });
-            accordionControl1.Location = new Point(0, 46);
+            accordionControl1.Location = new Point(0, 31);
+            accordionControl1.Margin = new Padding(2, 2, 2, 2);
             accordionControl1.Name = "accordionControl1";
             accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
-            accordionControl1.Size = new Size(259, 427);
+            accordionControl1.Size = new Size(173, 493);
             accordionControl1.TabIndex = 1;
             accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
             // 
@@ -63,8 +66,9 @@ namespace Kiralama.Win {
             fluentDesignFormControl1.FluentDesignForm = this;
             fluentDesignFormControl1.Location = new Point(0, 0);
             fluentDesignFormControl1.Manager = fluentFormDefaultManager1;
+            fluentDesignFormControl1.Margin = new Padding(2, 2, 2, 2);
             fluentDesignFormControl1.Name = "fluentDesignFormControl1";
-            fluentDesignFormControl1.Size = new Size(691, 46);
+            fluentDesignFormControl1.Size = new Size(839, 31);
             fluentDesignFormControl1.TabIndex = 2;
             fluentDesignFormControl1.TabStop = false;
             // 
@@ -74,14 +78,15 @@ namespace Kiralama.Win {
             // 
             // KullaniciFormu
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(691, 473);
+            ClientSize = new Size(839, 524);
             ControlContainer = fluentDesignFormContainer1;
             Controls.Add(fluentDesignFormContainer1);
             Controls.Add(accordionControl1);
             Controls.Add(fluentDesignFormControl1);
             FluentDesignFormControl = fluentDesignFormControl1;
+            Margin = new Padding(2, 2, 2, 2);
             Name = "KullaniciFormu";
             NavigationControl = accordionControl1;
             Text = "Akıllı Araç Kiralama · Kullanıcı";
