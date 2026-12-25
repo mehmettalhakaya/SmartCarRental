@@ -46,3 +46,11 @@ Bu davranışları tasarlarken [OWASP kimlik doğrulama](https://cheatsheetserie
 İki geçici kullanıcıyla masaüstü istemcisinden site API’sine ve site API’sinden masaüstü istemcisine giriş test edildi. Profil adı, e-posta ve şifre değiştirildi. Eski oturum reddedildi. İki test kaydı da kaldırıldı. Yönetici görünümü temsili profille doğrulandı. Gerçek yönetici bilgileri kullanılmadı.
 
 Şifre sıfırlama için izinli bir hesaba tek bir istek gönderildi. Site hizmetinin başarılı yanıtı ve geçerli bağlantı kaydı doğrulandı. Alıcının parolası değiştirilmedi. Kişisel adresler, parolalar ve sıfırlama bağlantıları bu belgede yer almaz.
+
+## Sıfırlama e-postası
+
+[Masaüstü önizlemesi](SifreEpostasi.png) · [Telefon önizlemesi](SifreEpostasiMobil.png)
+
+Gönderici ve sıfırlama süresi değişmedi. HTML ve düz metin aynı bağlantıyı taşır. Anahtar çizimi herkese aynı sabit adresten sunulur. Görsel kapalı olsa da işlem düğmesi ve süre bilgisi metin olarak okunabilir.
+
+Site yeniden yayımlanırken `site/smartcar-reset-mail.cjs` dosyasını uygulama köküne, `site/public/mtk-key.png` dosyasını sitenin public klasörüne dahil edin. Önceki hesap entegrasyonunu içeren sunucu kaynağı için `site/integrate-reset-mail.cjs` yalnızca bilinen eski mesaj gövdesini değiştirir. Güncel kaynakta tekrar değişiklik yapmaz. Çevrimdışı testler için depo kökünde `node --test site/profile.test.cjs site/reset-mail.test.cjs` çalıştırın.
