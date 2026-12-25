@@ -62,7 +62,7 @@ Bu isteği siz yapmadıysanız e-postayı yok sayabilirsiniz. Şifreniz değişm
         </td></tr>
         <tr><td class="content" align="left" style="padding:32px 40px 30px">
           <p style="font-size:18px;line-height:26px;margin:0 0 10px;color:#171c19;overflow-wrap:anywhere;word-break:break-word">Merhaba <strong>${name}</strong>,</p>
-          <p style="font-size:16px;line-height:25px;color:#444d49;margin:0 0 24px">Hesabınız için bir şifre sıfırlama isteği aldık. Yeni şifrenizi bu bağlantıyla belirleyebilirsiniz.</p>
+          <p style="font-size:16px;line-height:25px;color:#444d49;margin:0 0 24px">Hesabınız için bir şifre sıfırlama isteği aldık.<br>Yeni şifrenizi bu bağlantıyla belirleyebilirsiniz.</p>
           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
             <tr><td align="center" bgcolor="#c9f06b" style="border-radius:12px;background:#c9f06b;mso-padding-alt:17px 12px">
               <a href="${href}" style="display:block;padding:17px 12px;color:#101610;font:700 16px/22px Arial,Helvetica,sans-serif;text-decoration:none;border-radius:12px">Yeni şifre belirle &nbsp;&nbsp;<span aria-hidden="true" style="font-size:20px;line-height:18px">&#8594;</span></a>
