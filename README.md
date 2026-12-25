@@ -4,14 +4,14 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
-## 1. gün sürümü
+## 2. gün sürümü
 
-Giriş ekranı kullanıcı adı veya e-posta ve şifre alır. Giriş doğrulanırsa sitenin bildirdiği role göre kullanıcı veya yönetici paneli açılır. Şifremi unuttum seçeneği sitenin mevcut e-posta akışını çağırır. Bu ekrandaki dolu gönderimler gerçek siteye gider. Yalnızca kendi hesabınızı kullanın.
+[Giriş, kayıt, şifre kurtarma ve profil ayarları](docs/Hesaplar.md) mtkaya.me hesabını kullanır. Kayıt ve profil değişiklikleri ortak hesapta gerçekleşir. Gerçek e-posta gönderilebildiği için yalnızca kendi bilgilerinizle deneyin.
 
 | Alan | Hazır | Kalan |
 | --- | --- | --- |
-| Hesap | Giriş, kayıt ve sıfırlama istemcisi. Giriş ve sıfırlama form olayları. Sahte HTTP yanıtlarıyla testler. | Kayıt ekranının aynı forma eklenmesi, profil düzenleme ve izinli hesapla uçtan uca doğrulama. |
-| Paneller | İki DevExpress FluentDesignForm ve menü başlangıçları. | Listeleme, düzenleme, ana sayfa, profil ve asistan içerikleri. |
+| Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | Son teslim öncesi senaryoları tekrar çalıştırma. |
+| Paneller | İki DevExpress FluentDesignForm içine yerleştirilen ortak profil denetimi. | Araç, müşteri, kiralama ve kaza içerikleri, ana sayfa ve asistan. |
 | Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. İşlem içinde CRUD deneyi. | Masaüstü ile kiralama tabloları arasındaki yetkili API ve eşzamanlılık testi. |
 | İş kuralları | Tarih çakışması, ücret ve iptal hesabı için C# sınıfları. | Panel ve API düzeyinde iş akışı. |
 | Yapay zekâ | Türkçe TF-IDF sınıflandırıcısı, bağlam seçimi ve yerel token ölçümü. | Panellere entegrasyon, bağımsız doğruluk testi ve yanıt üretimi. |
@@ -23,7 +23,7 @@ Windows, Visual Studio 2026, .NET masaüstü geliştirme araçları, .NET 10 SDK
 1. `Kiralama.slnx` dosyasını Visual Studio'da açın.
 2. `Kiralama.Win` projesini başlangıç projesi seçin. F5 ile çalıştırın.
 3. Tasarım görünümü için `GirisFormu.cs`, `KullaniciFormu.cs` veya `YoneticiFormu.cs` seçiliyken Shift+F7 tuşlarına basın. Her formun tasarımcı ve kaynak dosyaları aynı düğüm altında gruplanır.
-4. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifre sıfırlamayı seçtiğinizde parola alanının devre dışı kaldığını doğrulayın.
+4. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifre sıfırlamayı seçtiğinizde parola alanının devre dışı kaldığını doğrulayın.
 
 Komut satırında proje kökünden şu komutları çalıştırabilirsiniz.
 
@@ -42,6 +42,6 @@ Ollama yalnızca token ölçümü için gereklidir. Altı soruluk deneyde giriş
 - `Kiralama.Data` ortak sitenin HTTPS hesap istemcisini içerir. Oturum belirteci yalnızca bellekte tutulur.
 - `Kiralama.Ai` eğitim ve bilgi metinlerini yerel olarak okur. Sınıf merkezlerini eğitim örneklerinden hesaplar.
 - `Kiralama.Win` üç DevExpress formundan oluşur. Formlar DevExpress WinForms Form, Fluent Design Form ve LoginView tasarımcı şablonlarına dayanır.
-- `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir.
+- `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir. Site modülünün testleri için Node.js 24 ile `node --test site/profile.test.cjs` çalıştırın.
 
 Bu projede kod geliştirme, deney düzeni, testler ve belgeleme için OpenAI Codex desteği kullanıldı. Uygulamada eğitilen konu modeli ve ölçüm için kullanılan hazır Qwen modeli ayrı bileşenlerdir.
