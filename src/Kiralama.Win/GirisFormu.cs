@@ -1,4 +1,5 @@
 using DevExpress.XtraEditors;
+using DevExpress.XtraLayout.Utils;
 using Kiralama.Core;
 
 namespace Kiralama.Win;
@@ -6,22 +7,46 @@ namespace Kiralama.Win;
 public partial class GirisFormu : XtraForm
 {
     private readonly CancellationTokenSource kapanis = new();
+    private bool kayit;
+    private readonly GirisViewModel model;
 
     public GirisFormu()
     {
         InitializeComponent();
+        model = mvvmContext.IsDesignMode ? new GirisViewModel() : mvvmContext.GetViewModel<GirisViewModel>();
         if (mvvmContext.IsDesignMode) return;
         AcceptButton = sbLogin;
         closeButton.Click += (_, _) => Close();
         FormClosed += (_, _) => kapanis.Cancel();
         sbLogin.Click += Gonder;
-        sifremiUnuttum.CheckedChanged += (_, _) =>
+        simpleButton1.Click += (_, _) =>
         {
-            passwordTextEdit.Text = "";
-            passwordTextEdit.Enabled = !sifremiUnuttum.Checked;
-            sbLogin.Text = sifremiUnuttum.Checked ? "Bağlantı al" : "Giriş yap";
-            labelControl2.Text = "";
+            kayit = !kayit;
+            sifremiUnuttum.Checked = false;
+            userNameTextEdit.Text = "";
+            mruEdit1.Text = "";
+            DurumuUygula();
+            userNameTextEdit.Focus();
         };
+        sifremiUnuttum.CheckedChanged += (_, _) => DurumuUygula();
+        DurumuUygula();
+    }
+
+    private void DurumuUygula()
+    {
+        bool sifirla = !kayit && sifremiUnuttum.Checked;
+        passwordTextEdit.Text = textEdit1.Text = "";
+        passwordTextEdit.Enabled = !sifirla;
+        labelControl2.Text = "";
+        layoutControlItem3.Visibility = layoutControlItem4.Visibility =
+            kayit ? LayoutVisibility.Always : LayoutVisibility.Never;
+        lciRememberMeCheckEdit.Visibility = kayit ? LayoutVisibility.Never : LayoutVisibility.Always;
+        lciUserNameTextEdit.Text = kayit ? "Kullanıcı adı" : "Kullanıcı adı veya e-posta";
+        sbLogin.Text = kayit ? "Kayıt ol" : sifirla ? "Bağlantı al" : "Giriş yap";
+        simpleButton1.Text = kayit ? "Geri dön" : "Kayıt ol";
+        labelControl1.Text = kayit ? "mtkaya.me hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
+            : sifirla ? "Şifre yenileme bağlantısını kayıtlı e-postanıza gönderin."
+            : "mtkaya.me hesabınızla giriş yapın";
     }
 
     private async void Gonder(object? sender, EventArgs e)
@@ -31,41 +56,55 @@ public partial class GirisFormu : XtraForm
         labelControl2.Text = "Lütfen bekleyin…";
         try
         {
-            var hesaplar = mvvmContext.GetViewModel<GirisViewModel>().Hesaplar;
             string kimlik = userNameTextEdit.Text;
-            if (sifremiUnuttum.Checked)
+            if (!kayit && sifremiUnuttum.Checked)
             {
-                await hesaplar.SifirlaAsync(kimlik, kapanis.Token);
-                if (!IsDisposed) labelControl2.Text = "Kayıtlıysa e-postanızı kontrol edin.";
+                await model.Hesaplar.SifirlaAsync(kimlik, kapanis.Token);
+                if (IsDisposed) return;
+                sifremiUnuttum.Checked = false;
+                labelControl1.Text = "Hesap kayıtlıysa bağlantı gönderildi. E-postanızı kontrol edin.";
                 return;
             }
 
-            var oturum = await hesaplar.GirisAsync(kimlik, passwordTextEdit.Text, kapanis.Token);
+            if (kayit && textEdit1.Text != passwordTextEdit.Text)
+                throw new HesapHatasi("İki şifre eşleşmiyor.");
+            var oturum = kayit
+                ? await model.Hesaplar.KaydolAsync(kimlik, mruEdit1.Text, passwordTextEdit.Text, kapanis.Token)
+                : await model.Hesaplar.GirisAsync(kimlik, passwordTextEdit.Text, kapanis.Token);
             if (IsDisposed) return;
-            passwordTextEdit.Text = "";
-            labelControl2.Text = "";
+            kayit = false;
+            userNameTextEdit.Text = mruEdit1.Text = "";
+            DurumuUygula();
             PanelAc(oturum);
         }
         catch (HesapHatasi hata)
         {
-            if (!IsDisposed) labelControl2.Text = hata.Message;
+            if (!IsDisposed) labelControl1.Text = hata.Message;
         }
         catch (OperationCanceledException) when (kapanis.IsCancellationRequested) { }
         finally
         {
-            if (!IsDisposed) dataLayoutControl1.Enabled = true;
+            if (!IsDisposed)
+            {
+                labelControl2.Text = "";
+                dataLayoutControl1.Enabled = true;
+            }
         }
     }
 
     private void PanelAc(Oturum oturum)
     {
+        void Sonuc(string mesaj)
+        {
+            if (mesaj.Length > 0) labelControl1.Text = mesaj;
+        }
+
         using Form panel = oturum.Rol switch
         {
-            Rol.Yonetici => new YoneticiFormu(),
-            Rol.Kullanici => new KullaniciFormu(),
+            Rol.Yonetici => new YoneticiFormu(oturum, model.Profiller, Sonuc),
+            Rol.Kullanici => new KullaniciFormu(oturum, model.Profiller, Sonuc),
             _ => throw new HesapHatasi("Yetki doğrulanamadı.")
         };
-        panel.Tag = oturum;
         Hide();
         try { panel.ShowDialog(); }
         finally { if (!IsDisposed) Show(); }
