@@ -19,12 +19,12 @@ public partial class GirisFormu : XtraForm
         closeButton.Click += (_, _) => Close();
         FormClosed += (_, _) => kapanis.Cancel();
         sbLogin.Click += Gonder;
-        simpleButton1.Click += (_, _) =>
+        kayitGecis.Click += (_, _) =>
         {
             kayit = !kayit;
             sifremiUnuttum.Checked = false;
             userNameTextEdit.Text = "";
-            mruEdit1.Text = "";
+            epostaAlani.Text = "";
             DurumuUygula();
             userNameTextEdit.Focus();
         };
@@ -35,16 +35,16 @@ public partial class GirisFormu : XtraForm
     private void DurumuUygula()
     {
         bool sifirla = !kayit && sifremiUnuttum.Checked;
-        passwordTextEdit.Text = textEdit1.Text = "";
+        passwordTextEdit.Text = sifreTekrari.Text = "";
         passwordTextEdit.Enabled = !sifirla;
-        labelControl2.Text = "";
-        layoutControlItem3.Visibility = layoutControlItem4.Visibility =
+        durum.Text = "";
+        epostaSatiri.Visibility = tekrarSatiri.Visibility =
             kayit ? LayoutVisibility.Always : LayoutVisibility.Never;
-        lciRememberMeCheckEdit.Visibility = kayit ? LayoutVisibility.Never : LayoutVisibility.Always;
+        sifirlamaSatiri.Visibility = kayit ? LayoutVisibility.Never : LayoutVisibility.Always;
         lciUserNameTextEdit.Text = kayit ? "Kullanıcı adı" : "Kullanıcı adı veya e-posta";
         sbLogin.Text = kayit ? "Kayıt ol" : sifirla ? "Bağlantı al" : "Giriş yap";
-        simpleButton1.Text = kayit ? "Geri dön" : "Kayıt ol";
-        labelControl1.Text = kayit ? "mtkaya.me hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
+        kayitGecis.Text = kayit ? "Geri dön" : "Kayıt ol";
+        yonlendirme.Text = kayit ? "mtkaya.me hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
             : sifirla ? "Şifre yenileme bağlantısını kayıtlı e-postanıza gönderin."
             : "mtkaya.me hesabınızla giriş yapın";
     }
@@ -53,7 +53,7 @@ public partial class GirisFormu : XtraForm
     {
         if (!dataLayoutControl1.Enabled) return;
         dataLayoutControl1.Enabled = false;
-        labelControl2.Text = "Lütfen bekleyin…";
+        durum.Text = "Lütfen bekleyin…";
         try
         {
             string kimlik = userNameTextEdit.Text;
@@ -62,31 +62,31 @@ public partial class GirisFormu : XtraForm
                 await model.Hesaplar.SifirlaAsync(kimlik, kapanis.Token);
                 if (IsDisposed) return;
                 sifremiUnuttum.Checked = false;
-                labelControl1.Text = "Hesap kayıtlıysa bağlantı gönderildi. E-postanızı kontrol edin.";
+                yonlendirme.Text = "Hesap kayıtlıysa bağlantı gönderildi. E-postanızı kontrol edin.";
                 return;
             }
 
-            if (kayit && textEdit1.Text != passwordTextEdit.Text)
+            if (kayit && sifreTekrari.Text != passwordTextEdit.Text)
                 throw new HesapHatasi("İki şifre eşleşmiyor.");
             var oturum = kayit
-                ? await model.Hesaplar.KaydolAsync(kimlik, mruEdit1.Text, passwordTextEdit.Text, kapanis.Token)
+                ? await model.Hesaplar.KaydolAsync(kimlik, epostaAlani.Text, passwordTextEdit.Text, kapanis.Token)
                 : await model.Hesaplar.GirisAsync(kimlik, passwordTextEdit.Text, kapanis.Token);
             if (IsDisposed) return;
             kayit = false;
-            userNameTextEdit.Text = mruEdit1.Text = "";
+            userNameTextEdit.Text = epostaAlani.Text = "";
             DurumuUygula();
             PanelAc(oturum);
         }
         catch (HesapHatasi hata)
         {
-            if (!IsDisposed) labelControl1.Text = hata.Message;
+            if (!IsDisposed) yonlendirme.Text = hata.Message;
         }
         catch (OperationCanceledException) when (kapanis.IsCancellationRequested) { }
         finally
         {
             if (!IsDisposed)
             {
-                labelControl2.Text = "";
+                durum.Text = "";
                 dataLayoutControl1.Enabled = true;
             }
         }
@@ -96,7 +96,7 @@ public partial class GirisFormu : XtraForm
     {
         void Sonuc(string mesaj)
         {
-            if (mesaj.Length > 0) labelControl1.Text = mesaj;
+            if (mesaj.Length > 0) yonlendirme.Text = mesaj;
         }
 
         using Form panel = oturum.Rol switch
