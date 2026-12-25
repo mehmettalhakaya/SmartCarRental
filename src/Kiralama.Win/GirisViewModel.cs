@@ -5,5 +5,7 @@ namespace Kiralama.Win;
 
 public class GirisViewModel
 {
-    public IHesapServisi Hesaplar { get; } = new SiteHesapServisi();
+    private readonly SiteHesapServisi site = new();
+    public IHesapServisi Hesaplar => site;
+    public IProfilServisi Profiller => site;
 }
