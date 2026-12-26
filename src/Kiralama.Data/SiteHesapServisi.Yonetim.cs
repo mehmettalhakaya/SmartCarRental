@@ -49,4 +49,7 @@ public sealed partial class SiteHesapServisi
 
     public Task<MusteriSatiri[]> MusterilerAsync(Oturum oturum, CancellationToken iptal) =>
         YonetimAsync<MusteriSatiri[]>(oturum, HttpMethod.Get, "customers", iptal);
+
+    public Task<HizmetSatiri[]> HizmetlerAsync(Oturum oturum, CancellationToken iptal) =>
+        YonetimAsync<HizmetSatiri[]>(oturum, HttpMethod.Get, "services", iptal);
 }
