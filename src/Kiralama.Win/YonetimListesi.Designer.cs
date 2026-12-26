@@ -166,8 +166,8 @@ namespace Kiralama.Win {
             //
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            Controls.Add(ribbonStatusBar);
             Controls.Add(gridControl);
+            Controls.Add(ribbonStatusBar);
             Controls.Add(ribbonControl);
             Name = "YonetimListesi";
             Size = new System.Drawing.Size(800, 600);
