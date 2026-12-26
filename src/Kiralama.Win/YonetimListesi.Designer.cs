@@ -92,7 +92,7 @@ namespace Kiralama.Win {
             //
             // bsiRecordsCount
             //
-            bsiRecordsCount.Caption = "RECORDS : 0";
+            bsiRecordsCount.Caption = "0 kayıt";
             bsiRecordsCount.Id = 15;
             bsiRecordsCount.Name = "bsiRecordsCount";
             bsiRecordsCount.TextAlignment = System.Drawing.StringAlignment.Near;
