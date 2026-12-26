@@ -87,6 +87,11 @@ public partial class YonetimListesi : XtraUserControl
             gridView.Columns.Clear();
             gridControl.DataSource = liste;
             gridView.PopulateColumns();
+            if (gridView.Columns[nameof(KazaSatiri.Tarih)] is { } tarih)
+            {
+                tarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+                tarih.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
+            }
             foreach (var alan in new[] { "GunlukBedel", "Bedel", "Toplam" })
             {
                 var sutun = gridView.Columns[alan];
