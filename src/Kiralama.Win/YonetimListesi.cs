@@ -19,6 +19,10 @@ public partial class YonetimListesi : XtraUserControl
         InitializeComponent();
         Disposed += (_, _) => iptal.Cancel();
         bbiNew.ItemClick += (_, _) => Duzenle(new AracSatiri());
+        bbiEdit.ItemClick += (_, _) =>
+        {
+            if (gridView.GetFocusedRow() is AracSatiri arac) Duzenle(arac);
+        };
         bbiRefresh.ItemClick += async (_, _) =>
         {
             if (taslak != null) OkumayaDon();
