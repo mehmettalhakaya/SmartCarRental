@@ -19,6 +19,10 @@ public partial class YoneticiFormu : FluentDesignForm
             Close();
         };
         Shown += async (_, _) => await profilAyarlari1.BaglaAsync(oturum, servis);
-        accordionControlElement1.Click += (_, _) => profilAyarlari1.Select();
+    }
+
+    private void accordionControlElement1_Click(object? sender, EventArgs e)
+    {
+        profilAyarlari1.Select();
     }
 }
