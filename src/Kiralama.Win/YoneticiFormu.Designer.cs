@@ -92,9 +92,10 @@ namespace Kiralama.Win {
             // 
             // yonetimListesi1
             // 
-            yonetimListesi1.Location = new Point(1, 1);
+            yonetimListesi1.Dock = DockStyle.Fill;
+            yonetimListesi1.Location = new Point(0, 0);
             yonetimListesi1.Name = "yonetimListesi1";
-            yonetimListesi1.Size = new Size(800, 600);
+            yonetimListesi1.Size = new Size(920, 600);
             yonetimListesi1.TabIndex = 1;
             // 
             // YoneticiFormu
