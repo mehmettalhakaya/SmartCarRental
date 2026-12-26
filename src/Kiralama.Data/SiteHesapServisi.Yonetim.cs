@@ -69,4 +69,11 @@ public sealed partial class SiteHesapServisi
             throw new HesapHatasi("Araç kaydı doğrulanamadı. Listeyi yenileyin.");
         return sonuc.Id;
     }
+
+    public async Task SilAsync(Oturum oturum, long id, CancellationToken iptal)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
+        var sonuc = await YonetimAsync<IslemSonucu>(oturum, HttpMethod.Delete, $"vehicles/{id}", iptal);
+        if (sonuc.Id != id) throw new HesapHatasi("Silme doğrulanamadı. Listeyi yenileyin.");
+    }
 }
