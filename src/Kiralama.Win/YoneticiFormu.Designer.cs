@@ -72,6 +72,7 @@ namespace Kiralama.Win {
             // accordionControlElement1
             // 
             accordionControlElement1.Name = "accordionControlElement1";
+            accordionControlElement1.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             accordionControlElement1.Text = "Hesap ayarları";
             accordionControlElement1.Click += accordionControlElement1_Click;
             // 
