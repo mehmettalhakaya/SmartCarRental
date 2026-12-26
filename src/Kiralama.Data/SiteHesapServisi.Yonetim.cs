@@ -43,4 +43,7 @@ public sealed partial class SiteHesapServisi
             throw new HesapHatasi("İstek zaman aşımına uğradı. Listeyi yenileyin.");
         }
     }
+
+    public Task<AracSatiri[]> AraclarAsync(Oturum oturum, CancellationToken iptal) =>
+        YonetimAsync<AracSatiri[]>(oturum, HttpMethod.Get, "vehicles", iptal);
 }
