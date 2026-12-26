@@ -59,6 +59,9 @@ public partial class YonetimListesi : XtraUserControl
         if (mesgul) return;
         ribbonPage1.Text = baslik;
         araclar = typeof(T) == typeof(AracSatiri);
+        bbiNew.Visibility = bbiEdit.Visibility = bbiDelete.Visibility = araclar
+            ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
+        ribbonPageGroup2.Visible = araclar;
         yenile = async () =>
         {
             var liste = await getir(iptal.Token);
