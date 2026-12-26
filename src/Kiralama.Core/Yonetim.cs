@@ -29,3 +29,6 @@ public sealed record MusteriSatiri([property: DisplayName("Hesap no")] int Id,
     [property: DisplayName("Kullanıcı adı")] string KullaniciAdi,
     [property: DisplayName("E-posta")] string Eposta, string Durum,
     [property: DisplayName("Rezervasyon sayısı")] int RezervasyonSayisi);
+
+public sealed record HizmetSatiri([property: Browsable(false)] long Id,
+    [property: DisplayName("Ek hizmet")] string Ad, [property: DisplayName("Ücret (₺)")] decimal Bedel);
