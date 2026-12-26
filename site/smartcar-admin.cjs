@@ -3,7 +3,14 @@
 const root = '/api/rental/admin/';
 const queries = {
   vehicles: `SELECT id, plaka, marka, model, gunluk_bedel AS gunlukBedel
-    FROM arac_kiralama.araclar ORDER BY plaka`
+    FROM arac_kiralama.araclar ORDER BY plaka`,
+  customers: `SELECT u.id, u.username AS kullaniciAdi, u.email AS eposta,
+           IF(u.is_active, 'Aktif', 'Pasif') AS durum,
+           COUNT(r.id) AS rezervasyonSayisi
+    FROM users u LEFT JOIN arac_kiralama.musteriler m ON m.site_kullanici_id=u.id
+    LEFT JOIN arac_kiralama.rezervasyonlar r ON r.musteri_id=m.id
+    WHERE u.role='user'
+    GROUP BY u.id, u.username, u.email, u.is_active ORDER BY u.username`
 };
 
 function handle(action) {
