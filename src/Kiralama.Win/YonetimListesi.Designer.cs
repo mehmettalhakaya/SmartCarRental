@@ -143,7 +143,7 @@ namespace Kiralama.Win {
             ribbonPageGroup1.ItemLinks.Add(bbiRefresh);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.ShowCaptionButton = false;
-            ribbonPageGroup1.Text = "Tasks";
+            ribbonPageGroup1.Text = "İşlemler";
             //
             // ribbonPageGroup2
             //
