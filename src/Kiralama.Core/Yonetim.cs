@@ -1,0 +1,26 @@
+using System.ComponentModel;
+
+namespace Kiralama.Core;
+
+public sealed record AracSatiri
+{
+    [Browsable(false)] public long Id { get; init; }
+    public string Plaka { get; set; } = "";
+    public string Marka { get; set; } = "";
+    public string Model { get; set; } = "";
+    [DisplayName("Günlük ücret (₺)")] public decimal GunlukBedel { get; set; }
+
+    public AracSatiri Dogrula()
+    {
+        string plaka = (Plaka ?? "").Trim().Replace(" ", "").ToUpperInvariant();
+        string marka = (Marka ?? "").Trim(), model = (Model ?? "").Trim();
+        if (plaka.Length is < 2 or > 15 || !plaka.All(char.IsAsciiLetterOrDigit))
+            throw new HesapHatasi("Plakayı 2–15 harf veya rakamla yazın.");
+        if (marka.Length is < 1 or > 50 || model.Length is < 1 or > 80 ||
+            marka.Any(char.IsControl) || model.Any(char.IsControl))
+            throw new HesapHatasi("Marka (1–50) ve model (1–80) alanlarını kontrol edin.");
+        if (GunlukBedel is <= 0 or > 9999999999.99m || decimal.Round(GunlukBedel, 2) != GunlukBedel)
+            throw new HesapHatasi("Pozitif bir günlük ücret girin. En fazla iki ondalık basamak kullanın.");
+        return this with { Plaka = plaka, Marka = marka, Model = model };
+    }
+}
