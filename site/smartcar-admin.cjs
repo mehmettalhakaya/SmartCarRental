@@ -11,7 +11,18 @@ const queries = {
     LEFT JOIN arac_kiralama.rezervasyonlar r ON r.musteri_id=m.id
     WHERE u.role='user'
     GROUP BY u.id, u.username, u.email, u.is_active ORDER BY u.username`,
-  services: `SELECT id, ad, bedel FROM arac_kiralama.ek_hizmetler ORDER BY ad`
+  services: `SELECT id, ad, bedel FROM arac_kiralama.ek_hizmetler ORDER BY ad`,
+  reservations: `SELECT r.id, COALESCE(u.username, 'Silinmiş hesap') AS musteri, a.plaka,
+           DATE_FORMAT(r.baslangic,'%Y-%m-%d') AS baslangic,
+           DATE_FORMAT(r.bitis,'%Y-%m-%d') AS bitis,
+           DATEDIFF(r.bitis, r.baslangic)*r.gunluk_bedel +
+             COALESCE((SELECT SUM(h.bedel) FROM arac_kiralama.rezervasyon_hizmetleri h
+                       WHERE h.rezervasyon_id=r.id),0) AS toplam,
+           IF(r.iptal_zamani IS NULL, 'Onaylı', 'İptal') AS durum
+    FROM arac_kiralama.rezervasyonlar r
+    JOIN arac_kiralama.musteriler m ON m.id=r.musteri_id
+    LEFT JOIN users u ON u.id=m.site_kullanici_id
+    JOIN arac_kiralama.araclar a ON a.id=r.arac_id ORDER BY r.id DESC`
 };
 
 function handle(action) {
