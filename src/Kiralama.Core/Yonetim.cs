@@ -24,3 +24,8 @@ public sealed record AracSatiri
         return this with { Plaka = plaka, Marka = marka, Model = model };
     }
 }
+
+public sealed record MusteriSatiri([property: DisplayName("Hesap no")] int Id,
+    [property: DisplayName("Kullanıcı adı")] string KullaniciAdi,
+    [property: DisplayName("E-posta")] string Eposta, string Durum,
+    [property: DisplayName("Rezervasyon sayısı")] int RezervasyonSayisi);
