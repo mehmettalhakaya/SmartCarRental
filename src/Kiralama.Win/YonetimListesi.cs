@@ -9,6 +9,8 @@ public partial class YonetimListesi : XtraUserControl
     private Func<Task>? yenile;
     private bool mesgul;
     private bool araclar;
+    private AracSatiri? taslak;
+    internal event Func<AracSatiri, CancellationToken, Task<long>>? Kaydet;
     internal event Action<string>? OturumuKapat;
     internal event Action<bool>? GezisIzni;
 
@@ -16,16 +18,23 @@ public partial class YonetimListesi : XtraUserControl
     {
         InitializeComponent();
         Disposed += (_, _) => iptal.Cancel();
-        bbiRefresh.ItemClick += async (_, _) => await CalistirAsync(YenileAsync);
+        bbiNew.ItemClick += (_, _) => Duzenle(new AracSatiri());
+        bbiRefresh.ItemClick += async (_, _) =>
+        {
+            if (taslak != null) OkumayaDon();
+            await CalistirAsync(YenileAsync);
+        };
+        bbiKaydet.ItemClick += async (_, _) => await KaydetAsync();
         gridView.FocusedRowChanged += (_, _) => Komutlar();
     }
 
     private void Komutlar()
     {
-        bbiNew.Enabled = araclar && !mesgul;
+        bbiNew.Enabled = araclar && !mesgul && taslak == null;
         bbiEdit.Enabled = bbiDelete.Enabled = bbiNew.Enabled && gridView.GetFocusedRow() is AracSatiri;
         bbiRefresh.Enabled = !mesgul;
-        bbiKaydet.Enabled = false;
+        bbiKaydet.Enabled = !mesgul && taslak != null;
+        bbiRefresh.Caption = taslak == null ? "Yenile" : "Vazgeç";
     }
 
     internal async Task ListeleAsync<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
@@ -89,9 +98,54 @@ public partial class YonetimListesi : XtraUserControl
             if (!IsDisposed)
             {
                 gridControl.Enabled = true;
-                GezisIzni?.Invoke(true);
+                GezisIzni?.Invoke(taslak == null);
                 Komutlar();
             }
         }
+    }
+
+    private void Duzenle(AracSatiri arac)
+    {
+        if (!araclar || mesgul || taslak != null) return;
+        GezisIzni?.Invoke(false);
+        taslak = arac with { };
+        Goster(new[] { taslak });
+        gridView.OptionsBehavior.ReadOnly = false;
+        gridView.OptionsBehavior.Editable = true;
+        gridView.OptionsCustomization.AllowFilter = false;
+        bsiRecordsCount.Caption = "Hücreleri doldurup Kaydet’e basın. İptal etmek için Vazgeç’i seçin.";
+        Komutlar();
+        gridControl.Focus();
+        gridView.FocusedColumn = gridView.Columns[nameof(arac.Plaka)];
+        gridView.ShowEditor();
+    }
+
+    private void OkumayaDon()
+    {
+        gridView.HideEditor();
+        gridView.OptionsBehavior.Editable = false;
+        gridView.OptionsBehavior.ReadOnly = true;
+        gridView.OptionsCustomization.AllowFilter = true;
+        taslak = null;
+    }
+
+    private async Task KaydetAsync()
+    {
+        if (mesgul || taslak == null || Kaydet == null) return;
+        if (!gridView.PostEditor() || !gridView.UpdateCurrentRow())
+        {
+            bsiRecordsCount.Caption = "Hücredeki değeri kontrol edin.";
+            return;
+        }
+        await CalistirAsync(async () =>
+        {
+            long id = await Kaydet(taslak, iptal.Token);
+            if (IsDisposed) return;
+            OkumayaDon();
+            await YenileAsync();
+            if (IsDisposed) return;
+            gridView.FocusedRowHandle = gridView.LocateByValue(nameof(AracSatiri.Id), id);
+            bsiRecordsCount.Caption = $"Araç kaydedildi.   •   {gridView.DataRowCount} kayıt";
+        });
     }
 }
