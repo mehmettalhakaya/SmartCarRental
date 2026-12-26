@@ -151,7 +151,7 @@ namespace Kiralama.Win {
             ribbonPageGroup2.ItemLinks.Add(bbiKaydet);
             ribbonPageGroup2.Name = "ribbonPageGroup2";
             ribbonPageGroup2.ShowCaptionButton = false;
-            ribbonPageGroup2.Text = "Print and Export";
+            ribbonPageGroup2.Text = "Değişiklikler";
             //
             // ribbonStatusBar
             //
