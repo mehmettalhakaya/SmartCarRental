@@ -58,4 +58,15 @@ public sealed partial class SiteHesapServisi
 
     public Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal) =>
         YonetimAsync<KazaSatiri[]>(oturum, HttpMethod.Get, "accidents", iptal);
+
+    public async Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal)
+    {
+        var a = arac.Dogrula();
+        ArgumentOutOfRangeException.ThrowIfNegative(a.Id);
+        var sonuc = await YonetimAsync<IslemSonucu>(oturum, a.Id == 0 ? HttpMethod.Post : HttpMethod.Put,
+            a.Id == 0 ? "vehicles" : $"vehicles/{a.Id}", iptal, new { a.Plaka, a.Marka, a.Model, a.GunlukBedel });
+        if (sonuc.Id <= 0 || (a.Id != 0 && a.Id != sonuc.Id))
+            throw new HesapHatasi("Araç kaydı doğrulanamadı. Listeyi yenileyin.");
+        return sonuc.Id;
+    }
 }
