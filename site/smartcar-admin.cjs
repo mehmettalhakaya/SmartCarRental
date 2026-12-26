@@ -48,6 +48,19 @@ function handle(action) {
   };
 }
 
+function vehicle(body) {
+  const clean = v => typeof v === 'string' ? v.trim() : '';
+  const plate = clean(body?.plaka).toUpperCase().replace(/ /g, '');
+  const brand = clean(body?.marka);
+  const model = clean(body?.model);
+  const rate = body?.gunlukBedel;
+  if (!/^[A-Z0-9]{2,15}$/.test(plate) || !brand || brand.length > 50 ||
+      !model || model.length > 80 || /[\u0000-\u001f]/.test(brand + model) ||
+      typeof rate !== 'number' || !/^\d{1,10}(\.\d{1,2})?$/.test(String(rate)) || rate <= 0)
+    return null;
+  return [plate, brand, model, rate.toFixed(2)];
+}
+
 module.exports = function register(app, pool, authenticateToken, requireAdmin) {
   const guards = [authenticateToken, requireAdmin];
   for (const [name, sql] of Object.entries(queries)) {
@@ -56,4 +69,12 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
       res.json(rows);
     }));
   }
+
+  app.post(root + 'vehicles', ...guards, handle(async (req, res) => {
+    const values = vehicle(req.body);
+    if (!values) return res.status(400).json({ code: 'invalid' });
+    const [row] = await pool.execute(
+      'INSERT INTO arac_kiralama.araclar (plaka, marka, model, gunluk_bedel) VALUES (?, ?, ?, ?)', values);
+    res.status(201).json({ id: row.insertId });
+  }));
 };
