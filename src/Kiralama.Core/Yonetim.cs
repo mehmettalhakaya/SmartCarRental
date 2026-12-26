@@ -49,3 +49,14 @@ public sealed record KazaSatiri([property: DisplayName("No")] long Id,
     [DisplayName("Olay zamanı (TR)")]
     public DateTime Tarih => Zaman.ToOffset(TimeSpan.FromHours(3)).DateTime;
 }
+
+public interface IYonetimServisi
+{
+    Task<AracSatiri[]> AraclarAsync(Oturum oturum, CancellationToken iptal);
+    Task<MusteriSatiri[]> MusterilerAsync(Oturum oturum, CancellationToken iptal);
+    Task<HizmetSatiri[]> HizmetlerAsync(Oturum oturum, CancellationToken iptal);
+    Task<RezervasyonSatiri[]> RezervasyonlarAsync(Oturum oturum, CancellationToken iptal);
+    Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal);
+    Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal);
+    Task SilAsync(Oturum oturum, long id, CancellationToken iptal);
+}
