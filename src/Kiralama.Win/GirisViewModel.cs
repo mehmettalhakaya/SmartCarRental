@@ -8,4 +8,5 @@ public class GirisViewModel
     private readonly SiteHesapServisi site = new();
     public IHesapServisi Hesaplar => site;
     public IProfilServisi Profiller => site;
+    public IYonetimServisi Yonetim => site;
 }
