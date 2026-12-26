@@ -29,6 +29,7 @@ namespace Kiralama.Win {
             profilAyarlari1 = new ProfilAyarlari();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            musterilerMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
@@ -61,7 +62,7 @@ namespace Kiralama.Win {
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, accordionControlElement1 });
+            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, musterilerMenusu, accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
             accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
@@ -75,6 +76,12 @@ namespace Kiralama.Win {
             araclarMenusu.Name = "araclarMenusu";
             araclarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             araclarMenusu.Text = "Araçlar";
+            //
+            // musterilerMenusu
+            // 
+            musterilerMenusu.Name = "musterilerMenusu";
+            musterilerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            musterilerMenusu.Text = "Müşteriler";
             //
             // accordionControlElement1
             // 
@@ -133,6 +140,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Navigation.AccordionControl accordionControl1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
         private DevExpress.XtraBars.Navigation.AccordionControlElement araclarMenusu;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement musterilerMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private ProfilAyarlari profilAyarlari1;
