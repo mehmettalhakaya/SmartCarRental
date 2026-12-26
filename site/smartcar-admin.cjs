@@ -96,4 +96,7 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
       'UPDATE arac_kiralama.araclar SET plaka=?, marka=?, model=?, gunluk_bedel=? WHERE id=?',
       [...values, id]);
   }));
+
+  app.delete(root + 'vehicles/:id', ...guards, byId((_, id) =>
+    pool.execute('DELETE FROM arac_kiralama.araclar WHERE id=?', [id])));
 };
