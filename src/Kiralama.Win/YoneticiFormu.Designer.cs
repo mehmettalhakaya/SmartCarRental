@@ -26,11 +26,12 @@ namespace Kiralama.Win {
         {
             components = new System.ComponentModel.Container();
             fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
+            profilAyarlari1 = new ProfilAyarlari();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
-            profilAyarlari1 = new ProfilAyarlari();
+            yonetimListesi1 = new YonetimListesi();
             fluentDesignFormContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).BeginInit();
@@ -39,20 +40,29 @@ namespace Kiralama.Win {
             // 
             // fluentDesignFormContainer1
             // 
+            fluentDesignFormContainer1.Controls.Add(yonetimListesi1);
             fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
             fluentDesignFormContainer1.Location = new Point(173, 31);
-            fluentDesignFormContainer1.Margin = new Padding(2, 2, 2, 2);
+            fluentDesignFormContainer1.Margin = new Padding(2);
             fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
             fluentDesignFormContainer1.Size = new Size(666, 493);
             fluentDesignFormContainer1.TabIndex = 0;
+            // 
+            // profilAyarlari1
+            // 
+            profilAyarlari1.AutoValidate = AutoValidate.EnableAllowFocusChange;
+            profilAyarlari1.Location = new Point(50, 9);
+            profilAyarlari1.Name = "profilAyarlari1";
+            profilAyarlari1.Size = new Size(550, 458);
+            profilAyarlari1.TabIndex = 0;
             // 
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
             accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
-            accordionControl1.Margin = new Padding(2, 2, 2, 2);
+            accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
             accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
             accordionControl1.Size = new Size(173, 493);
@@ -69,7 +79,7 @@ namespace Kiralama.Win {
             fluentDesignFormControl1.FluentDesignForm = this;
             fluentDesignFormControl1.Location = new Point(0, 0);
             fluentDesignFormControl1.Manager = fluentFormDefaultManager1;
-            fluentDesignFormControl1.Margin = new Padding(2, 2, 2, 2);
+            fluentDesignFormControl1.Margin = new Padding(2);
             fluentDesignFormControl1.Name = "fluentDesignFormControl1";
             fluentDesignFormControl1.Size = new Size(839, 31);
             fluentDesignFormControl1.TabIndex = 2;
@@ -79,13 +89,12 @@ namespace Kiralama.Win {
             // 
             fluentFormDefaultManager1.Form = this;
             // 
-            // profilAyarlari1
+            // yonetimListesi1
             // 
-            profilAyarlari1.AutoValidate = AutoValidate.EnableAllowFocusChange;
-            profilAyarlari1.Location = new Point(50, 9);
-            profilAyarlari1.Name = "profilAyarlari1";
-            profilAyarlari1.Size = new Size(550, 458);
-            profilAyarlari1.TabIndex = 0;
+            yonetimListesi1.Location = new Point(1, 1);
+            yonetimListesi1.Name = "yonetimListesi1";
+            yonetimListesi1.Size = new Size(800, 600);
+            yonetimListesi1.TabIndex = 1;
             // 
             // YoneticiFormu
             // 
@@ -97,7 +106,7 @@ namespace Kiralama.Win {
             Controls.Add(accordionControl1);
             Controls.Add(fluentDesignFormControl1);
             FluentDesignFormControl = fluentDesignFormControl1;
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "YoneticiFormu";
             NavigationControl = accordionControl1;
             Text = "Akıllı Araç Kiralama · Yönetim";
@@ -116,5 +125,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private ProfilAyarlari profilAyarlari1;
+        private YonetimListesi yonetimListesi1;
     }
 }
