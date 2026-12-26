@@ -1,0 +1,46 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Kiralama.Core;
+
+namespace Kiralama.Data;
+
+public sealed partial class SiteHesapServisi
+{
+    private sealed record IslemSonucu(long Id);
+
+    private async Task<T> YonetimAsync<T>(Oturum oturum, HttpMethod metot, string yol,
+        CancellationToken iptal, object? veri = null)
+    {
+        if (oturum.Rol != Rol.Yonetici) throw new OturumGecersiz();
+        using var istek = new HttpRequestMessage(metot, "https://mtkaya.me/api/rental/admin/" + yol);
+        istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
+        if (veri != null) istek.Content = JsonContent.Create(veri);
+        try
+        {
+            using var cevap = await istemci.SendAsync(istek, iptal);
+            if (cevap.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                throw new OturumGecersiz();
+            if (!cevap.IsSuccessStatusCode)
+                throw new HesapHatasi(cevap.StatusCode switch
+                {
+                    HttpStatusCode.BadRequest => "Araç bilgilerini kontrol edin.",
+                    HttpStatusCode.Conflict when metot == HttpMethod.Delete =>
+                        "Rezervasyonu bulunan araç silinemez.",
+                    HttpStatusCode.Conflict => "Bu plaka zaten kayıtlı.",
+                    HttpStatusCode.NotFound => "Kayıt bulunamadı. Listeyi yenileyin.",
+                    HttpStatusCode.TooManyRequests => "Bir süre bekleyip yeniden deneyin.",
+                    _ => "Yönetim hizmetine erişilemiyor."
+                });
+            return await cevap.Content.ReadFromJsonAsync<T>(iptal)
+                ?? throw new HesapHatasi("Site boş yanıt verdi.");
+        }
+        catch (JsonException) { throw new HesapHatasi("Liste yanıtı okunamadı."); }
+        catch (HttpRequestException) { throw new HesapHatasi("Siteye bağlanılamadı."); }
+        catch (OperationCanceledException) when (!iptal.IsCancellationRequested)
+        {
+            throw new HesapHatasi("İstek zaman aşımına uğradı. Listeyi yenileyin.");
+        }
+    }
+}
