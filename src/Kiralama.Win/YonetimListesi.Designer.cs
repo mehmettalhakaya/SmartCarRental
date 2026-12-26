@@ -85,7 +85,7 @@ namespace Kiralama.Win {
             //
             // bbiKaydet
             //
-            bbiKaydet.Caption = "Print Preview";
+            bbiKaydet.Caption = "Kaydet";
             bbiKaydet.Id = 14;
             bbiKaydet.ImageUri.Uri = "Preview";
             bbiKaydet.Name = "bbiKaydet";
