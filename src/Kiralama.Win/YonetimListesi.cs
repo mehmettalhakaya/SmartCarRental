@@ -11,6 +11,7 @@ public partial class YonetimListesi : XtraUserControl
     private bool araclar;
     private AracSatiri? taslak;
     internal event Func<AracSatiri, CancellationToken, Task<long>>? Kaydet;
+    internal event Func<long, CancellationToken, Task>? Sil;
     internal event Action<string>? OturumuKapat;
     internal event Action<bool>? GezisIzni;
 
@@ -22,6 +23,18 @@ public partial class YonetimListesi : XtraUserControl
         bbiEdit.ItemClick += (_, _) =>
         {
             if (gridView.GetFocusedRow() is AracSatiri arac) Duzenle(arac);
+        };
+        bbiDelete.ItemClick += async (_, _) =>
+        {
+            if (mesgul || Sil == null || gridView.GetFocusedRow() is not AracSatiri arac) return;
+            if (XtraMessageBox.Show(this, $"{arac.Plaka} plakalı araç silinsin mi?", "Araç sil",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
+                != DialogResult.Yes) return;
+            await CalistirAsync(async () =>
+            {
+                await Sil(arac.Id, iptal.Token);
+                if (!IsDisposed) await YenileAsync();
+            });
         };
         bbiRefresh.ItemClick += async (_, _) =>
         {
