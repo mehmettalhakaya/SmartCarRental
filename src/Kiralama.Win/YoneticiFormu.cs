@@ -5,24 +5,49 @@ namespace Kiralama.Win;
 
 public partial class YoneticiFormu : FluentDesignForm
 {
+    private readonly Oturum? oturum;
+    private readonly IProfilServisi? profil;
+
     public YoneticiFormu()
     {
         InitializeComponent();
     }
 
-    internal YoneticiFormu(Oturum oturum, IProfilServisi servis, Action<string> sonuc) : this()
+    internal YoneticiFormu(Oturum oturum, IProfilServisi servis, IYonetimServisi yonetim,
+        Action<string> sonuc) : this()
     {
         if (oturum.Rol != Rol.Yonetici) throw new HesapHatasi("Panel yetkisi doğrulanamadı.");
-        profilAyarlari1.OturumuKapat += mesaj =>
+        this.oturum = oturum;
+        profil = servis;
+        void Kapat(string mesaj)
         {
             sonuc(mesaj);
             Close();
-        };
-        Shown += async (_, _) => await profilAyarlari1.BaglaAsync(oturum, servis);
+        }
+        profilAyarlari1.Visible = false;
+        profilAyarlari1.OturumuKapat += Kapat;
+        yonetimListesi1.OturumuKapat += Kapat;
+        yonetimListesi1.GezisIzni += izin => accordionControl1.Enabled = izin;
+        yonetimListesi1.Kaydet += (arac, iptal) => yonetim.KaydetAsync(oturum, arac, iptal);
+        yonetimListesi1.Sil += (id, iptal) => yonetim.SilAsync(oturum, id, iptal);
+
+        Task AraclariAc() => Ac(araclarMenusu.Text, token => yonetim.AraclarAsync(oturum, token));
+        Shown += async (_, _) => await AraclariAc();
+        araclarMenusu.Click += async (_, _) => await AraclariAc();
     }
 
-    private void accordionControlElement1_Click(object? sender, EventArgs e)
+    private Task Ac<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
     {
-        profilAyarlari1.Select();
+        profilAyarlari1.Visible = false;
+        yonetimListesi1.Visible = true;
+        return yonetimListesi1.ListeleAsync(baslik, getir);
+    }
+
+    private async void accordionControlElement1_Click(object? sender, EventArgs e)
+    {
+        if (oturum == null || profil == null) return;
+        yonetimListesi1.Visible = false;
+        profilAyarlari1.Visible = true;
+        await profilAyarlari1.BaglaAsync(oturum, profil);
     }
 }
