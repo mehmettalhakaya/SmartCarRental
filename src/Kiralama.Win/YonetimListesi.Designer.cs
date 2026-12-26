@@ -120,7 +120,7 @@ namespace Kiralama.Win {
             //
             // bbiRefresh
             //
-            bbiRefresh.Caption = "Refresh";
+            bbiRefresh.Caption = "Yenile";
             bbiRefresh.Id = 19;
             bbiRefresh.ImageUri.Uri = "Refresh";
             bbiRefresh.Name = "bbiRefresh";
