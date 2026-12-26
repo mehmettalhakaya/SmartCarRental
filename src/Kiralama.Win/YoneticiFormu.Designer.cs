@@ -31,6 +31,7 @@ namespace Kiralama.Win {
             araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             musterilerMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             hizmetlerMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            rezervasyonlarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
@@ -63,7 +64,7 @@ namespace Kiralama.Win {
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, musterilerMenusu, hizmetlerMenusu, accordionControlElement1 });
+            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, musterilerMenusu, hizmetlerMenusu, rezervasyonlarMenusu, accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
             accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
@@ -89,6 +90,12 @@ namespace Kiralama.Win {
             hizmetlerMenusu.Name = "hizmetlerMenusu";
             hizmetlerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             hizmetlerMenusu.Text = "Ek hizmetler";
+            //
+            // rezervasyonlarMenusu
+            // 
+            rezervasyonlarMenusu.Name = "rezervasyonlarMenusu";
+            rezervasyonlarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            rezervasyonlarMenusu.Text = "Rezervasyonlar";
             //
             // accordionControlElement1
             // 
@@ -149,6 +156,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Navigation.AccordionControlElement araclarMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement musterilerMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement hizmetlerMenusu;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement rezervasyonlarMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private ProfilAyarlari profilAyarlari1;
