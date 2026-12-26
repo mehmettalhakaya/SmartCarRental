@@ -60,6 +60,7 @@ namespace Kiralama.Win {
             gridView.Name = "gridView";
             gridView.OptionsBehavior.Editable = false;
             gridView.OptionsBehavior.ReadOnly = true;
+            gridView.OptionsView.ShowGroupPanel = false;
             //
             // ribbonControl
             //
