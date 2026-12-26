@@ -4,15 +4,17 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
-## 2. gün sürümü
+## 3. gün sürümü
+
+[Yönetici paneli ve araç işlemleri](docs/Yonetim.md) mtkaya.me üzerindeki kiralama API’sine bağlanır.
 
 [Giriş, kayıt, şifre kurtarma ve profil ayarları](docs/Hesaplar.md) mtkaya.me hesabını kullanır. Kayıt ve profil değişiklikleri ortak hesapta gerçekleşir. Gerçek e-posta gönderilebildiği için yalnızca kendi bilgilerinizle deneyin.
 
 | Alan | Hazır | Kalan |
 | --- | --- | --- |
 | Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | Son teslim öncesi senaryoları tekrar çalıştırma. |
-| Paneller | İki DevExpress FluentDesignForm içine yerleştirilen ortak profil denetimi. | Araç, müşteri, kiralama ve kaza içerikleri, ana sayfa ve asistan. |
-| Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. İşlem içinde CRUD deneyi. | Masaüstü ile kiralama tabloları arasındaki yetkili API ve eşzamanlılık testi. |
+| Paneller | Ortak profil ayarları, yönetici için beş liste ve araç yönetimi. | Kullanıcı ana sayfası, kiralama ve asistan. |
+| Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yetki kontrollü yönetim API’si. | Kullanıcı kiralama işlemleri ve eşzamanlılık testi. |
 | İş kuralları | Tarih çakışması, ücret ve iptal hesabı için C# sınıfları. | Panel ve API düzeyinde iş akışı. |
 | Yapay zekâ | Türkçe TF-IDF sınıflandırıcısı, bağlam seçimi ve yerel token ölçümü. | Panellere entegrasyon, bağımsız doğruluk testi ve yanıt üretimi. |
 
@@ -39,9 +41,9 @@ Ollama yalnızca token ölçümü için gereklidir. Altı soruluk deneyde giriş
 ## Mimari
 
 - `Kiralama.Core` tarih aralığı, rezervasyon, hesap sözleşmesi ve girdi doğrulama kurallarını kapsar.
-- `Kiralama.Data` ortak sitenin HTTPS hesap istemcisini içerir. Oturum belirteci yalnızca bellekte tutulur.
+- `Kiralama.Data` ortak sitenin HTTPS hesap ve yönetim istemcisini içerir. Oturum belirteci yalnızca bellekte tutulur.
 - `Kiralama.Ai` eğitim ve bilgi metinlerini yerel olarak okur. Sınıf merkezlerini eğitim örneklerinden hesaplar.
 - `Kiralama.Win` üç DevExpress formundan oluşur. Formlar DevExpress WinForms Form, Fluent Design Form ve LoginView tasarımcı şablonlarına dayanır.
-- `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir. Site modülünün testleri için Node.js 24 ile `node --test site/profile.test.cjs` çalıştırın.
+- `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir. Site modülünün testleri için Node.js 24 ile `node --test site/*.test.cjs` çalıştırın.
 
 Bu projede kod geliştirme, deney düzeni, testler ve belgeleme için OpenAI Codex desteği kullanıldı. Uygulamada eğitilen konu modeli ve ölçüm için kullanılan hazır Qwen modeli ayrı bileşenlerdir.
