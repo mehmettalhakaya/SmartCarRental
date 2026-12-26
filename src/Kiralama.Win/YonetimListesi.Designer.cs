@@ -26,7 +26,7 @@ namespace Kiralama.Win {
             gridControl = new DevExpress.XtraGrid.GridControl();
             gridView = new DevExpress.XtraGrid.Views.Grid.GridView();
             ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
-            bbiPrintPreview = new DevExpress.XtraBars.BarButtonItem();
+            bbiKaydet = new DevExpress.XtraBars.BarButtonItem();
             bsiRecordsCount = new DevExpress.XtraBars.BarStaticItem();
             bbiNew = new DevExpress.XtraBars.BarButtonItem();
             bbiEdit = new DevExpress.XtraBars.BarButtonItem();
@@ -66,7 +66,7 @@ namespace Kiralama.Win {
             ribbonControl.ExpandCollapseItem.Id = 0;
             ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
             ribbonControl.ExpandCollapseItem,
-            bbiPrintPreview,
+            bbiKaydet,
             bsiRecordsCount,
             bbiNew,
             bbiEdit,
@@ -83,12 +83,12 @@ namespace Kiralama.Win {
             ribbonControl.StatusBar = ribbonStatusBar;
             ribbonControl.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
             //
-            // bbiPrintPreview
+            // bbiKaydet
             //
-            bbiPrintPreview.Caption = "Print Preview";
-            bbiPrintPreview.Id = 14;
-            bbiPrintPreview.ImageUri.Uri = "Preview";
-            bbiPrintPreview.Name = "bbiPrintPreview";
+            bbiKaydet.Caption = "Print Preview";
+            bbiKaydet.Id = 14;
+            bbiKaydet.ImageUri.Uri = "Preview";
+            bbiKaydet.Name = "bbiKaydet";
             //
             // bsiRecordsCount
             //
@@ -148,7 +148,7 @@ namespace Kiralama.Win {
             // ribbonPageGroup2
             //
             ribbonPageGroup2.AllowTextClipping = false;
-            ribbonPageGroup2.ItemLinks.Add(bbiPrintPreview);
+            ribbonPageGroup2.ItemLinks.Add(bbiKaydet);
             ribbonPageGroup2.Name = "ribbonPageGroup2";
             ribbonPageGroup2.ShowCaptionButton = false;
             ribbonPageGroup2.Text = "Print and Export";
@@ -184,7 +184,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl;
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
-        private DevExpress.XtraBars.BarButtonItem bbiPrintPreview;
+        private DevExpress.XtraBars.BarButtonItem bbiKaydet;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
         private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
         private DevExpress.XtraBars.BarStaticItem bsiRecordsCount;
