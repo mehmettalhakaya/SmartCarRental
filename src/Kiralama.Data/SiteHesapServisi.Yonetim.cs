@@ -6,7 +6,7 @@ using Kiralama.Core;
 
 namespace Kiralama.Data;
 
-public sealed partial class SiteHesapServisi
+public sealed partial class SiteHesapServisi : IYonetimServisi
 {
     private sealed record IslemSonucu(long Id);
 
