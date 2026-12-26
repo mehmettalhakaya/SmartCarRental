@@ -42,9 +42,9 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).BeginInit();
             SuspendLayout();
-            // 
+            //
             // fluentDesignFormContainer1
-            // 
+            //
             fluentDesignFormContainer1.Controls.Add(yonetimListesi1);
             fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
@@ -53,17 +53,17 @@ namespace Kiralama.Win {
             fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
             fluentDesignFormContainer1.Size = new Size(920, 600);
             fluentDesignFormContainer1.TabIndex = 0;
-            // 
+            //
             // profilAyarlari1
-            // 
+            //
             profilAyarlari1.AutoValidate = AutoValidate.EnableAllowFocusChange;
             profilAyarlari1.Location = new Point(50, 9);
             profilAyarlari1.Name = "profilAyarlari1";
             profilAyarlari1.Size = new Size(550, 458);
             profilAyarlari1.TabIndex = 0;
-            // 
+            //
             // accordionControl1
-            // 
+            //
             accordionControl1.Dock = DockStyle.Left;
             accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, musterilerMenusu, hizmetlerMenusu, rezervasyonlarMenusu, kazalarMenusu, accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
@@ -73,46 +73,46 @@ namespace Kiralama.Win {
             accordionControl1.Size = new Size(173, 600);
             accordionControl1.TabIndex = 1;
             accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
-            // 
+            //
             // araclarMenusu
-            // 
+            //
             araclarMenusu.Name = "araclarMenusu";
             araclarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             araclarMenusu.Text = "Araçlar";
             //
             // musterilerMenusu
-            // 
+            //
             musterilerMenusu.Name = "musterilerMenusu";
             musterilerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             musterilerMenusu.Text = "Müşteriler";
             //
             // hizmetlerMenusu
-            // 
+            //
             hizmetlerMenusu.Name = "hizmetlerMenusu";
             hizmetlerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             hizmetlerMenusu.Text = "Ek hizmetler";
             //
             // rezervasyonlarMenusu
-            // 
+            //
             rezervasyonlarMenusu.Name = "rezervasyonlarMenusu";
             rezervasyonlarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             rezervasyonlarMenusu.Text = "Rezervasyonlar";
             //
             // kazalarMenusu
-            // 
+            //
             kazalarMenusu.Name = "kazalarMenusu";
             kazalarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             kazalarMenusu.Text = "Kazalar";
             //
             // accordionControlElement1
-            // 
+            //
             accordionControlElement1.Name = "accordionControlElement1";
             accordionControlElement1.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             accordionControlElement1.Text = "Hesap ayarları";
             accordionControlElement1.Click += accordionControlElement1_Click;
-            // 
+            //
             // fluentDesignFormControl1
-            // 
+            //
             fluentDesignFormControl1.FluentDesignForm = this;
             fluentDesignFormControl1.Location = new Point(0, 0);
             fluentDesignFormControl1.Manager = fluentFormDefaultManager1;
@@ -121,21 +121,21 @@ namespace Kiralama.Win {
             fluentDesignFormControl1.Size = new Size(1093, 31);
             fluentDesignFormControl1.TabIndex = 2;
             fluentDesignFormControl1.TabStop = false;
-            // 
+            //
             // fluentFormDefaultManager1
-            // 
+            //
             fluentFormDefaultManager1.Form = this;
-            // 
+            //
             // yonetimListesi1
-            // 
+            //
             yonetimListesi1.Dock = DockStyle.Fill;
             yonetimListesi1.Location = new Point(0, 0);
             yonetimListesi1.Name = "yonetimListesi1";
             yonetimListesi1.Size = new Size(920, 600);
             yonetimListesi1.TabIndex = 1;
-            // 
+            //
             // YoneticiFormu
-            // 
+            //
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1093, 631);
