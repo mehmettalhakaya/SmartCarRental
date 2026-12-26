@@ -22,7 +22,17 @@ const queries = {
     FROM arac_kiralama.rezervasyonlar r
     JOIN arac_kiralama.musteriler m ON m.id=r.musteri_id
     LEFT JOIN users u ON u.id=m.site_kullanici_id
-    JOIN arac_kiralama.araclar a ON a.id=r.arac_id ORDER BY r.id DESC`
+    JOIN arac_kiralama.araclar a ON a.id=r.arac_id ORDER BY r.id DESC`,
+  accidents: `SELECT k.id, r.id AS rezervasyonNo, a.plaka,
+           COALESCE(u.username, 'Silinmiş hesap') AS musteri,
+           DATE_FORMAT(k.olay_zamani_utc,'%Y-%m-%dT%H:%i:%sZ') AS zaman,
+           k.aciklama, (SELECT COUNT(f.id) FROM arac_kiralama.hasar_fotograflari f
+                        WHERE f.kaza_id=k.id) AS fotografSayisi
+    FROM arac_kiralama.kazalar k
+    JOIN arac_kiralama.rezervasyonlar r ON r.id=k.rezervasyon_id
+    JOIN arac_kiralama.musteriler m ON m.id=r.musteri_id
+    LEFT JOIN users u ON u.id=m.site_kullanici_id
+    JOIN arac_kiralama.araclar a ON a.id=r.arac_id ORDER BY k.olay_zamani_utc DESC`
 };
 
 function handle(action) {
