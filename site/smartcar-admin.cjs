@@ -10,7 +10,8 @@ const queries = {
     FROM users u LEFT JOIN arac_kiralama.musteriler m ON m.site_kullanici_id=u.id
     LEFT JOIN arac_kiralama.rezervasyonlar r ON r.musteri_id=m.id
     WHERE u.role='user'
-    GROUP BY u.id, u.username, u.email, u.is_active ORDER BY u.username`
+    GROUP BY u.id, u.username, u.email, u.is_active ORDER BY u.username`,
+  services: `SELECT id, ad, bedel FROM arac_kiralama.ek_hizmetler ORDER BY ad`
 };
 
 function handle(action) {
