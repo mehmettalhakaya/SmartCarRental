@@ -32,3 +32,9 @@ public sealed record MusteriSatiri([property: DisplayName("Hesap no")] int Id,
 
 public sealed record HizmetSatiri([property: Browsable(false)] long Id,
     [property: DisplayName("Ek hizmet")] string Ad, [property: DisplayName("Ücret (₺)")] decimal Bedel);
+
+public sealed record RezervasyonSatiri([property: DisplayName("No")] long Id,
+    [property: DisplayName("Müşteri")] string Musteri, string Plaka,
+    [property: DisplayName("Başlangıç")] DateOnly Baslangic,
+    [property: DisplayName("Bitiş")] DateOnly Bitis,
+    [property: DisplayName("Toplam (₺)")] decimal Toplam, string Durum);
