@@ -38,3 +38,14 @@ public sealed record RezervasyonSatiri([property: DisplayName("No")] long Id,
     [property: DisplayName("Başlangıç")] DateOnly Baslangic,
     [property: DisplayName("Bitiş")] DateOnly Bitis,
     [property: DisplayName("Toplam (₺)")] decimal Toplam, string Durum);
+
+public sealed record KazaSatiri([property: DisplayName("No")] long Id,
+    [property: DisplayName("Rezervasyon")] long RezervasyonNo, string Plaka,
+    [property: DisplayName("Müşteri")] string Musteri,
+    [property: Browsable(false)] DateTimeOffset Zaman,
+    [property: DisplayName("Açıklama")] string Aciklama,
+    [property: DisplayName("Fotoğraf")] int FotografSayisi)
+{
+    [DisplayName("Olay zamanı (TR)")]
+    public DateTime Tarih => Zaman.ToOffset(TimeSpan.FromHours(3)).DateTime;
+}
