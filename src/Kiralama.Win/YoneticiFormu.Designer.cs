@@ -46,7 +46,7 @@ namespace Kiralama.Win {
             fluentDesignFormContainer1.Location = new Point(173, 31);
             fluentDesignFormContainer1.Margin = new Padding(2);
             fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
-            fluentDesignFormContainer1.Size = new Size(666, 493);
+            fluentDesignFormContainer1.Size = new Size(920, 600);
             fluentDesignFormContainer1.TabIndex = 0;
             // 
             // profilAyarlari1
@@ -65,7 +65,7 @@ namespace Kiralama.Win {
             accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
             accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
-            accordionControl1.Size = new Size(173, 493);
+            accordionControl1.Size = new Size(173, 600);
             accordionControl1.TabIndex = 1;
             accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
             // 
@@ -82,7 +82,7 @@ namespace Kiralama.Win {
             fluentDesignFormControl1.Manager = fluentFormDefaultManager1;
             fluentDesignFormControl1.Margin = new Padding(2);
             fluentDesignFormControl1.Name = "fluentDesignFormControl1";
-            fluentDesignFormControl1.Size = new Size(839, 31);
+            fluentDesignFormControl1.Size = new Size(1093, 31);
             fluentDesignFormControl1.TabIndex = 2;
             fluentDesignFormControl1.TabStop = false;
             // 
@@ -101,7 +101,7 @@ namespace Kiralama.Win {
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(839, 524);
+            ClientSize = new Size(1093, 631);
             ControlContainer = fluentDesignFormContainer1;
             Controls.Add(fluentDesignFormContainer1);
             Controls.Add(accordionControl1);
