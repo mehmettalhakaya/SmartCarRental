@@ -28,6 +28,7 @@ namespace Kiralama.Win {
             fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
             profilAyarlari1 = new ProfilAyarlari();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
+            araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
@@ -60,7 +61,7 @@ namespace Kiralama.Win {
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement1 });
+            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
             accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
@@ -69,6 +70,12 @@ namespace Kiralama.Win {
             accordionControl1.TabIndex = 1;
             accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
             // 
+            // araclarMenusu
+            // 
+            araclarMenusu.Name = "araclarMenusu";
+            araclarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            araclarMenusu.Text = "Araçlar";
+            //
             // accordionControlElement1
             // 
             accordionControlElement1.Name = "accordionControlElement1";
@@ -125,6 +132,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer fluentDesignFormContainer1;
         private DevExpress.XtraBars.Navigation.AccordionControl accordionControl1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement araclarMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private ProfilAyarlari profilAyarlari1;
