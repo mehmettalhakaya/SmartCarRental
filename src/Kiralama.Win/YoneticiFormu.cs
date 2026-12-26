@@ -34,6 +34,8 @@ public partial class YoneticiFormu : FluentDesignForm
         Task AraclariAc() => Ac(araclarMenusu.Text, token => yonetim.AraclarAsync(oturum, token));
         Shown += async (_, _) => await AraclariAc();
         araclarMenusu.Click += async (_, _) => await AraclariAc();
+        musterilerMenusu.Click += async (_, _) =>
+            await Ac(musterilerMenusu.Text, token => yonetim.MusterilerAsync(oturum, token));
     }
 
     private Task Ac<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
