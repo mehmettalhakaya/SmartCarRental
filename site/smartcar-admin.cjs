@@ -77,4 +77,23 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
       'INSERT INTO arac_kiralama.araclar (plaka, marka, model, gunluk_bedel) VALUES (?, ?, ?, ?)', values);
     res.status(201).json({ id: row.insertId });
   }));
+
+  function byId(action) {
+    return handle(async (req, res) => {
+      const id = Number(req.params.id);
+      if (!Number.isSafeInteger(id) || id <= 0 || String(id) !== req.params.id)
+        return res.status(400).json({ code: 'invalid' });
+      const result = await action(req, id);
+      if (!result) return res.status(400).json({ code: 'invalid' });
+      if (!result[0].affectedRows) return res.status(404).json({ code: 'missing' });
+      res.json({ id });
+    });
+  }
+
+  app.put(root + 'vehicles/:id', ...guards, byId((req, id) => {
+    const values = vehicle(req.body);
+    return values && pool.execute(
+      'UPDATE arac_kiralama.araclar SET plaka=?, marka=?, model=?, gunluk_bedel=? WHERE id=?',
+      [...values, id]);
+  }));
 };
