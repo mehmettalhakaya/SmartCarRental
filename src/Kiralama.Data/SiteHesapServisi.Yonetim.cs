@@ -55,4 +55,7 @@ public sealed partial class SiteHesapServisi
 
     public Task<RezervasyonSatiri[]> RezervasyonlarAsync(Oturum oturum, CancellationToken iptal) =>
         YonetimAsync<RezervasyonSatiri[]>(oturum, HttpMethod.Get, "reservations", iptal);
+
+    public Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal) =>
+        YonetimAsync<KazaSatiri[]>(oturum, HttpMethod.Get, "accidents", iptal);
 }
