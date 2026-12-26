@@ -106,7 +106,7 @@ namespace Kiralama.Win {
             //
             // bbiEdit
             //
-            bbiEdit.Caption = "Edit";
+            bbiEdit.Caption = "Düzenle";
             bbiEdit.Id = 17;
             bbiEdit.ImageUri.Uri = "Edit";
             bbiEdit.Name = "bbiEdit";
