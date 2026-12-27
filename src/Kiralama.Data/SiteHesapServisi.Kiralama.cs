@@ -56,4 +56,11 @@ public sealed partial class SiteHesapServisi
 
     public Task<Kiralamam[]> GecmisAsync(Oturum oturum, CancellationToken iptal) =>
         KiralamaAsync<Kiralamam[]>(oturum, "bookings", iptal);
+
+    public async Task<long> KiralaAsync(Oturum oturum, KiralamaTalebi talep, CancellationToken iptal)
+    {
+        var cevap = await KiralamaAsync<IslemSonucu>(oturum, "bookings", iptal, JsonContent.Create(talep));
+        if (cevap.Id <= 0) throw new HesapHatasi("Kayıt doğrulanamadı. Rezervasyonları yenileyin.");
+        return cevap.Id;
+    }
 }
