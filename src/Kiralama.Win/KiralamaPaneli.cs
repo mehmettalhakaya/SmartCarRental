@@ -36,6 +36,7 @@ public partial class KiralamaPaneli : XtraUserControl
         checkedComboBoxEdit1.EditValueChanged += (_, _) => Goster();
         gridView.FocusedRowChanged += (_, _) => Goster();
         bbiKaydet.ItemClick += async (_, _) => await Kirala();
+        bbiDelete.ItemClick += async (_, _) => await IptalEt();
         bbiNew.ItemClick += async (_, _) => await AcAsync(false);
         bbiRefresh.ItemClick += async (_, _) => await AcAsync(gecmis);
     }
@@ -170,6 +171,18 @@ public partial class KiralamaPaneli : XtraUserControl
             gecmis = true;
             await Yukle();
             gridView.FocusedRowHandle = gridView.LocateByValue(nameof(Kiralamam.Id), id);
+        });
+    }
+
+    private async Task IptalEt()
+    {
+        if (Secili is not { IptalEdilebilir: true } kayit ||
+            !Onay($"#{kayit.Id} • {kayit.Plaka} rezervasyonu iptal edilsin mi?", "Rezervasyon iptali")) return;
+        await Calistir(async () =>
+        {
+            await servis.IptalAsync(oturum, kayit.Id, Iptal);
+            Iptal.ThrowIfCancellationRequested();
+            await Yukle();
         });
     }
 }
