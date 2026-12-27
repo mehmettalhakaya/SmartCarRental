@@ -37,6 +37,25 @@ function route(action) {
   };
 }
 
+async function transaction(pool, action) {
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    const result = await action(conn);
+    await conn.commit();
+    return result;
+  } catch (error) {
+    await conn.rollback();
+    throw error;
+  } finally { conn.release(); }
+}
+
+// Tüm parasal karşılaştırmalar kuruş üzerinden yapılır.
+function cents(amount) {
+  const [lira, fraction = ''] = String(amount).split('.');
+  return BigInt(lira) * 100n + BigInt(fraction.padEnd(2, '0'));
+}
+
 module.exports = function register(app, pool, authenticateToken) {
   const guards = [authenticateToken, customer];
   app.get(root + '/available', ...guards, route(async req => {
@@ -48,5 +67,39 @@ module.exports = function register(app, pool, authenticateToken) {
         AND r.baslangic < ? AND r.bitis > ?) ORDER BY gunluk_bedel,plaka`, [iade, alis]);
     const [hizmetler] = await pool.execute(`SELECT id,ad,bedel FROM ${db}ek_hizmetler ORDER BY ad`);
     return { araclar, hizmetler };
+  }));
+
+  app.post(root + '/bookings', ...guards, route(async (req, uid) => {
+    const body = req.body || {};
+    const days = dates(body);
+    const { aracId, alis, iade, hizmetler, toplam } = body;
+    check(validId(aracId) && Array.isArray(hizmetler) && hizmetler.every(validId) &&
+      hizmetler.length === new Set(hizmetler).size && hizmetler.length <= 100 &&
+      typeof toplam === 'number' && /^\d+(\.\d{1,2})?$/.test(String(toplam)));
+    return transaction(pool, async conn => {
+      const [[car]] = await conn.execute(`SELECT gunluk_bedel FROM ${db}araclar WHERE id=? FOR UPDATE`, [aracId]);
+      check(car, 404, 'missing');
+      const [busy] = await conn.execute(`SELECT id FROM ${db}rezervasyonlar WHERE arac_id=?
+        AND iptal_zamani IS NULL AND baslangic < ? AND bitis > ? LIMIT 1 FOR UPDATE`, [aracId, iade, alis]);
+      check(!busy.length, 409, 'busy');
+      let extras = [];
+      if (hizmetler.length) {
+        const args = hizmetler.map(() => '?').join(',');
+        [extras] = await conn.execute(`SELECT id,bedel FROM ${db}ek_hizmetler
+          WHERE id IN (${args}) ORDER BY id FOR SHARE`, hizmetler);
+      }
+      const price = extras.reduce((sum, x) => sum + cents(x.bedel), cents(car.gunluk_bedel) * BigInt(days));
+      check(extras.length === hizmetler.length && price === cents(toplam), 409, 'price');
+      await conn.execute(`INSERT INTO ${db}musteriler(site_kullanici_id) VALUES (?)
+        ON DUPLICATE KEY UPDATE site_kullanici_id=?`, [uid, uid]);
+      const [result] = await conn.execute(`INSERT INTO ${db}rezervasyonlar
+        (musteri_id,arac_id,baslangic,bitis,gunluk_bedel)
+        SELECT id,?,?,?,? FROM ${db}musteriler WHERE site_kullanici_id=?`,
+        [aracId, alis, iade, car.gunluk_bedel, uid]);
+      for (const extra of extras)
+        await conn.execute(`INSERT INTO ${db}rezervasyon_hizmetleri (rezervasyon_id,hizmet_id,bedel)
+          VALUES (?,?,?)`, [result.insertId, extra.id, extra.bedel]);
+      return { id: result.insertId };
+    });
   }));
 };
