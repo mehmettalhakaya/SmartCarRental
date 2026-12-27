@@ -121,7 +121,8 @@ public partial class KiralamaPaneli : XtraUserControl
         if (mesgul || IsDisposed) return;
         bool hasar = bildirim != null;
         ribbonPage1.Text = hasar ? "Hasar bildirimi" : gecmis ? "Rezervasyonlarım" : "Araç kirala";
-        labelControl1.Visible = dateEdit1.Visible = !gecmis || hasar;
+        labelControl1.Visible = true;
+        dateEdit1.Visible = !gecmis || hasar;
         labelControl2.Visible = !gecmis || hasar;
         labelControl1.Text = hasar ? "Olay zamanı (Türkiye)" : "Alış tarihi";
         labelControl2.Text = hasar ? "Hasar açıklaması" : "İade tarihi";
