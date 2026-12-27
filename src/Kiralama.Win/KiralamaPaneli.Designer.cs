@@ -100,7 +100,7 @@ namespace Kiralama.Win {
             //
             // bbiNew
             //
-            bbiNew.Caption = "Araç ekle";
+            bbiNew.Caption = "Araç bul";
             bbiNew.Id = 16;
             bbiNew.ImageUri.Uri = "New";
             bbiNew.Name = "bbiNew";
