@@ -8,7 +8,7 @@
 | 2 · 25 Aralık | Ortak hesap ve ayarlar | Kayıt kontrolü eklenir. İki yönde oturum ve sıfırlama e-postası izinli test hesabıyla doğrulanır. Her iki rol kendi adını, e-postasını ve şifresini günceller. |
 | 3 · 26 Aralık | Kiralama API’si ve yönetim paneli | Yönetici müşteri, araç, ek hizmet, rezervasyon ve kaza listelerini görür. DevExpress GridControl ile araç ekleme, okuma, düzenleme ve silme çalışır. Yetkisiz API erişimi reddedilir. |
 | 4 · 27 Aralık | Kullanıcı paneli ve kiralama akışı | Ana sayfa, profil, uygunluk, ücret, ek hizmet, iptal ve fotoğraflı hasar uçtan uca çalışır. Eşzamanlı iki talep aynı aracı çifte kiralayamaz. |
-| 5 · 28 Aralık | Asistanı panellere bağlama ve teslim | Asistan iki panelde aynı sınıfı kullanır. Bağlam seçimi, token sonucu ve yanıt doğruluğu gösterilir. Rapor, ekran görüntüleri, kaynaklar, sunum ve demo hazırdır. Öğretmen erişimi kontrol edilir. |
+| 5 · 28 Aralık | Asistanı panellere bağlama ve teslim | Asistan iki panelde aynı sınıfı kullanır. Yönetici analiz merkezinde önceki ve sonraki token sayıları, tasarruf, doğruluk ve ortalama yanıt süresi DevExpress grafikleriyle gösterilir. Rapor, ekran görüntüleri, kaynaklar, sunum ve demo hazırdır. Öğretmen erişimi kontrol edilir. |
 | 6 · 29 Aralık | Prova ve son kontrol | Temiz kopyadan kurulum ve canlı anlatım tekrarlanır. Varsa teslimden önce giderilebilecek hatalar ayrı commitlerde düzeltilir. |
 
 ## Onaylanan işlevler
