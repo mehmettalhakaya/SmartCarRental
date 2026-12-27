@@ -142,4 +142,24 @@ module.exports = function register(app, pool, authenticateToken) {
       await conn.execute(`UPDATE ${db}rezervasyonlar SET iptal_zamani=CURRENT_TIMESTAMP WHERE id=?`, [row.id]);
       return { id: row.id };
     })));
+
+  const { parseReport, maxPhoto } = require('./photo.cjs');
+  const raw = require('express').raw({ type: 'application/octet-stream', limit: maxPhoto + 16385, inflate: false });
+  app.post(root + '/bookings/:id/damage', ...guards, (req, res, next) => {
+    raw(req, res, err => err ? res.status(err.status === 413 ? 413 : 400).json({ code: 'photo' }) : next());
+  }, route(async (req, uid) => {
+    const report = await parseReport(req.body);
+    check(report, 400, 'photo');
+    return transaction(pool, async conn => {
+      const row = await owned(conn, req, uid);
+      const date = tr.format(report.time);
+      check(date >= row.alis && date < row.iade && report.time.getTime() <= Date.now(), 400, 'time');
+      const [event] = await conn.execute(`INSERT INTO ${db}kazalar
+        (rezervasyon_id,olay_zamani_utc,aciklama) VALUES (?,?,?)`,
+        [row.id, report.time.toISOString().slice(0,19).replace('T',' '), report.description]);
+      await conn.execute(`INSERT INTO ${db}hasar_fotograflari(kaza_id,tur,icerik)
+        VALUES (?,'image/jpeg',?)`, [event.insertId, report.photo]);
+      return { id: event.insertId };
+    });
+  }));
 };
