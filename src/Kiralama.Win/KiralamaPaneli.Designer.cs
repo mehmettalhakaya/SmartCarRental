@@ -39,6 +39,7 @@ namespace Kiralama.Win {
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
             dateEdit1 = new DevExpress.XtraEditors.DateEdit();
             dateEdit2 = new DevExpress.XtraEditors.DateEdit();
+            hasarAciklamasi = new DevExpress.XtraEditors.TextEdit();
             checkedComboBoxEdit1 = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
             labelControl3 = new DevExpress.XtraEditors.LabelControl();
@@ -50,6 +51,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).BeginInit();
             SuspendLayout();
             //
@@ -186,6 +188,16 @@ namespace Kiralama.Win {
             dateEdit2.Size = new Size(170, 30);
             dateEdit2.TabIndex = 8;
             //
+            hasarAciklamasi.Location = new Point(206, 162);
+            hasarAciklamasi.MaximumSize = new Size(0, 30);
+            hasarAciklamasi.MinimumSize = new Size(0, 30);
+            hasarAciklamasi.Name = "hasarAciklamasi";
+            hasarAciklamasi.Properties.ValidateOnEnterKey = true;
+            hasarAciklamasi.Size = new Size(574, 30);
+            hasarAciklamasi.TabIndex = 13;
+            hasarAciklamasi.Properties.MaxLength = 2000;
+            hasarAciklamasi.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right;
+            hasarAciklamasi.Visible = false;
             // checkedComboBoxEdit1
             //
             checkedComboBoxEdit1.Location = new Point(394, 162);
@@ -229,6 +241,7 @@ namespace Kiralama.Win {
             Controls.Add(labelControl3);
             Controls.Add(labelControl2);
             Controls.Add(labelControl1);
+            Controls.Add(hasarAciklamasi);
             Controls.Add(checkedComboBoxEdit1);
             Controls.Add(dateEdit2);
             Controls.Add(dateEdit1);
@@ -244,6 +257,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -266,6 +280,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.BarButtonItem bbiRefresh;
         private DevExpress.XtraEditors.DateEdit dateEdit1;
         private DevExpress.XtraEditors.DateEdit dateEdit2;
+        private DevExpress.XtraEditors.TextEdit hasarAciklamasi;
         private DevExpress.XtraEditors.CheckedComboBoxEdit checkedComboBoxEdit1;
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.LabelControl labelControl3;
