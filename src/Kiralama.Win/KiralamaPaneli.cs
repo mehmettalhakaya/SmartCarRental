@@ -34,7 +34,11 @@ public partial class KiralamaPaneli : XtraUserControl
         dateEdit2.DateTime = dateEdit1.DateTime.AddDays(1);
         dateEdit1.EditValueChanged += TarihDegisti;
         dateEdit2.EditValueChanged += TarihDegisti;
-        checkedComboBoxEdit1.EditValueChanged += (_, _) => Goster();
+        checkedComboBoxEdit1.EditValueChanged += (_, _) =>
+        {
+            // DevExpress işaretli öğeleri güncelledikten sonra toplamı yenile.
+            if (!mesgul && IsHandleCreated) BeginInvoke(Goster);
+        };
         gridView.FocusedRowChanged += (_, _) => Goster();
         bbiKaydet.ItemClick += async (_, _) =>
         {
