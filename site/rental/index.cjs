@@ -102,4 +102,23 @@ module.exports = function register(app, pool, authenticateToken) {
       return { id: result.insertId };
     });
   }));
+
+  app.get(root + '/bookings', ...guards, route(async (_, uid) => {
+    const [rows] = await pool.execute(`SELECT r.id, a.plaka, CONCAT(a.marka,' ',a.model) AS arac,
+      DATE_FORMAT(r.baslangic,'%Y-%m-%d') AS alis, DATE_FORMAT(r.bitis,'%Y-%m-%d') AS iade,
+      DATEDIFF(r.bitis,r.baslangic)*r.gunluk_bedel + COALESCE(h.tutar,0) AS toplam,
+      COALESCE(h.adlar,'—') AS hizmetler, COALESCE(k.adet,0) AS hasar,
+      CASE WHEN r.iptal_zamani IS NOT NULL THEN 'İptal' WHEN r.bitis <= ? THEN 'Tamamlandı'
+        WHEN r.baslangic > ? THEN 'Yaklaşan' ELSE 'Aktif' END AS durum
+      FROM ${db}rezervasyonlar r JOIN ${db}musteriler m ON r.musteri_id=m.id
+      JOIN ${db}araclar a ON r.arac_id=a.id
+      LEFT JOIN (SELECT rh.rezervasyon_id,SUM(rh.bedel) AS tutar,
+        GROUP_CONCAT(e.ad ORDER BY e.ad SEPARATOR ', ') AS adlar
+        FROM ${db}rezervasyon_hizmetleri rh JOIN ${db}ek_hizmetler e ON e.id=rh.hizmet_id
+        GROUP BY rh.rezervasyon_id) h ON h.rezervasyon_id=r.id
+      LEFT JOIN (SELECT rezervasyon_id, COUNT(*) AS adet FROM ${db}kazalar
+        GROUP BY rezervasyon_id) k ON k.rezervasyon_id=r.id
+      WHERE m.site_kullanici_id=? ORDER BY r.id DESC`, [today(), today(), uid]);
+    return rows;
+  }));
 };
