@@ -86,7 +86,7 @@ namespace Kiralama.Win {
             //
             // bbiKaydet
             //
-            bbiKaydet.Caption = "Kaydet";
+            bbiKaydet.Caption = "Rezervasyon yap";
             bbiKaydet.Id = 14;
             bbiKaydet.ImageUri.Uri = "Save";
             bbiKaydet.Name = "bbiKaydet";
