@@ -187,11 +187,14 @@ namespace Kiralama.Win {
             //
             // checkedComboBoxEdit1
             //
-            checkedComboBoxEdit1.Location = new Point(16, 16);
+            checkedComboBoxEdit1.Location = new Point(394, 162);
             checkedComboBoxEdit1.MenuManager = ribbonControl;
+            checkedComboBoxEdit1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right;
+            checkedComboBoxEdit1.Properties.NullText = "Ek hizmet seçin";
             checkedComboBoxEdit1.Name = "checkedComboBoxEdit1";
             checkedComboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            checkedComboBoxEdit1.Size = new Size(100, 20);
+            checkedComboBoxEdit1.Properties.AutoHeight = false;
+            checkedComboBoxEdit1.Size = new Size(386, 30);
             checkedComboBoxEdit1.TabIndex = 9;
             //
             // labelControl1
