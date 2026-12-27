@@ -40,6 +40,7 @@ namespace Kiralama.Win {
             dateEdit1 = new DevExpress.XtraEditors.DateEdit();
             dateEdit2 = new DevExpress.XtraEditors.DateEdit();
             checkedComboBoxEdit1 = new DevExpress.XtraEditors.CheckedComboBoxEdit();
+            labelControl1 = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
@@ -190,10 +191,19 @@ namespace Kiralama.Win {
             checkedComboBoxEdit1.Size = new Size(100, 20);
             checkedComboBoxEdit1.TabIndex = 9;
             // 
+            // labelControl1
+            // 
+            labelControl1.Location = new Point(24, 24);
+            labelControl1.Name = "labelControl1";
+            labelControl1.Size = new Size(63, 13);
+            labelControl1.TabIndex = 10;
+            labelControl1.Text = "labelControl1";
+            // 
             // KiralamaPaneli
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(labelControl1);
             Controls.Add(checkedComboBoxEdit1);
             Controls.Add(dateEdit2);
             Controls.Add(dateEdit1);
@@ -232,5 +242,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraEditors.DateEdit dateEdit1;
         private DevExpress.XtraEditors.DateEdit dateEdit2;
         private DevExpress.XtraEditors.CheckedComboBoxEdit checkedComboBoxEdit1;
+        private DevExpress.XtraEditors.LabelControl labelControl1;
     }
 }
