@@ -121,4 +121,25 @@ module.exports = function register(app, pool, authenticateToken) {
       WHERE m.site_kullanici_id=? ORDER BY r.id DESC`, [today(), today(), uid]);
     return rows;
   }));
+
+  async function owned(conn, req, uid) {
+    const id = Number(req.params.id);
+    check(validId(id) && String(id) === req.params.id);
+    const [[row]] = await conn.execute(`SELECT r.id, r.iptal_zamani,
+      DATE_FORMAT(r.baslangic,'%Y-%m-%d') AS alis, DATE_FORMAT(r.bitis,'%Y-%m-%d') AS iade
+      FROM ${db}rezervasyonlar r JOIN ${db}musteriler m ON m.id=r.musteri_id
+      WHERE r.id=? AND m.site_kullanici_id=? FOR UPDATE OF r`, [id, uid]);
+    check(row, 404, 'missing');
+    check(!row.iptal_zamani, 409, 'cancelled');
+    return row;
+  }
+
+  app.post(root + '/bookings/:id/cancel', ...guards, route((req, uid) =>
+    transaction(pool, async conn => {
+      const row = await owned(conn, req, uid);
+      const [damage] = await conn.execute(`SELECT id FROM ${db}kazalar WHERE rezervasyon_id=? LIMIT 1`, [row.id]);
+      check(today() <= row.alis && !damage.length, 409, 'cancel');
+      await conn.execute(`UPDATE ${db}rezervasyonlar SET iptal_zamani=CURRENT_TIMESTAMP WHERE id=?`, [row.id]);
+      return { id: row.id };
+    })));
 };
