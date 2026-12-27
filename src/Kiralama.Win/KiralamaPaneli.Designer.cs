@@ -164,12 +164,13 @@ namespace Kiralama.Win {
             // dateEdit1
             //
             dateEdit1.EditValue = null;
-            dateEdit1.Location = new Point(0, 0);
+            dateEdit1.Location = new Point(18, 162);
             dateEdit1.MenuManager = ribbonControl;
             dateEdit1.Name = "dateEdit1";
             dateEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             dateEdit1.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit1.Size = new Size(100, 20);
+            dateEdit1.Properties.AutoHeight = false;
+            dateEdit1.Size = new Size(170, 30);
             dateEdit1.TabIndex = 5;
             //
             // dateEdit2
