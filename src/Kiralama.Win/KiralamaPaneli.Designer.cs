@@ -114,7 +114,7 @@ namespace Kiralama.Win {
             //
             // bbiDelete
             //
-            bbiDelete.Caption = "Sil";
+            bbiDelete.Caption = "İptal et";
             bbiDelete.Id = 18;
             bbiDelete.ImageUri.Uri = "Delete";
             bbiDelete.Name = "bbiDelete";
