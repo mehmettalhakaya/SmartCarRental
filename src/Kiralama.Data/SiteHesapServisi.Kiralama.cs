@@ -1,0 +1,52 @@
+using Kiralama.Core;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+
+namespace Kiralama.Data;
+
+public sealed partial class SiteHesapServisi
+{
+    private sealed record Sorun(string? Code);
+
+    private async Task<T> KiralamaAsync<T>(Oturum oturum, string yol, CancellationToken iptal,
+        HttpContent? veri = null)
+    {
+        using var istek = new HttpRequestMessage(veri == null ? HttpMethod.Get : HttpMethod.Post,
+            "https://mtkaya.me/api/rental/me/" + yol) { Content = veri };
+        if (oturum.Rol != Rol.Kullanici) throw new OturumGecersiz();
+        istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
+        try
+        {
+            using var cevap = await istemci.SendAsync(istek, iptal);
+            if (cevap.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                throw new OturumGecersiz();
+            if (cevap.StatusCode == HttpStatusCode.RequestEntityTooLarge)
+                throw new HesapHatasi("Fotoğraf çok büyük. Daha küçük bir fotoğraf seçin.");
+            if (!cevap.IsSuccessStatusCode)
+            {
+                var hata = await cevap.Content.ReadFromJsonAsync<Sorun>(iptal);
+                throw new HesapHatasi(hata?.Code switch
+                {
+                    "dates" => "Alış bugünden önce olamaz. İade alıştan sonra olmalı.",
+                    "busy" => "Araç bu tarihlerde doldu. Yeniden arayın.",
+                    "missing" or "cancelled" => "Kayıt bulunamadı veya iptal edildi. Listeyi yenileyin.",
+                    "price" => "Fiyat değişti. Yeniden arayıp toplamı kontrol edin.",
+                    "time" => "Olay zamanı kiralama aralığında olmalı ve gelecekte olmamalı.",
+                    "photo" => "En fazla 5 MB boyutunda geçerli bir JPEG veya PNG seçin.",
+                    "cancel" => "Alış günü geçmiş veya hasarlı rezervasyon iptal edilemez.",
+                    _ => "İşlem tamamlanamadı. Listeyi yenileyin."
+                });
+            }
+            return await cevap.Content.ReadFromJsonAsync<T>(iptal)
+                ?? throw new HesapHatasi("Site boş yanıt verdi.");
+        }
+        catch (JsonException) { throw new HesapHatasi("Yanıt okunamadı. Listeyi yenileyin."); }
+        catch (HttpRequestException) { throw new HesapHatasi("Bağlantı kesildi. Listeyi yenileyin."); }
+        catch (OperationCanceledException) when (!iptal.IsCancellationRequested)
+        {
+            throw new HesapHatasi("Zaman aşımı. İşlemi tekrarlamadan önce listeyi yenileyin.");
+        }
+    }
+}
