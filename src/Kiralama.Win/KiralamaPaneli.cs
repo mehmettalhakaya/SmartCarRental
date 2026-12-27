@@ -95,7 +95,8 @@ public partial class KiralamaPaneli : XtraUserControl
     private KiralamaTalebi? Talep()
     {
         if (gecmis || arama == null || gridView.GetFocusedRow() is not AracSatiri arac) return null;
-        var secim = checkedComboBoxEdit1.Properties.GetCheckedValues().OfType<long>().ToHashSet();
+        var secim = checkedComboBoxEdit1.Properties.Items.Cast<DevExpress.XtraEditors.Controls.CheckedListBoxItem>()
+            .Where(x => x.CheckState == CheckState.Checked).Select(x => Convert.ToInt64(x.Value)).ToHashSet();
         return KiralamaTalebi.Hazirla(arac, arama, ekler.Where(h => secim.Contains(h.Id)));
     }
 
