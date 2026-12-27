@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace Kiralama.Data;
 
-public sealed partial class SiteHesapServisi
+public sealed partial class SiteHesapServisi : IKiralamaServisi
 {
     private sealed record Sorun(string? Code);
 
@@ -69,5 +69,29 @@ public sealed partial class SiteHesapServisi
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         var cevap = await KiralamaAsync<IslemSonucu>(oturum, $"bookings/{id}/cancel", iptal, JsonContent.Create(new { }));
         if (cevap.Id != id) throw new HesapHatasi("İptal doğrulanamadı. Listeyi yenileyin.");
+    }
+
+    public async Task<long> HasarAsync(Oturum oturum, long id, DateTime olay, string aciklama,
+        byte[] fotograf, CancellationToken iptal)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
+        if (fotograf.Length is 0 or > 5242880)
+            throw new HesapHatasi("Fotoğraf boyutu 5 MB sınırını aşamaz.");
+        if (string.IsNullOrWhiteSpace(aciklama) || aciklama.Trim().Length > 2000)
+            throw new HesapHatasi("Hasarı 1–2000 karakterle açıklayın.");
+        if (olay > Turkiye.Simdi || olay.Year < 1000)
+            throw new HesapHatasi("Geçerli bir olay zamanı seçin.");
+        var utc = new DateTimeOffset(DateTime.SpecifyKind(olay, DateTimeKind.Unspecified),
+            TimeSpan.FromHours(3)).UtcDateTime;
+        var bilgi = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            aciklama = aciklama.Trim(),
+            zaman = utc.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture)
+        });
+        var icerik = new ByteArrayContent([.. bilgi, (byte)'\n', .. fotograf]);
+        icerik.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        var sonuc = await KiralamaAsync<IslemSonucu>(oturum, $"bookings/{id}/damage", iptal, icerik);
+        if (sonuc.Id <= 0) throw new HesapHatasi("Bildirim doğrulanamadı. Listeyi yenileyin.");
+        return sonuc.Id;
     }
 }
