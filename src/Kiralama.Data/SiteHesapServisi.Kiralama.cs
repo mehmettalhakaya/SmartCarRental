@@ -53,4 +53,7 @@ public sealed partial class SiteHesapServisi
     public Task<Musaitlik> AraAsync(Oturum oturum, KiralamaAraligi aralik, CancellationToken iptal) =>
         KiralamaAsync<Musaitlik>(oturum,
             $"available?alis={aralik.Alis:yyyy-MM-dd}&iade={aralik.Iade:yyyy-MM-dd}", iptal);
+
+    public Task<Kiralamam[]> GecmisAsync(Oturum oturum, CancellationToken iptal) =>
+        KiralamaAsync<Kiralamam[]>(oturum, "bookings", iptal);
 }
