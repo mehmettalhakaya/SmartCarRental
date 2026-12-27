@@ -133,7 +133,7 @@ namespace Kiralama.Win {
             ribbonPageGroup2});
             ribbonPage1.MergeOrder = 0;
             ribbonPage1.Name = "ribbonPage1";
-            ribbonPage1.Text = "Araçlar";
+            ribbonPage1.Text = "Araç kirala";
             //
             // ribbonPageGroup1
             //
