@@ -102,7 +102,7 @@ public partial class GirisFormu : XtraForm
         using Form panel = oturum.Rol switch
         {
             Rol.Yonetici => new YoneticiFormu(oturum, model.Profiller, model.Yonetim, Sonuc),
-            Rol.Kullanici => new KullaniciFormu(oturum, model.Profiller, Sonuc),
+            Rol.Kullanici => new KullaniciFormu(oturum, model.Profiller, model.Kiralama, Sonuc),
             _ => throw new HesapHatasi("Yetki doğrulanamadı.")
         };
         Hide();

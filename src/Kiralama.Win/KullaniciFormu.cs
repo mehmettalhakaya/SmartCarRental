@@ -10,15 +10,37 @@ public partial class KullaniciFormu : FluentDesignForm
         InitializeComponent();
     }
 
-    internal KullaniciFormu(Oturum oturum, IProfilServisi servis, Action<string> sonuc) : this()
+    internal KullaniciFormu(Oturum oturum, IProfilServisi servis, IKiralamaServisi kiralama,
+        Action<string> sonuc) : this()
     {
         if (oturum.Rol != Rol.Kullanici) throw new HesapHatasi("Panel yetkisi doğrulanamadı.");
-        profilAyarlari1.OturumuKapat += mesaj =>
+        void Kapat(string mesaj)
         {
             sonuc(mesaj);
             Close();
+        }
+
+        profilAyarlari1.Visible = false;
+        profilAyarlari1.OturumuKapat += Kapat;
+        kiralamaPaneli1.OturumuKapat += Kapat;
+        kiralamaPaneli1.GezisIzni += izin => accordionControl1.Enabled = izin;
+        kiralamaPaneli1.Bagla(oturum, kiralama);
+
+        Task Ac(bool gecmis)
+        {
+            profilAyarlari1.Visible = false;
+            kiralamaPaneli1.Visible = true;
+            return kiralamaPaneli1.AcAsync(gecmis);
+        }
+
+        Shown += async (_, _) => await Ac(false);
+        araclarMenusu.Click += async (_, _) => await Ac(false);
+        rezervasyonlarMenusu.Click += async (_, _) => await Ac(true);
+        accordionControlElement1.Click += async (_, _) =>
+        {
+            kiralamaPaneli1.Visible = false;
+            profilAyarlari1.Visible = true;
+            await profilAyarlari1.BaglaAsync(oturum, servis);
         };
-        Shown += async (_, _) => await profilAyarlari1.BaglaAsync(oturum, servis);
-        accordionControlElement1.Click += (_, _) => profilAyarlari1.Select();
     }
 }
