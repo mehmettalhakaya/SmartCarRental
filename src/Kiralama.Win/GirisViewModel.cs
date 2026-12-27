@@ -9,4 +9,5 @@ public class GirisViewModel
     public IHesapServisi Hesaplar => site;
     public IProfilServisi Profiller => site;
     public IYonetimServisi Yonetim => site;
+    public IKiralamaServisi Kiralama => site;
 }
