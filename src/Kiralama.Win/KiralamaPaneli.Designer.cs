@@ -39,6 +39,7 @@ namespace Kiralama.Win {
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
             dateEdit1 = new DevExpress.XtraEditors.DateEdit();
             dateEdit2 = new DevExpress.XtraEditors.DateEdit();
+            checkedComboBoxEdit1 = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
@@ -46,6 +47,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).BeginInit();
             SuspendLayout();
             // 
             // gridControl
@@ -179,10 +181,20 @@ namespace Kiralama.Win {
             dateEdit2.Size = new Size(100, 20);
             dateEdit2.TabIndex = 8;
             // 
+            // checkedComboBoxEdit1
+            // 
+            checkedComboBoxEdit1.Location = new Point(16, 16);
+            checkedComboBoxEdit1.MenuManager = ribbonControl;
+            checkedComboBoxEdit1.Name = "checkedComboBoxEdit1";
+            checkedComboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            checkedComboBoxEdit1.Size = new Size(100, 20);
+            checkedComboBoxEdit1.TabIndex = 9;
+            // 
             // KiralamaPaneli
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(checkedComboBoxEdit1);
             Controls.Add(dateEdit2);
             Controls.Add(dateEdit1);
             Controls.Add(gridControl);
@@ -197,6 +209,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -218,5 +231,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.BarButtonItem bbiRefresh;
         private DevExpress.XtraEditors.DateEdit dateEdit1;
         private DevExpress.XtraEditors.DateEdit dateEdit2;
+        private DevExpress.XtraEditors.CheckedComboBoxEdit checkedComboBoxEdit1;
     }
 }
