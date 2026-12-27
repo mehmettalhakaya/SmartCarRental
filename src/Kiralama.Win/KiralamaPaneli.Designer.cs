@@ -203,11 +203,11 @@ namespace Kiralama.Win {
             //
             // labelControl2
             //
-            labelControl2.Location = new Point(32, 32);
+            labelControl2.Location = new Point(206, 142);
             labelControl2.Name = "labelControl2";
             labelControl2.Size = new Size(63, 13);
             labelControl2.TabIndex = 11;
-            labelControl2.Text = "labelControl2";
+            labelControl2.Text = "İade tarihi";
             //
             // KiralamaPaneli
             //
