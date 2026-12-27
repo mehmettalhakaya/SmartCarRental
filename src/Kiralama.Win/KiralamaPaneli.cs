@@ -35,10 +35,19 @@ public partial class KiralamaPaneli : XtraUserControl
         dateEdit2.EditValueChanged += TarihDegisti;
         checkedComboBoxEdit1.EditValueChanged += (_, _) => Goster();
         gridView.FocusedRowChanged += (_, _) => Goster();
-        bbiKaydet.ItemClick += async (_, _) => await Kirala();
+        bbiKaydet.ItemClick += async (_, _) =>
+        {
+            if (bildirim != null) await FotografGonder();
+            else await Kirala();
+        };
         bbiDelete.ItemClick += async (_, _) => await IptalEt();
+        bbiEdit.ItemClick += (_, _) => HasariAc();
         bbiNew.ItemClick += async (_, _) => await AcAsync(false);
-        bbiRefresh.ItemClick += async (_, _) => await AcAsync(gecmis);
+        bbiRefresh.ItemClick += async (_, _) =>
+        {
+            if (bildirim != null) HasariKapat();
+            else await AcAsync(gecmis);
+        };
     }
 
     private void TarihDegisti(object? sender, EventArgs e)
@@ -183,6 +192,81 @@ public partial class KiralamaPaneli : XtraUserControl
             await servis.IptalAsync(oturum, kayit.Id, Iptal);
             Iptal.ThrowIfCancellationRequested();
             await Yukle();
+        });
+    }
+
+    private DateTime oncekiAlis;
+
+    private void HasariAc()
+    {
+        if (Secili is not { Bildirilebilir: true } kayit) return;
+        bildirim = kayit;
+        GezisIzni?.Invoke(false);
+        oncekiAlis = dateEdit1.DateTime;
+        dateEdit1.Properties.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.True;
+        dateEdit1.Properties.MaskSettings.Set("mask", "dd.MM.yyyy HH:mm");
+        dateEdit1.Properties.UseMaskAsDisplayFormat = true;
+        dateEdit1.DateTime = kayit.Iade <= Turkiye.Bugun
+            ? kayit.Iade.ToDateTime(TimeOnly.MinValue).AddMinutes(-1) : Turkiye.Simdi;
+        Goster();
+        hasarAciklamasi.Focus();
+    }
+
+    private void HasariKapat()
+    {
+        bildirim = null;
+        hasarAciklamasi.Text = "";
+        dateEdit1.Properties.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.False;
+        dateEdit1.Properties.MaskSettings.Set("mask", "dd.MM.yyyy");
+        dateEdit1.DateTime = oncekiAlis;
+        if (!mesgul)
+        {
+            GezisIzni?.Invoke(true);
+            Goster();
+        }
+    }
+
+    private async Task FotografGonder()
+    {
+        if (bildirim is not { } kayit) return;
+        if (string.IsNullOrWhiteSpace(hasarAciklamasi.Text))
+        {
+            bsiRecordsCount.Caption = "Hasar açıklamasını yazın.";
+            return;
+        }
+        var olay = dateEdit1.DateTime;
+        var gun = DateOnly.FromDateTime(olay);
+        if (gun < kayit.Alis || gun >= kayit.Iade || olay > Turkiye.Simdi)
+        {
+            bsiRecordsCount.Caption = "Olay zamanı kiralama aralığında ve geçmişte olmalı.";
+            return;
+        }
+        using var sec = new XtraOpenFileDialog
+        {
+            Filter = "Fotoğraf (*.jpg, *.jpeg, *.png)|*.jpg;*.jpeg;*.png",
+            Title = "Hasar fotoğrafı seçin", Multiselect = false
+        };
+        if (sec.ShowDialog(this) != DialogResult.OK ||
+            !Onay($"{Path.GetFileName(sec.FileName)} dosyası {kayit.Plaka} için gönderilsin mi?", "Hasar bildirimi")) return;
+        await Calistir(async () =>
+        {
+            byte[] veri;
+            try
+            {
+                await using var dosya = File.OpenRead(sec.FileName);
+                if (dosya.Length is 0 or > 5242880) throw new HesapHatasi("En fazla 5 MB boyutunda fotoğraf seçin.");
+                veri = new byte[(int)dosya.Length];
+                await dosya.ReadExactlyAsync(veri, Iptal);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                throw new HesapHatasi("Fotoğraf okunamadı. Başka bir dosya seçin.");
+            }
+            await servis.HasarAsync(oturum, kayit.Id, olay, hasarAciklamasi.Text, veri, Iptal);
+            Iptal.ThrowIfCancellationRequested();
+            HasariKapat();
+            await Yukle();
+            gridView.FocusedRowHandle = gridView.LocateByValue(nameof(Kiralamam.Id), kayit.Id);
         });
     }
 }
