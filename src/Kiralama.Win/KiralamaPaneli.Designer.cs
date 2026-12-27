@@ -176,12 +176,13 @@ namespace Kiralama.Win {
             // dateEdit2
             //
             dateEdit2.EditValue = null;
-            dateEdit2.Location = new Point(8, 8);
+            dateEdit2.Location = new Point(206, 162);
             dateEdit2.MenuManager = ribbonControl;
             dateEdit2.Name = "dateEdit2";
             dateEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             dateEdit2.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit2.Size = new Size(100, 20);
+            dateEdit2.Properties.AutoHeight = false;
+            dateEdit2.Size = new Size(170, 30);
             dateEdit2.TabIndex = 8;
             //
             // checkedComboBoxEdit1
