@@ -124,7 +124,9 @@ public partial class KiralamaPaneli : XtraUserControl
         labelControl1.Visible = true;
         dateEdit1.Visible = !gecmis || hasar;
         labelControl2.Visible = !gecmis || hasar;
-        labelControl1.Text = hasar ? "Olay zamanı (Türkiye)" : "Alış tarihi";
+        labelControl1.Text = hasar ? "Olay zamanı (Türkiye)" : !gecmis ? "Alış tarihi"
+            : Secili is { } r ? $"#{r.Id}   •   {r.Arac}   •   {r.Plaka}   •   {r.Durum}   •   {r.Toplam:N2} ₺"
+            : "Rezervasyonlarınız burada gösterilir.";
         labelControl2.Text = hasar ? "Hasar açıklaması" : "İade tarihi";
         dateEdit2.Visible = labelControl3.Visible = checkedComboBoxEdit1.Visible = !gecmis;
         hasarAciklamasi.Visible = hasar;
