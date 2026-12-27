@@ -41,6 +41,7 @@ namespace Kiralama.Win {
             dateEdit2 = new DevExpress.XtraEditors.DateEdit();
             checkedComboBoxEdit1 = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            labelControl3 = new DevExpress.XtraEditors.LabelControl();
             labelControl2 = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
@@ -205,6 +206,14 @@ namespace Kiralama.Win {
             labelControl1.TabIndex = 10;
             labelControl1.Text = "Alış tarihi";
             //
+            // labelControl3
+            //
+            labelControl3.Location = new Point(394, 142);
+            labelControl3.Name = "labelControl3";
+            labelControl3.Size = new Size(63, 13);
+            labelControl3.TabIndex = 12;
+            labelControl3.Text = "Ek hizmetler (isteğe bağlı)";
+            //
             // labelControl2
             //
             labelControl2.Location = new Point(206, 142);
@@ -217,6 +226,7 @@ namespace Kiralama.Win {
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(labelControl3);
             Controls.Add(labelControl2);
             Controls.Add(labelControl1);
             Controls.Add(checkedComboBoxEdit1);
@@ -258,6 +268,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraEditors.DateEdit dateEdit2;
         private DevExpress.XtraEditors.CheckedComboBoxEdit checkedComboBoxEdit1;
         private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.LabelControl labelControl2;
     }
 }
