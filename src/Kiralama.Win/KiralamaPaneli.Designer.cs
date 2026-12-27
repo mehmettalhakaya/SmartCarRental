@@ -38,11 +38,14 @@ namespace Kiralama.Win {
             ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
             dateEdit1 = new DevExpress.XtraEditors.DateEdit();
+            dateEdit2 = new DevExpress.XtraEditors.DateEdit();
             ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).BeginInit();
             SuspendLayout();
             // 
             // gridControl
@@ -165,10 +168,22 @@ namespace Kiralama.Win {
             dateEdit1.Size = new Size(100, 20);
             dateEdit1.TabIndex = 5;
             // 
+            // dateEdit2
+            // 
+            dateEdit2.EditValue = null;
+            dateEdit2.Location = new Point(8, 8);
+            dateEdit2.MenuManager = ribbonControl;
+            dateEdit2.Name = "dateEdit2";
+            dateEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dateEdit2.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dateEdit2.Size = new Size(100, 20);
+            dateEdit2.TabIndex = 8;
+            // 
             // KiralamaPaneli
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(dateEdit2);
             Controls.Add(dateEdit1);
             Controls.Add(gridControl);
             Controls.Add(ribbonStatusBar);
@@ -180,6 +195,8 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -200,5 +217,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.BarButtonItem bbiDelete;
         private DevExpress.XtraBars.BarButtonItem bbiRefresh;
         private DevExpress.XtraEditors.DateEdit dateEdit1;
+        private DevExpress.XtraEditors.DateEdit dateEdit2;
     }
 }
