@@ -49,4 +49,8 @@ public sealed partial class SiteHesapServisi
             throw new HesapHatasi("Zaman aşımı. İşlemi tekrarlamadan önce listeyi yenileyin.");
         }
     }
+
+    public Task<Musaitlik> AraAsync(Oturum oturum, KiralamaAraligi aralik, CancellationToken iptal) =>
+        KiralamaAsync<Musaitlik>(oturum,
+            $"available?alis={aralik.Alis:yyyy-MM-dd}&iade={aralik.Iade:yyyy-MM-dd}", iptal);
 }
