@@ -63,4 +63,11 @@ public sealed partial class SiteHesapServisi
         if (cevap.Id <= 0) throw new HesapHatasi("Kayıt doğrulanamadı. Rezervasyonları yenileyin.");
         return cevap.Id;
     }
+
+    public async Task IptalAsync(Oturum oturum, long id, CancellationToken iptal)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
+        var cevap = await KiralamaAsync<IslemSonucu>(oturum, $"bookings/{id}/cancel", iptal, JsonContent.Create(new { }));
+        if (cevap.Id != id) throw new HesapHatasi("İptal doğrulanamadı. Listeyi yenileyin.");
+    }
 }
