@@ -22,7 +22,8 @@ namespace Kiralama.Win {
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             gridControl = new DevExpress.XtraGrid.GridControl();
             gridView = new DevExpress.XtraGrid.Views.Grid.GridView();
             ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
@@ -36,144 +37,149 @@ namespace Kiralama.Win {
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
-            ((System.ComponentModel.ISupportInitialize)(gridControl)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(gridView)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(ribbonControl)).BeginInit();
+            dateEdit1 = new DevExpress.XtraEditors.DateEdit();
+            ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
             SuspendLayout();
-            //
+            // 
             // gridControl
-            //
+            // 
             gridControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gridControl.Location = new System.Drawing.Point(0, 211);
+            gridControl.Location = new Point(0, 211);
             gridControl.MainView = gridView;
             gridControl.MenuManager = ribbonControl;
             gridControl.Name = "gridControl";
-            gridControl.Size = new System.Drawing.Size(800, 362);
+            gridControl.Size = new Size(800, 362);
             gridControl.TabIndex = 2;
-            gridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
-            gridView});
-            //
+            gridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView });
+            // 
             // gridView
-            //
+            // 
             gridView.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             gridView.GridControl = gridControl;
             gridView.Name = "gridView";
             gridView.OptionsBehavior.Editable = false;
             gridView.OptionsBehavior.ReadOnly = true;
             gridView.OptionsView.ShowGroupPanel = false;
-            //
+            // 
             // ribbonControl
-            //
+            // 
             ribbonControl.ExpandCollapseItem.Id = 0;
-            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
-            ribbonControl.ExpandCollapseItem,
-            bbiKaydet,
-            bsiRecordsCount,
-            bbiNew,
-            bbiEdit,
-            bbiDelete,
-            bbiRefresh});
-            ribbonControl.Location = new System.Drawing.Point(0, 0);
+            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, bbiKaydet, bsiRecordsCount, bbiNew, bbiEdit, bbiDelete, bbiRefresh });
+            ribbonControl.Location = new Point(0, 0);
             ribbonControl.MaxItemId = 20;
             ribbonControl.Name = "ribbonControl";
-            ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] {
-            ribbonPage1});
+            ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
             ribbonControl.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2013;
             ribbonControl.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
-            ribbonControl.Size = new System.Drawing.Size(800, 116);
+            ribbonControl.Size = new Size(800, 126);
             ribbonControl.StatusBar = ribbonStatusBar;
             ribbonControl.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
-            //
+            // 
             // bbiKaydet
-            //
+            // 
             bbiKaydet.Caption = "Rezervasyon yap";
             bbiKaydet.Id = 14;
-            bbiKaydet.ImageUri.Uri = "Save";
+            bbiKaydet.ImageOptions.ImageUri.Uri = "Save";
             bbiKaydet.Name = "bbiKaydet";
-            //
+            // 
             // bsiRecordsCount
-            //
+            // 
             bsiRecordsCount.Caption = "0 kayıt";
             bsiRecordsCount.Id = 15;
             bsiRecordsCount.Name = "bsiRecordsCount";
-            bsiRecordsCount.TextAlignment = System.Drawing.StringAlignment.Near;
-            //
+            // 
             // bbiNew
-            //
+            // 
             bbiNew.Caption = "Araç bul";
             bbiNew.Id = 16;
-            bbiNew.ImageUri.Uri = "Find";
+            bbiNew.ImageOptions.ImageUri.Uri = "Find";
             bbiNew.Name = "bbiNew";
-            //
+            // 
             // bbiEdit
-            //
+            // 
             bbiEdit.Caption = "Hasar bildir";
             bbiEdit.Id = 17;
-            bbiEdit.ImageUri.Uri = "Edit";
+            bbiEdit.ImageOptions.ImageUri.Uri = "Edit";
             bbiEdit.Name = "bbiEdit";
-            //
+            // 
             // bbiDelete
-            //
+            // 
             bbiDelete.Caption = "İptal et";
             bbiDelete.Id = 18;
-            bbiDelete.ImageUri.Uri = "Delete";
+            bbiDelete.ImageOptions.ImageUri.Uri = "Delete";
             bbiDelete.Name = "bbiDelete";
-            //
+            // 
             // bbiRefresh
-            //
+            // 
             bbiRefresh.Caption = "Yenile";
             bbiRefresh.Id = 19;
-            bbiRefresh.ImageUri.Uri = "Refresh";
+            bbiRefresh.ImageOptions.ImageUri.Uri = "Refresh";
             bbiRefresh.Name = "bbiRefresh";
-            //
+            // 
             // ribbonPage1
-            //
-            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
-            ribbonPageGroup1,
-            ribbonPageGroup2});
+            // 
+            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup1, ribbonPageGroup2 });
             ribbonPage1.MergeOrder = 0;
             ribbonPage1.Name = "ribbonPage1";
             ribbonPage1.Text = "Araç kirala";
-            //
+            // 
             // ribbonPageGroup1
-            //
+            // 
             ribbonPageGroup1.AllowTextClipping = false;
+            ribbonPageGroup1.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
             ribbonPageGroup1.ItemLinks.Add(bbiNew);
             ribbonPageGroup1.ItemLinks.Add(bbiEdit);
             ribbonPageGroup1.ItemLinks.Add(bbiDelete);
             ribbonPageGroup1.ItemLinks.Add(bbiRefresh);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
-            ribbonPageGroup1.ShowCaptionButton = false;
             ribbonPageGroup1.Text = "İşlemler";
-            //
+            // 
             // ribbonPageGroup2
-            //
+            // 
             ribbonPageGroup2.AllowTextClipping = false;
+            ribbonPageGroup2.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
             ribbonPageGroup2.ItemLinks.Add(bbiKaydet);
             ribbonPageGroup2.Name = "ribbonPageGroup2";
-            ribbonPageGroup2.ShowCaptionButton = false;
             ribbonPageGroup2.Text = "Kiralama";
-            //
+            // 
             // ribbonStatusBar
-            //
+            // 
             ribbonStatusBar.ItemLinks.Add(bsiRecordsCount);
-            ribbonStatusBar.Location = new System.Drawing.Point(0, 573);
+            ribbonStatusBar.Location = new Point(0, 573);
             ribbonStatusBar.Name = "ribbonStatusBar";
             ribbonStatusBar.Ribbon = ribbonControl;
-            ribbonStatusBar.Size = new System.Drawing.Size(800, 27);
-            //
+            ribbonStatusBar.Size = new Size(800, 27);
+            // 
+            // dateEdit1
+            // 
+            dateEdit1.EditValue = null;
+            dateEdit1.Location = new Point(0, 0);
+            dateEdit1.MenuManager = ribbonControl;
+            dateEdit1.Name = "dateEdit1";
+            dateEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dateEdit1.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dateEdit1.Size = new Size(100, 20);
+            dateEdit1.TabIndex = 5;
+            // 
             // KiralamaPaneli
-            //
-            AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            // 
+            AutoScaleDimensions = new SizeF(6F, 13F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(dateEdit1);
             Controls.Add(gridControl);
             Controls.Add(ribbonStatusBar);
             Controls.Add(ribbonControl);
             Name = "KiralamaPaneli";
-            Size = new System.Drawing.Size(800, 600);
-            ((System.ComponentModel.ISupportInitialize)(gridControl)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(gridView)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(ribbonControl)).EndInit();
+            Size = new Size(800, 600);
+            ((System.ComponentModel.ISupportInitialize)gridControl).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -193,5 +199,6 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.BarButtonItem bbiEdit;
         private DevExpress.XtraBars.BarButtonItem bbiDelete;
         private DevExpress.XtraBars.BarButtonItem bbiRefresh;
+        private DevExpress.XtraEditors.DateEdit dateEdit1;
     }
 }
