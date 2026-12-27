@@ -35,6 +35,7 @@ public partial class KiralamaPaneli : XtraUserControl
         dateEdit2.EditValueChanged += TarihDegisti;
         checkedComboBoxEdit1.EditValueChanged += (_, _) => Goster();
         gridView.FocusedRowChanged += (_, _) => Goster();
+        bbiKaydet.ItemClick += async (_, _) => await Kirala();
         bbiNew.ItemClick += async (_, _) => await AcAsync(false);
         bbiRefresh.ItemClick += async (_, _) => await AcAsync(gecmis);
     }
@@ -150,5 +151,25 @@ public partial class KiralamaPaneli : XtraUserControl
                 if (hata != null) bsiRecordsCount.Caption = hata;
             }
         }
+    }
+
+    private bool Onay(string mesaj, string baslik) =>
+        XtraMessageBox.Show(this, mesaj, baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
+    private async Task Kirala()
+    {
+        if (Talep() is not { } talep || gridView.GetFocusedRow() is not AracSatiri arac) return;
+        var bilgi = $"{arac.Marka} {arac.Model} • {arac.Plaka}\n{talep.Alis:dd.MM.yyyy} – {talep.Iade:dd.MM.yyyy}\n" +
+            $"Ek hizmetler dahil toplam {talep.Toplam:N2} ₺\nRezervasyonu onaylıyor musunuz?";
+        if (!Onay(bilgi, "Rezervasyon yap")) return;
+        await Calistir(async () =>
+        {
+            var id = await servis.KiralaAsync(oturum, talep, Iptal);
+            Iptal.ThrowIfCancellationRequested();
+            gecmis = true;
+            await Yukle();
+            gridView.FocusedRowHandle = gridView.LocateByValue(nameof(Kiralamam.Id), id);
+        });
     }
 }
