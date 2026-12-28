@@ -20,7 +20,7 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 | Alan | Hazır | Doğrulama |
 | --- | --- | --- |
-| Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | Son teslim öncesi senaryoları tekrar çalıştırma. |
+| Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | [Hesap akışları](docs/Hesaplar.md) ve yerel testler. |
 | Paneller | Ortak profil, yönetici listeleri, kullanıcı ana sayfası, rezervasyonlar, hasar, iki panelde asistan ve yönetici analiz merkezi. | Sunum provası. |
 | Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yönetici ve müşteri API modülleri. | Teslim provası. |
 | İş kuralları | Tarih denetimi, eşzamanlı rezervasyon engeli, fiyat doğrulama, iptal ve hasar kaydı. | Son senaryo kontrolü. |
