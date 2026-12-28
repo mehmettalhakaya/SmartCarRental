@@ -57,3 +57,68 @@ GridControl ilişkili verileri listeler. DateEdit tarihler, CheckedComboBoxEdit 
 [AnalizRaporu.cs](../src/Kiralama.Win/AnalizRaporu.cs)
 
 </details>
+
+## Veri ve iş kuralları
+
+<details>
+<summary>7. Üç günlük ücret nasıl bulunur?</summary>
+
+28 Aralık alış, 31 Aralık iade üç gündür. Günlük 1.350 TL ve bir kez alınan 250 TL hizmet ile toplam 4.300 TL olur. C# decimal, sunucu ise kuruş üzerinden hesap yapar.
+
+[KiralamaTalebi.cs](../src/Kiralama.Core/KiralamaTalebi.cs)
+
+</details>
+
+<details>
+<summary>8. Aynı aracı iki kişi aynı anda seçerse ne olur?</summary>
+
+Liste anlık görüntüdür. Sunucu aynı araca ait satırı işlem içinde FOR UPDATE ile kilitler, çakışmayı ve fiyatı yeniden denetler. İkinci talep çakışıyorsa 409 döner. Başka araçlar için ayrı kilitler kullanılabilir.
+
+[index.cjs](../site/rental/index.cjs)
+
+</details>
+
+<details>
+<summary>9. İade günü yeni kiralama neden mümkün?</summary>
+
+Aralık [alış, iade) biçimindedir. İki kayıt ancak ilk alış ikinci iadeden, ikinci alış ilk iadeden önceyse kesişir. 10–12 ile 12–14 kesişmez. 10–12 ile 11–14 kesişir.
+
+[KiralamaAraligi.cs](../src/Kiralama.Core/KiralamaAraligi.cs)
+
+</details>
+
+<details>
+<summary>10. Ara tablo niçin var?</summary>
+
+Bir rezervasyon birden fazla hizmet içerir, bir hizmet farklı rezervasyonlara eklenebilir. Bileşik anahtar aynı hizmeti aynı rezervasyonda iki kez engeller. O günkü hizmet bedeli saklanır.
+
+[006_secimler.sql](../database/006_secimler.sql)
+
+</details>
+
+<details>
+<summary>11. İptal, silme ve CRUD farkı nedir?</summary>
+
+Rezervasyon iptal edildiğinde geçmiş kaybolmasın diye iptal zamanı yazılır. CRUD gösterimi için ilişkisiz bir deneme aracı ekler, okur, düzenler ve silerim. Geçmiş kaydı olan aracın silinmesini dış anahtar engeller.
+
+[Yonetim.md](../docs/Yonetim.md)
+
+</details>
+
+<details>
+<summary>12. Başka müşterinin kayıtları neden görünmüyor?</summary>
+
+Sunucu oturumdan kullanıcı kimliğini bulur ve kaydı bu kimlikle sınırlar. Menü gizlemek tek başına yeterli değildir. Masaüstü MySQL parolasını bilmez. API ile HTTPS üzerinden konuşur.
+
+[index.cjs](../site/rental/index.cjs)
+
+</details>
+
+<details>
+<summary>13. Fotoğraf neden ayrı tutuluyor?</summary>
+
+Kaza ile fotoğraf arasında bire çok ilişki var. Listeye her fotoğrafın ikili içeriğini taşımak gerekmiyor. Sunucuda dosya doğrulanıyor ve boyut sınırı uygulanıyor.
+
+[008_fotograflar.sql](../database/008_fotograflar.sql)
+
+</details>
