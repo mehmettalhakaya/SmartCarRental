@@ -8,6 +8,12 @@
 4. Yerel Qwen açıklaması ve yeni deney için Ollama çalışmalı ve `qwen3.5:4b` bilgisayarda kurulu olmalıdır. Gerekirse `ollama pull qwen3.5:4b` ile modeli indirin. Kurulum paketi bu modeli içermez.
 5. **Ayarlar → Uygulamalar → Yüklü uygulamalar → SmartCarRental** yolundan kaldırabilirsiniz.
 
+## Hangi dosya açılır?
+
+Kurulumdan sonra Başlat menüsünde **SmartCarRental** arayın. Varsayılan konuma kurduysanız Win+R ile `%LOCALAPPDATA%\Programs\SmartCarRental\Kiralama.Win.exe` yolunu da çalıştırabilirsiniz.
+
+Kod üzerinde çalışırken Visual Studio ile `Kiralama.slnx` dosyasını açın. Çözüm Gezgini içinde `Kiralama.Win` projesine sağ tıklayıp başlangıç projesi olarak ayarlayın ve F5 tuşuna basın. `Olcum` projesi komut satırı deneyleri içindir.
+
 ## Kaynak kodundan üretim
 
 Visual Studio 2026, .NET 10 SDK, DevExpress WinForms 26.1.5, PowerShell 7 ve Türkçe dil dosyasıyla Inno Setup 6.7.3 kullanıldı. Derleyici yolunu kurulu ISCC.exe konumuna göre uyarlayın. Proje kökünden çalıştırın.
