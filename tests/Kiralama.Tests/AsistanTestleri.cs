@@ -36,6 +36,34 @@ public class AsistanTestleri
         Assert.Empty(dil.Istekler);
     }
 
+    [Fact]
+    public async Task DeneyYediEslenmisSoruKullanir()
+    {
+        var dil = new Model();
+        var deney = await new KiralamaAsistani(dil).OlcAsync(null, default);
+        Assert.Equal(14, dil.Istekler.Count);
+        foreach (var cift in dil.Istekler.Chunk(2))
+        {
+            Assert.Equal(cift[0].Soru, cift[1].Soru);
+            Assert.Contains(cift[1].Bilgi, cift[0].Bilgi);
+        }
+        Assert.Equal(2800, deney.Once);
+        Assert.Equal(700, deney.Sonra);
+        Assert.Equal(0.75, deney.Tasarruf);
+    }
+
+    [Fact]
+    public void TestKumesiEgitimVeGelistirmedenAyridir()
+    {
+        var sorular = Veri.Oku("test").Select(x => x.Metin).ToArray();
+        Assert.Equal(32, sorular.Distinct().Count());
+        Assert.Empty(Veri.Oku("egitim").Concat(Veri.Oku("sinama")).Select(x => x.Metin).Intersect(sorular));
+        var test = new KiralamaAsistani().Sina();
+        Assert.Equal(sorular.Length, test.Toplam);
+        Assert.True(test.Oran >= 0.8);
+        Assert.Equal(7, Deney.Referans().Satirlar.Length);
+    }
+
     [Theory]
     [InlineData("En ucuz araç hangisi?", false, "ucret")]
     [InlineData("Rezervasyonlarım nerede?", false, "kayit")]
