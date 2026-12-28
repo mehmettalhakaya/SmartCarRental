@@ -1,33 +1,48 @@
-# Türkçe konu modeli ve token deneyi
+# Kiralama asistanı ve token deneyi
 
-## Kendi geliştirdiğimiz model
+Her iki panelden **Kiralama asistanı** menüsünü açın. Ana sayfadaki arama aralığı ve araç seçimi fiyat hesabını belirler. Asistan serbest metindeki tarihleri ayrıştırmaz. Örneğin üç günlük fiyat için ana sayfada üç günlük arama yapıp “En ucuz araç hangisi?” diye sorun.
 
-`Kiralama.Ai` kütüphanesi 6 konuya ayrılmış 48 Türkçe cümleyi gömülü veriden okur. Etiket başına sekiz örnek vardır. Her örnek için Türkçe küçük harfe çevrilmiş sözcüklerden ve üç karakterli parçalardan TF-IDF vektörü üretilir. Etiketli örneklerin normalleştirilmiş toplamı o konunun merkezidir. Yeni sorunun en yakın merkezi kosinüs benzerliği ile bulunur.
+- **Hızlı yanıt** veya Enter, yerel konu modelini ve rehberi kullanır. Dil modeli çağrısı yapmaz.
+- **Qwen ile açıkla**, soru ve seçilen tek rehber metniyle bilgisayardaki Ollama'ya bir istek gönderir. Soruya şifre veya kişisel bilgi yazmayın. Kaynak, üretilen açıklamanın altında görünür. Qwen hata yapabilir. Ollama yanıt vermezse rehber kullanılır, ölçülemeyen token sayısı sıfır sayılmaz.
+- **Durdur** isteği iptal eder. Menü değişince de bekleyen istek durur. Uygulama sohbet geçmişini dosyaya kaydetmez.
+- Müşteri kendi aralığındaki fiyatları, seçili hizmetleri ve kendi geçmişinin özetini görebilir. Yönetici filo, hasar ve rezervasyon özetlerini görür. Güncel veriler için site bağlantısı gerekir. Uygulama mevcut rolün okuma API'sini kullanır, sonucu C# ile hesaplar ve yanıta ekler. Bu kayıtlar ve oturum belirteci model isteğine eklenmez. Asistan işlem yapamaz.
 
-En yüksek benzerlik 0,21'in altındaysa veya ilk iki puan arasındaki fark 0,06'dan küçükse sistem açıklama ister. Bu eşikler ilk deney için seçilmiştir. Amaç yanlış bağlamı elemek ve gereksiz bir dil modeli çağrısı yapmamaktır. Eşleşme varsa `bilgi.tsv` içinden yalnızca o konu getirilir. Bu bilgi kümesi hedeflenen ürün kurallarını anlatır. Canlı müsaitlik ve hesap bilgisi üretmez.
+![Kullanıcı için hızlı fiyat yanıtı](gorseller/asistan.png)
+![Örnek kayıtlar ve yerel Qwen açıklaması](gorseller/qwen.png)
 
-İlk çalıştırmada ek hizmet sorusunu yanıtsız bırakan ortak “rezervasyon” sözcüğü ön işlemede ayıklandı. Ardından 12 konu örneği ve 3 bilinmeyen girdi denetimi geçti. Denetimler geliştirme sırasında görüldüğü için bağımsız başarı oranı olarak sunulamaz.
+## Modeli nasıl eğittik?
 
-## Giriş tokenı ölçümü
+[Kiralama.Ai](../src/Kiralama.Ai) gömülü `egitim.tsv` dosyasından 69 Türkçe cümle okur. Etiketler müsaitlik, ücret, iptal, hasar, ek hizmet, şifre ve geçmiştir. Türkçe küçük harfe dönüştürülen sözcükler ve üç karakterlik parçalar TF-IDF ile ağırlıklandırılır. Birim vektörlerin sınıf içindeki toplamı yeniden normalleştirilerek yedi merkez öğrenilir. Yeni sorunun bu merkezlere kosinüs benzerliği hesaplanır. En iyi puan 0,21'in altında veya ilk iki puanın farkı 0,06'nın altındaysa daha açık bir soru istenir. Bu durumda Qwen çağrılmaz.
 
-Yerelde Ollama çalışırken ve `qwen3.5:4b` kurulu olduğunda depo kökünde çalıştırın.
+Konu belirlenince `bilgi.tsv` içinden o sınıfın metni alınır. Bu getirme adımıyla sınırlı bağlamdan yanıt üretimi (RAG) yapılır. Eğitim uygulama içinde tekrarlanır. Qwen'in ağırlıkları değişmez.
+
+İlk geliştirme denemesinde `sinama.tsv` içindeki 32 örnekte 23 doğru sonuç alındı. Soru kalıpları ve eğitim örnekleri bu sonuçlardan yararlanılarak değiştirildi. Bu küme artık yalnızca geliştirme ve token kıyası içindir.
+
+Ayrı `test.tsv` kümesinde yedi konunun her birinden dörder soru ve konu dışı dört örnek bulunur. Doğru sınıflandırma veya doğru ret sayısı **27/32 (%84,38)** oldu. Bu küçük, proje için yazılmış küme kullanıcı trafiğini temsil etmeyebilir. Ölçüm, Qwen'in yanıt kalitesini değerlendirmez. “Aracı park ederken çizdim” ve “Otobüs biletinin fiyatı ne kadar?” başarısız örneklerdendir.
+
+![Konu sınıflandırma başarısı](gorseller/analiz4.png)
+
+## Tekrarlanabilir deney
+
+Yerel model için Ollama'yı açın, gerekiyorsa `ollama pull qwen3.5:4b` çalıştırın. İstemci yalnızca 127.0.0.1 üzerindeki 11434 numaralı porta bağlanır. Yönetici **Token analizi** bölümünde ilk olarak [kayıtlı deney](../src/Kiralama.Ai/deney.json) görünür. **Deneyi tekrarla** yedi soru için 14 gerçek çağrı yapar. Sonuç o oturumda görünür. İşlem durdurulursa son tamamlanmış deney korunur. Grafik listesinden giriş, çıkış, süre, tasarruf veya doğruluk seçilebilir.
 
 ```powershell
-dotnet run --project tools/Olcum
+dotnet run --project tools/Olcum -- --yerel
+dotnet run -c Release --project tools/Olcum
 ```
 
-Ölçüm aracı varsayılan yerel portu kullanır. Farklı bir port için sonuna `-- PORT` eklenir. Altı sabit soru için aynı talimat ve aynı model kullanılır. Önce tüm bilgi parçaları, ardından yalnızca tahmin edilen konunun metni gönderilir. Sunucunun `prompt_eval_count` değeri kaydedilir. Çıktı bir tokenla sınırlıdır.
+İlk komut yalnızca konu testini çalıştırır. İkinci komut yerel Qwen deneyi de yapar. Sonuca dosya olarak ihtiyaç duyarsanız komutun sonuna `-- --json sonuc.json` ekleyin.
 
-| Konu | Tüm bilgiler | Seçilen bilgi |
+Her konunun geliştirme kümesindeki ilk sorusu önce tüm rehberle, ardından yalnızca doğru seçilmiş rehber parçasıyla çalıştırıldı. Talimat, soru, model ve üretim ayarları aynı kaldı. Sıcaklık 0, bağlam penceresi 2.048, üretim sınırı 112 token. Ollama giriş ve çıkışı sırasıyla `prompt_eval_count` ve `eval_count` ile bildirdi. Süreler uygulamanın yerel HTTP çağrısı için ölçtüğü sürelerdir.
+
+| Ölçüm | Tüm rehber | Seçilen kaynak |
 | --- | ---: | ---: |
-| Müsaitlik | 330 | 88 |
-| Ücret | 332 | 91 |
-| İptal | 333 | 89 |
-| Hasar | 331 | 85 |
-| Ek hizmet | 333 | 79 |
-| Şifre | 335 | 97 |
-| **Toplam** | **1.994** | **529** |
+| Giriş tokenı | 2.941 | 838 |
+| Çıkış tokenı | 289 | 318 |
+| Toplam token | 3.230 | 1.156 |
+| Ortalama süre | 1.522 ms | 1.528 ms |
 
-Bu altı soruda **1.465 giriş tokenı** tasarruf edildi. Oran (1.994 − 529) / 1.994 = **%73,47**. Soru kümesi, model veya bilgi metni değişirse sonuç da değişir. Yerel sınıflandırma LLM tokenı kullanmaz. Çalışma süresi, yanıt doğruluğu, toplam üretim maliyeti ve parasal tasarruf ölçülmedi.
+**Girişte %71,51, toplamda %64,21 azalma** ölçüldü. Çıkış 29 token arttı. Süre yaklaşık aynı kaldı. Önbellek, çağrı sırası, donanım ve üretim uzunluğu süreyi etkileyebilir. Bu tek deneme hız artışı veya parasal kazanç göstermez. İlk günkü altı soru ve tek çıkış tokenı sınırıyla ölçülen %73,47 farklı bir deneydir.
 
-Qwen'in ağırlıkları değişmedi. Eğitilen bileşen konu sınıflandırıcısıdır. Deney getirme adımının etkisini ölçer. Sonraki aşamada panel bağlantısı, veriye dayalı yanıt üretimi ve bağımsız sorularda doğruluk karşılaştırması yapılacak.
+![Giriş tokenı karşılaştırması](gorseller/analiz0.png)
+![Toplam tüketim ve giriş tasarrufu](gorseller/analiz3.png)
