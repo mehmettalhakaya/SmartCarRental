@@ -30,6 +30,7 @@ namespace Kiralama.Win {
             ipucu = new DevExpress.XtraEditors.LabelControl();
             sor = new DevExpress.XtraEditors.SimpleButton();
             acikla = new DevExpress.XtraEditors.SimpleButton();
+            durdur = new DevExpress.XtraEditors.SimpleButton();
             SuspendLayout();
             //
             //
@@ -96,6 +97,18 @@ namespace Kiralama.Win {
             acikla.Size = new Size(176, 37);
             acikla.TabIndex = 4;
             //
+            //
+            // durdur
+            //
+            durdur.Text = "Durdur";
+            durdur.Enabled = false;
+            durdur.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            durdur.Appearance.Options.UseFont = true;
+            durdur.Location = new Point(383, 170);
+            durdur.Name = "durdur";
+            durdur.Size = new Size(109, 37);
+            durdur.TabIndex = 5;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -108,10 +121,12 @@ namespace Kiralama.Win {
             Controls.Add(ipucu);
             Controls.Add(sor);
             Controls.Add(acikla);
+            Controls.Add(durdur);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.SimpleButton durdur;
         private DevExpress.XtraEditors.SimpleButton acikla;
         private DevExpress.XtraEditors.SimpleButton sor;
         private DevExpress.XtraEditors.LabelControl ipucu;
