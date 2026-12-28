@@ -27,10 +27,12 @@ partial class PencereBasligi
         kucult = new SimpleButton();
         buyut = new SimpleButton();
         kapat = new SimpleButton();
+        cizgi = new PanelControl();
         ((System.ComponentModel.ISupportInitialize)ayrac).BeginInit();
         ((System.ComponentModel.ISupportInitialize)cizgi).BeginInit();
         SuspendLayout();
         ayrac.SuspendLayout();
+        cizgi.SuspendLayout();
         // harfler
         harfler.AutoSizeMode = LabelAutoSizeMode.None;
         harfler.Name = "harfler";
@@ -179,6 +181,14 @@ partial class PencereBasligi
         kapat.AccessibleName = "Kapat";
         kapat.TabStop = false;
         // cizgi
+        cizgi.Name = "cizgi";
+        cizgi.Location = new Point(0, 56);
+        cizgi.Size = new Size(1160, 2);
+        cizgi.TabIndex = 9;
+        cizgi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        cizgi.BorderStyle = BorderStyles.NoBorder;
+        cizgi.Appearance.BackColor = Color.FromArgb(0, 123, 255);
+        cizgi.Appearance.Options.UseBackColor = true;
         // PencereBasligi
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -194,8 +204,10 @@ partial class PencereBasligi
         Controls.Add(kucult);
         Controls.Add(buyut);
         Controls.Add(kapat);
+        Controls.Add(cizgi);
         ((System.ComponentModel.ISupportInitialize)cizgi).EndInit();
         ((System.ComponentModel.ISupportInitialize)ayrac).EndInit();
+        cizgi.ResumeLayout(false);
         ayrac.ResumeLayout(false);
         ResumeLayout(false);
     }
@@ -209,4 +221,5 @@ partial class PencereBasligi
     private SimpleButton kucult;
     private SimpleButton buyut;
     private SimpleButton kapat;
+    private PanelControl cizgi;
 }
