@@ -12,6 +12,7 @@ DisableProgramGroupPage=yes
 DisableWelcomePage=no
 DisableDirPage=no
 WizardStyle=modern
+SetupIconFile=..\src\Kiralama.Win\Gorseller\MTK-Sedan.ico
 UninstallDisplayIcon={app}\Kiralama.Win.exe
 OutputBaseFilename=SmartCarRental-Setup
 OutputDir=..\artifacts
