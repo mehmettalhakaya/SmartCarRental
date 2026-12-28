@@ -22,6 +22,7 @@ partial class PencereBasligi
         harfler = new LabelControl();
         simge = new LabelControl();
         marka = new LabelControl();
+        ayrac = new PanelControl();
         sayfa = new LabelControl();
         kucult = new SimpleButton();
         buyut = new SimpleButton();
@@ -29,6 +30,7 @@ partial class PencereBasligi
         ((System.ComponentModel.ISupportInitialize)ayrac).BeginInit();
         ((System.ComponentModel.ISupportInitialize)cizgi).BeginInit();
         SuspendLayout();
+        ayrac.SuspendLayout();
         // harfler
         harfler.AutoSizeMode = LabelAutoSizeMode.None;
         harfler.Name = "harfler";
@@ -67,6 +69,13 @@ partial class PencereBasligi
         marka.Appearance.TextOptions.VAlignment = VertAlignment.Center;
         marka.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // ayrac
+        ayrac.Name = "ayrac";
+        ayrac.Location = new Point(424, 16);
+        ayrac.Size = new Size(1, 24);
+        ayrac.TabIndex = 4;
+        ayrac.BorderStyle = BorderStyles.NoBorder;
+        ayrac.Appearance.BackColor = Color.FromArgb(120, 173, 217);
+        ayrac.Appearance.Options.UseBackColor = true;
         // sayfa
         sayfa.AutoSizeMode = LabelAutoSizeMode.None;
         sayfa.Name = "sayfa";
@@ -180,12 +189,14 @@ partial class PencereBasligi
         Controls.Add(harfler);
         Controls.Add(simge);
         Controls.Add(marka);
+        Controls.Add(ayrac);
         Controls.Add(sayfa);
         Controls.Add(kucult);
         Controls.Add(buyut);
         Controls.Add(kapat);
         ((System.ComponentModel.ISupportInitialize)cizgi).EndInit();
         ((System.ComponentModel.ISupportInitialize)ayrac).EndInit();
+        ayrac.ResumeLayout(false);
         ResumeLayout(false);
     }
     #endregion
@@ -193,6 +204,7 @@ partial class PencereBasligi
     private LabelControl harfler;
     private LabelControl simge;
     private LabelControl marka;
+    private PanelControl ayrac;
     private LabelControl sayfa;
     private SimpleButton kucult;
     private SimpleButton buyut;
