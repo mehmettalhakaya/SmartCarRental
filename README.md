@@ -4,7 +4,9 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
-## 3. gün sürümü
+## 4. gün sürümü
+
+[Kullanıcı paneli ve kiralama rehberi](docs/Kiralama.md) tarih seçimi, ek hizmet, ücret, iptal ve fotoğraflı hasar işlemlerini gösterir.
 
 [Yönetici paneli ve araç işlemleri](docs/Yonetim.md) mtkaya.me üzerindeki kiralama API’sine bağlanır.
 
@@ -13,9 +15,9 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 | Alan | Hazır | Kalan |
 | --- | --- | --- |
 | Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | Son teslim öncesi senaryoları tekrar çalıştırma. |
-| Paneller | Ortak profil ayarları, yönetici için beş liste ve araç yönetimi. | Kullanıcı ana sayfası, kiralama ve asistan. |
-| Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yetki kontrollü yönetim API’si. | Kullanıcı kiralama işlemleri ve eşzamanlılık testi. |
-| İş kuralları | Tarih çakışması, ücret ve iptal hesabı için C# sınıfları. | Panel ve API düzeyinde iş akışı. |
+| Paneller | Ortak profil, yönetici listeleri, kullanıcı ana sayfası, rezervasyonlar ve hasar. | İki panelde asistan ve yönetici analiz merkezi. |
+| Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yönetici ve müşteri API modülleri. | Teslim provası. |
+| İş kuralları | Tarih denetimi, eşzamanlı rezervasyon engeli, fiyat doğrulama, iptal ve hasar kaydı. | Son senaryo kontrolü. |
 | Yapay zekâ | Türkçe TF-IDF sınıflandırıcısı, bağlam seçimi ve yerel token ölçümü. | Panellere entegrasyon, bağımsız doğruluk testi ve yanıt üretimi. |
 
 ## Çalıştırma
