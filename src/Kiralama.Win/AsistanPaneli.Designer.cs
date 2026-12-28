@@ -26,6 +26,7 @@ namespace Kiralama.Win {
         {
             soru = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)soru.Properties).BeginInit();
+            baslik = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -42,6 +43,19 @@ namespace Kiralama.Win {
             soru.Size = new Size(844, 42);
             soru.TabIndex = 0;
             //
+            //
+            // baslik
+            //
+            baslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            baslik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            baslik.Text = "Kiralama asistanı";
+            baslik.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            baslik.Appearance.Options.UseFont = true;
+            baslik.Location = new Point(28, 21);
+            baslik.Name = "baslik";
+            baslik.Size = new Size(840, 40);
+            baslik.TabIndex = 1;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -50,10 +64,12 @@ namespace Kiralama.Win {
             Size = new Size(900, 590);
             Controls.Add(soru);
             ((System.ComponentModel.ISupportInitialize)soru.Properties).EndInit();
+            Controls.Add(baslik);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl baslik;
         private DevExpress.XtraEditors.TextEdit soru;
     }
 }
