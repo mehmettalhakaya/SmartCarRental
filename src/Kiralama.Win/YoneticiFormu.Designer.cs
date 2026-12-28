@@ -1,214 +1,428 @@
-namespace Kiralama.Win {
-    partial class YoneticiFormu {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.Utils;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if(disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+namespace Kiralama.Win;
 
-        #region Windows Form Designer generated code
+partial class YoneticiFormu
+{
+    private System.ComponentModel.IContainer components;
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            components = new System.ComponentModel.Container();
-            fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
-            asistanPaneli1 = new AsistanPaneli();
-            analizPaneli1 = new AnalizPaneli();
-            profilAyarlari1 = new ProfilAyarlari();
-            accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
-            araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            musterilerMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            hizmetlerMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            rezervasyonlarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            kazalarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            asistanMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            analizMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
-            fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
-            yonetimListesi1 = new YonetimListesi();
-            fluentDesignFormContainer1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).BeginInit();
-            SuspendLayout();
-            //
-            // fluentDesignFormContainer1
-            //
-            fluentDesignFormContainer1.Controls.Add(yonetimListesi1);
-            fluentDesignFormContainer1.Controls.Add(asistanPaneli1);
-            fluentDesignFormContainer1.Controls.Add(analizPaneli1);
-            fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
-            fluentDesignFormContainer1.Dock = DockStyle.Fill;
-            fluentDesignFormContainer1.Location = new Point(173, 31);
-            fluentDesignFormContainer1.Margin = new Padding(2);
-            fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
-            fluentDesignFormContainer1.Size = new Size(920, 600);
-            fluentDesignFormContainer1.TabIndex = 0;
-            //
-            // asistanPaneli1
-            //
-            asistanPaneli1.Dock = DockStyle.Fill;
-            asistanPaneli1.Location = new Point(0, 0);
-            asistanPaneli1.Name = "asistanPaneli1";
-            asistanPaneli1.Size = new Size(920, 600);
-            asistanPaneli1.TabIndex = 3;
-            asistanPaneli1.Visible = false;
-            //
-            // analizPaneli1
-            //
-            analizPaneli1.Dock = DockStyle.Fill;
-            analizPaneli1.Location = new Point(0, 0);
-            analizPaneli1.Name = "analizPaneli1";
-            analizPaneli1.Size = new Size(920, 600);
-            analizPaneli1.TabIndex = 4;
-            analizPaneli1.Visible = false;
-            //
-            // profilAyarlari1
-            //
-            profilAyarlari1.AutoValidate = AutoValidate.EnableAllowFocusChange;
-            profilAyarlari1.Location = new Point(50, 9);
-            profilAyarlari1.Name = "profilAyarlari1";
-            profilAyarlari1.Size = new Size(550, 458);
-            profilAyarlari1.TabIndex = 0;
-            //
-            // accordionControl1
-            //
-            accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, musterilerMenusu, hizmetlerMenusu, rezervasyonlarMenusu, kazalarMenusu, asistanMenusu, analizMenusu, accordionControlElement1 });
-            accordionControl1.Location = new Point(0, 31);
-            accordionControl1.Margin = new Padding(2);
-            accordionControl1.Name = "accordionControl1";
-            accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
-            accordionControl1.Size = new Size(173, 600);
-            accordionControl1.TabIndex = 1;
-            accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
-            //
-            // araclarMenusu
-            //
-            araclarMenusu.Name = "araclarMenusu";
-            araclarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            araclarMenusu.Text = "Araçlar";
-            //
-            // musterilerMenusu
-            //
-            musterilerMenusu.Name = "musterilerMenusu";
-            musterilerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            musterilerMenusu.Text = "Müşteriler";
-            //
-            // hizmetlerMenusu
-            //
-            hizmetlerMenusu.Name = "hizmetlerMenusu";
-            hizmetlerMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            hizmetlerMenusu.Text = "Ek hizmetler";
-            //
-            // rezervasyonlarMenusu
-            //
-            rezervasyonlarMenusu.Name = "rezervasyonlarMenusu";
-            rezervasyonlarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            rezervasyonlarMenusu.Text = "Rezervasyonlar";
-            //
-            // kazalarMenusu
-            //
-            kazalarMenusu.Name = "kazalarMenusu";
-            kazalarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            kazalarMenusu.Text = "Kazalar";
-            //
-            // asistanMenusu
-            //
-            asistanMenusu.Name = "asistanMenusu";
-            asistanMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            asistanMenusu.Text = "Kiralama asistanı";
-            //
-            // analizMenusu
-            //
-            analizMenusu.Name = "analizMenusu";
-            analizMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            analizMenusu.Text = "Token analizi";
-            //
-            // accordionControlElement1
-            //
-            accordionControlElement1.Name = "accordionControlElement1";
-            accordionControlElement1.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accordionControlElement1.Text = "Hesap ayarları";
-            accordionControlElement1.Click += accordionControlElement1_Click;
-            //
-            // fluentDesignFormControl1
-            //
-            fluentDesignFormControl1.FluentDesignForm = this;
-            fluentDesignFormControl1.Location = new Point(0, 0);
-            fluentDesignFormControl1.Manager = fluentFormDefaultManager1;
-            fluentDesignFormControl1.Margin = new Padding(2);
-            fluentDesignFormControl1.Name = "fluentDesignFormControl1";
-            fluentDesignFormControl1.Size = new Size(1093, 31);
-            fluentDesignFormControl1.TabIndex = 2;
-            fluentDesignFormControl1.TabStop = false;
-            //
-            // fluentFormDefaultManager1
-            //
-            fluentFormDefaultManager1.Form = this;
-            //
-            // yonetimListesi1
-            //
-            yonetimListesi1.Dock = DockStyle.Fill;
-            yonetimListesi1.Location = new Point(0, 0);
-            yonetimListesi1.Name = "yonetimListesi1";
-            yonetimListesi1.Size = new Size(920, 600);
-            yonetimListesi1.TabIndex = 1;
-            //
-            // YoneticiFormu
-            //
-            AutoScaleDimensions = new SizeF(6F, 13F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1093, 631);
-            ControlContainer = fluentDesignFormContainer1;
-            Controls.Add(fluentDesignFormContainer1);
-            Controls.Add(accordionControl1);
-            Controls.Add(fluentDesignFormControl1);
-            FluentDesignFormControl = fluentDesignFormControl1;
-            Margin = new Padding(2);
-            Name = "YoneticiFormu";
-            StartPosition = FormStartPosition.CenterScreen;
-            NavigationControl = accordionControl1;
-            Text = "Akıllı Araç Kiralama · Yönetim";
-            fluentDesignFormContainer1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)accordionControl1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)fluentDesignFormControl1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)fluentFormDefaultManager1).EndInit();
-            ResumeLayout(false);
-
-        }
-
-        #endregion
-        private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer fluentDesignFormContainer1;
-        private DevExpress.XtraBars.Navigation.AccordionControl accordionControl1;
-        private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement araclarMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement musterilerMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement hizmetlerMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement rezervasyonlarMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement kazalarMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement asistanMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement analizMenusu;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
-        private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
-        private AsistanPaneli asistanPaneli1;
-        private AnalizPaneli analizPaneli1;
-        private ProfilAyarlari profilAyarlari1;
-        private YonetimListesi yonetimListesi1;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(YoneticiFormu));
+        icerik = new PanelControl();
+        yonetimListesi1 = new YonetimListesi();
+        analizPaneli1 = new AnalizPaneli();
+        asistanPaneli1 = new AsistanPaneli();
+        profilAyarlari1 = new ProfilAyarlari();
+        yanMenu = new PanelControl();
+        menuDugmesi = new SimpleButton();
+        araclarMenusu = new SimpleButton();
+        musterilerMenusu = new SimpleButton();
+        hizmetlerMenusu = new SimpleButton();
+        rezervasyonlarMenusu = new SimpleButton();
+        kazalarMenusu = new SimpleButton();
+        asistanMenusu = new SimpleButton();
+        analizMenusu = new SimpleButton();
+        hesapMenusu = new SimpleButton();
+        ustCubuk = new PencereBasligi();
+        ((System.ComponentModel.ISupportInitialize)icerik).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)yanMenu).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)menuCizgisi).BeginInit();
+        SuspendLayout();
+        icerik.SuspendLayout();
+        yanMenu.SuspendLayout();
+        // icerik
+        icerik.Name = "icerik";
+        icerik.Location = new Point(240, 58);
+        icerik.Size = new Size(920, 644);
+        icerik.TabIndex = 1;
+        icerik.Dock = DockStyle.Fill;
+        icerik.BorderStyle = BorderStyles.NoBorder;
+        icerik.Appearance.BackColor = Color.FromArgb(243, 247, 253);
+        icerik.Appearance.Options.UseBackColor = true;
+        icerik.Controls.Add(yonetimListesi1);
+        icerik.Controls.Add(analizPaneli1);
+        icerik.Controls.Add(asistanPaneli1);
+        icerik.Controls.Add(profilAyarlari1);
+        // yonetimListesi1
+        yonetimListesi1.Name = "yonetimListesi1";
+        yonetimListesi1.Location = new Point(0, 0);
+        yonetimListesi1.Size = new Size(920, 644);
+        yonetimListesi1.TabIndex = 2;
+        yonetimListesi1.Dock = DockStyle.Fill;
+        // analizPaneli1
+        analizPaneli1.Name = "analizPaneli1";
+        analizPaneli1.Location = new Point(0, 0);
+        analizPaneli1.Size = new Size(920, 644);
+        analizPaneli1.TabIndex = 3;
+        analizPaneli1.Dock = DockStyle.Fill;
+        analizPaneli1.Visible = false;
+        // asistanPaneli1
+        asistanPaneli1.Name = "asistanPaneli1";
+        asistanPaneli1.Location = new Point(0, 0);
+        asistanPaneli1.Size = new Size(920, 644);
+        asistanPaneli1.TabIndex = 4;
+        asistanPaneli1.Dock = DockStyle.Fill;
+        asistanPaneli1.Visible = false;
+        // profilAyarlari1
+        profilAyarlari1.Name = "profilAyarlari1";
+        profilAyarlari1.Location = new Point(0, 0);
+        profilAyarlari1.Size = new Size(920, 644);
+        profilAyarlari1.TabIndex = 5;
+        profilAyarlari1.Dock = DockStyle.Fill;
+        profilAyarlari1.Visible = false;
+        // yanMenu
+        yanMenu.Name = "yanMenu";
+        yanMenu.Location = new Point(0, 58);
+        yanMenu.Size = new Size(240, 644);
+        yanMenu.TabIndex = 6;
+        yanMenu.Dock = DockStyle.Left;
+        yanMenu.BorderStyle = BorderStyles.NoBorder;
+        yanMenu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        yanMenu.Appearance.Options.UseBackColor = true;
+        yanMenu.Controls.Add(menuDugmesi);
+        yanMenu.Controls.Add(araclarMenusu);
+        yanMenu.Controls.Add(musterilerMenusu);
+        yanMenu.Controls.Add(hizmetlerMenusu);
+        yanMenu.Controls.Add(rezervasyonlarMenusu);
+        yanMenu.Controls.Add(kazalarMenusu);
+        yanMenu.Controls.Add(asistanMenusu);
+        yanMenu.Controls.Add(analizMenusu);
+        yanMenu.Controls.Add(hesapMenusu);
+        // menuDugmesi
+        menuDugmesi.Name = "menuDugmesi";
+        menuDugmesi.Location = new Point(0, 0);
+        menuDugmesi.Size = new Size(240, 62);
+        menuDugmesi.TabIndex = 7;
+        menuDugmesi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        menuDugmesi.Text = "Yönetim";
+        menuDugmesi.ButtonStyle = BorderStyles.NoBorder;
+        menuDugmesi.AllowFocus = true;
+        menuDugmesi.ShowFocusRectangle = DefaultBoolean.False;
+        menuDugmesi.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        menuDugmesi.Appearance.Options.UseBackColor = true;
+        menuDugmesi.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        menuDugmesi.Appearance.Options.UseForeColor = true;
+        menuDugmesi.Appearance.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Regular);
+        menuDugmesi.Appearance.Options.UseFont = true;
+        menuDugmesi.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        menuDugmesi.AppearanceHovered.Options.UseBackColor = true;
+        menuDugmesi.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        menuDugmesi.AppearanceHovered.Options.UseForeColor = true;
+        menuDugmesi.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        menuDugmesi.AppearancePressed.Options.UseBackColor = true;
+        menuDugmesi.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        menuDugmesi.AppearancePressed.Options.UseForeColor = true;
+        menuDugmesi.ImageOptions.Image = (Image)resources.GetObject("menuDugmesi.ImageOptions.Image");
+        menuDugmesi.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        menuDugmesi.ImageOptions.ImageToTextIndent = 10;
+        menuDugmesi.Appearance.Options.UseTextOptions = true;
+        menuDugmesi.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        menuDugmesi.Padding = new Padding(23, 0, 0, 0);
+        menuDugmesi.ImageOptions.ImageToTextIndent = 16;
+        // menuCizgisi
+        // araclarMenusu
+        araclarMenusu.Name = "araclarMenusu";
+        araclarMenusu.Location = new Point(0, 82);
+        araclarMenusu.Size = new Size(240, 51);
+        araclarMenusu.TabIndex = 9;
+        araclarMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        araclarMenusu.Text = "Araçlar";
+        araclarMenusu.ButtonStyle = BorderStyles.NoBorder;
+        araclarMenusu.AllowFocus = true;
+        araclarMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        araclarMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        araclarMenusu.Appearance.Options.UseBackColor = true;
+        araclarMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        araclarMenusu.Appearance.Options.UseForeColor = true;
+        araclarMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        araclarMenusu.Appearance.Options.UseFont = true;
+        araclarMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        araclarMenusu.AppearanceHovered.Options.UseBackColor = true;
+        araclarMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        araclarMenusu.AppearanceHovered.Options.UseForeColor = true;
+        araclarMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        araclarMenusu.AppearancePressed.Options.UseBackColor = true;
+        araclarMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        araclarMenusu.AppearancePressed.Options.UseForeColor = true;
+        araclarMenusu.ImageOptions.Image = (Image)resources.GetObject("araclarMenusu.ImageOptions.Image");
+        araclarMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        araclarMenusu.ImageOptions.ImageToTextIndent = 10;
+        araclarMenusu.Appearance.Options.UseTextOptions = true;
+        araclarMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        araclarMenusu.Padding = new Padding(23, 0, 0, 0);
+        araclarMenusu.ImageOptions.ImageToTextIndent = 16;
+        // musterilerMenusu
+        musterilerMenusu.Name = "musterilerMenusu";
+        musterilerMenusu.Location = new Point(0, 133);
+        musterilerMenusu.Size = new Size(240, 51);
+        musterilerMenusu.TabIndex = 10;
+        musterilerMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        musterilerMenusu.Text = "Müşteriler";
+        musterilerMenusu.ButtonStyle = BorderStyles.NoBorder;
+        musterilerMenusu.AllowFocus = true;
+        musterilerMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        musterilerMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        musterilerMenusu.Appearance.Options.UseBackColor = true;
+        musterilerMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        musterilerMenusu.Appearance.Options.UseForeColor = true;
+        musterilerMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        musterilerMenusu.Appearance.Options.UseFont = true;
+        musterilerMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        musterilerMenusu.AppearanceHovered.Options.UseBackColor = true;
+        musterilerMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        musterilerMenusu.AppearanceHovered.Options.UseForeColor = true;
+        musterilerMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        musterilerMenusu.AppearancePressed.Options.UseBackColor = true;
+        musterilerMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        musterilerMenusu.AppearancePressed.Options.UseForeColor = true;
+        musterilerMenusu.ImageOptions.Image = (Image)resources.GetObject("musterilerMenusu.ImageOptions.Image");
+        musterilerMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        musterilerMenusu.ImageOptions.ImageToTextIndent = 10;
+        musterilerMenusu.Appearance.Options.UseTextOptions = true;
+        musterilerMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        musterilerMenusu.Padding = new Padding(23, 0, 0, 0);
+        musterilerMenusu.ImageOptions.ImageToTextIndent = 16;
+        // hizmetlerMenusu
+        hizmetlerMenusu.Name = "hizmetlerMenusu";
+        hizmetlerMenusu.Location = new Point(0, 184);
+        hizmetlerMenusu.Size = new Size(240, 51);
+        hizmetlerMenusu.TabIndex = 11;
+        hizmetlerMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        hizmetlerMenusu.Text = "Ek hizmetler";
+        hizmetlerMenusu.ButtonStyle = BorderStyles.NoBorder;
+        hizmetlerMenusu.AllowFocus = true;
+        hizmetlerMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        hizmetlerMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        hizmetlerMenusu.Appearance.Options.UseBackColor = true;
+        hizmetlerMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        hizmetlerMenusu.Appearance.Options.UseForeColor = true;
+        hizmetlerMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        hizmetlerMenusu.Appearance.Options.UseFont = true;
+        hizmetlerMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        hizmetlerMenusu.AppearanceHovered.Options.UseBackColor = true;
+        hizmetlerMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        hizmetlerMenusu.AppearanceHovered.Options.UseForeColor = true;
+        hizmetlerMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        hizmetlerMenusu.AppearancePressed.Options.UseBackColor = true;
+        hizmetlerMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        hizmetlerMenusu.AppearancePressed.Options.UseForeColor = true;
+        hizmetlerMenusu.ImageOptions.Image = (Image)resources.GetObject("hizmetlerMenusu.ImageOptions.Image");
+        hizmetlerMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        hizmetlerMenusu.ImageOptions.ImageToTextIndent = 10;
+        hizmetlerMenusu.Appearance.Options.UseTextOptions = true;
+        hizmetlerMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        hizmetlerMenusu.Padding = new Padding(23, 0, 0, 0);
+        hizmetlerMenusu.ImageOptions.ImageToTextIndent = 16;
+        // rezervasyonlarMenusu
+        rezervasyonlarMenusu.Name = "rezervasyonlarMenusu";
+        rezervasyonlarMenusu.Location = new Point(0, 235);
+        rezervasyonlarMenusu.Size = new Size(240, 51);
+        rezervasyonlarMenusu.TabIndex = 12;
+        rezervasyonlarMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        rezervasyonlarMenusu.Text = "Rezervasyonlar";
+        rezervasyonlarMenusu.ButtonStyle = BorderStyles.NoBorder;
+        rezervasyonlarMenusu.AllowFocus = true;
+        rezervasyonlarMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        rezervasyonlarMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        rezervasyonlarMenusu.Appearance.Options.UseBackColor = true;
+        rezervasyonlarMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        rezervasyonlarMenusu.Appearance.Options.UseForeColor = true;
+        rezervasyonlarMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        rezervasyonlarMenusu.Appearance.Options.UseFont = true;
+        rezervasyonlarMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        rezervasyonlarMenusu.AppearanceHovered.Options.UseBackColor = true;
+        rezervasyonlarMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        rezervasyonlarMenusu.AppearanceHovered.Options.UseForeColor = true;
+        rezervasyonlarMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        rezervasyonlarMenusu.AppearancePressed.Options.UseBackColor = true;
+        rezervasyonlarMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        rezervasyonlarMenusu.AppearancePressed.Options.UseForeColor = true;
+        rezervasyonlarMenusu.ImageOptions.Image = (Image)resources.GetObject("rezervasyonlarMenusu.ImageOptions.Image");
+        rezervasyonlarMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        rezervasyonlarMenusu.ImageOptions.ImageToTextIndent = 10;
+        rezervasyonlarMenusu.Appearance.Options.UseTextOptions = true;
+        rezervasyonlarMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        rezervasyonlarMenusu.Padding = new Padding(23, 0, 0, 0);
+        rezervasyonlarMenusu.ImageOptions.ImageToTextIndent = 16;
+        // kazalarMenusu
+        kazalarMenusu.Name = "kazalarMenusu";
+        kazalarMenusu.Location = new Point(0, 286);
+        kazalarMenusu.Size = new Size(240, 51);
+        kazalarMenusu.TabIndex = 13;
+        kazalarMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        kazalarMenusu.Text = "Kazalar";
+        kazalarMenusu.ButtonStyle = BorderStyles.NoBorder;
+        kazalarMenusu.AllowFocus = true;
+        kazalarMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        kazalarMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        kazalarMenusu.Appearance.Options.UseBackColor = true;
+        kazalarMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        kazalarMenusu.Appearance.Options.UseForeColor = true;
+        kazalarMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        kazalarMenusu.Appearance.Options.UseFont = true;
+        kazalarMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        kazalarMenusu.AppearanceHovered.Options.UseBackColor = true;
+        kazalarMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        kazalarMenusu.AppearanceHovered.Options.UseForeColor = true;
+        kazalarMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        kazalarMenusu.AppearancePressed.Options.UseBackColor = true;
+        kazalarMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        kazalarMenusu.AppearancePressed.Options.UseForeColor = true;
+        kazalarMenusu.ImageOptions.Image = (Image)resources.GetObject("kazalarMenusu.ImageOptions.Image");
+        kazalarMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        kazalarMenusu.ImageOptions.ImageToTextIndent = 10;
+        kazalarMenusu.Appearance.Options.UseTextOptions = true;
+        kazalarMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        kazalarMenusu.Padding = new Padding(23, 0, 0, 0);
+        kazalarMenusu.ImageOptions.ImageToTextIndent = 16;
+        // asistanMenusu
+        asistanMenusu.Name = "asistanMenusu";
+        asistanMenusu.Location = new Point(0, 337);
+        asistanMenusu.Size = new Size(240, 51);
+        asistanMenusu.TabIndex = 14;
+        asistanMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        asistanMenusu.Text = "Kiralama asistanı";
+        asistanMenusu.ButtonStyle = BorderStyles.NoBorder;
+        asistanMenusu.AllowFocus = true;
+        asistanMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        asistanMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        asistanMenusu.Appearance.Options.UseBackColor = true;
+        asistanMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        asistanMenusu.Appearance.Options.UseForeColor = true;
+        asistanMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        asistanMenusu.Appearance.Options.UseFont = true;
+        asistanMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        asistanMenusu.AppearanceHovered.Options.UseBackColor = true;
+        asistanMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        asistanMenusu.AppearanceHovered.Options.UseForeColor = true;
+        asistanMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        asistanMenusu.AppearancePressed.Options.UseBackColor = true;
+        asistanMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        asistanMenusu.AppearancePressed.Options.UseForeColor = true;
+        asistanMenusu.ImageOptions.Image = (Image)resources.GetObject("asistanMenusu.ImageOptions.Image");
+        asistanMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        asistanMenusu.ImageOptions.ImageToTextIndent = 10;
+        asistanMenusu.Appearance.Options.UseTextOptions = true;
+        asistanMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        asistanMenusu.Padding = new Padding(23, 0, 0, 0);
+        asistanMenusu.ImageOptions.ImageToTextIndent = 16;
+        // analizMenusu
+        analizMenusu.Name = "analizMenusu";
+        analizMenusu.Location = new Point(0, 388);
+        analizMenusu.Size = new Size(240, 51);
+        analizMenusu.TabIndex = 15;
+        analizMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        analizMenusu.Text = "Token analizi";
+        analizMenusu.ButtonStyle = BorderStyles.NoBorder;
+        analizMenusu.AllowFocus = true;
+        analizMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        analizMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        analizMenusu.Appearance.Options.UseBackColor = true;
+        analizMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        analizMenusu.Appearance.Options.UseForeColor = true;
+        analizMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        analizMenusu.Appearance.Options.UseFont = true;
+        analizMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        analizMenusu.AppearanceHovered.Options.UseBackColor = true;
+        analizMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        analizMenusu.AppearanceHovered.Options.UseForeColor = true;
+        analizMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        analizMenusu.AppearancePressed.Options.UseBackColor = true;
+        analizMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        analizMenusu.AppearancePressed.Options.UseForeColor = true;
+        analizMenusu.ImageOptions.Image = (Image)resources.GetObject("analizMenusu.ImageOptions.Image");
+        analizMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        analizMenusu.ImageOptions.ImageToTextIndent = 10;
+        analizMenusu.Appearance.Options.UseTextOptions = true;
+        analizMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        analizMenusu.Padding = new Padding(23, 0, 0, 0);
+        analizMenusu.ImageOptions.ImageToTextIndent = 16;
+        // hesapMenusu
+        hesapMenusu.Name = "hesapMenusu";
+        hesapMenusu.Location = new Point(0, 439);
+        hesapMenusu.Size = new Size(240, 51);
+        hesapMenusu.TabIndex = 16;
+        hesapMenusu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        hesapMenusu.Text = "Hesap ayarları";
+        hesapMenusu.ButtonStyle = BorderStyles.NoBorder;
+        hesapMenusu.AllowFocus = true;
+        hesapMenusu.ShowFocusRectangle = DefaultBoolean.False;
+        hesapMenusu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
+        hesapMenusu.Appearance.Options.UseBackColor = true;
+        hesapMenusu.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        hesapMenusu.Appearance.Options.UseForeColor = true;
+        hesapMenusu.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        hesapMenusu.Appearance.Options.UseFont = true;
+        hesapMenusu.AppearanceHovered.BackColor = Color.FromArgb(16, 59, 105);
+        hesapMenusu.AppearanceHovered.Options.UseBackColor = true;
+        hesapMenusu.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        hesapMenusu.AppearanceHovered.Options.UseForeColor = true;
+        hesapMenusu.AppearancePressed.BackColor = Color.FromArgb(7, 95, 229);
+        hesapMenusu.AppearancePressed.Options.UseBackColor = true;
+        hesapMenusu.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        hesapMenusu.AppearancePressed.Options.UseForeColor = true;
+        hesapMenusu.ImageOptions.Image = (Image)resources.GetObject("hesapMenusu.ImageOptions.Image");
+        hesapMenusu.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        hesapMenusu.ImageOptions.ImageToTextIndent = 10;
+        hesapMenusu.Appearance.Options.UseTextOptions = true;
+        hesapMenusu.Appearance.TextOptions.HAlignment = HorzAlignment.Near;
+        hesapMenusu.Padding = new Padding(23, 0, 0, 0);
+        hesapMenusu.ImageOptions.ImageToTextIndent = 16;
+        hesapMenusu.Click += HesapAc;
+        // ustCubuk
+        ustCubuk.Name = "ustCubuk";
+        ustCubuk.Location = new Point(0, 0);
+        ustCubuk.Size = new Size(1160, 58);
+        ustCubuk.TabIndex = 17;
+        ustCubuk.Dock = DockStyle.Top;
+        // YoneticiFormu
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        ClientSize = new Size(1160, 702);
+        Name = "YoneticiFormu";
+        Appearance.BackColor = Color.FromArgb(243, 247, 253);
+        Appearance.Options.UseBackColor = true;
+        FormBorderStyle = FormBorderStyle.None;
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "MTK · Akıllı Araç Kiralama";
+        MinimumSize = new Size(1040, 680);
+        Controls.Add(icerik);
+        Controls.Add(yanMenu);
+        Controls.Add(ustCubuk);
+        ((System.ComponentModel.ISupportInitialize)menuCizgisi).EndInit();
+        ((System.ComponentModel.ISupportInitialize)yanMenu).EndInit();
+        ((System.ComponentModel.ISupportInitialize)icerik).EndInit();
+        yanMenu.ResumeLayout(false);
+        icerik.ResumeLayout(false);
+        ResumeLayout(false);
+    }
+    #endregion
+
+    private PanelControl icerik;
+    private YonetimListesi yonetimListesi1;
+    private AnalizPaneli analizPaneli1;
+    private AsistanPaneli asistanPaneli1;
+    private ProfilAyarlari profilAyarlari1;
+    private PanelControl yanMenu;
+    private SimpleButton menuDugmesi;
+    private SimpleButton araclarMenusu;
+    private SimpleButton musterilerMenusu;
+    private SimpleButton hizmetlerMenusu;
+    private SimpleButton rezervasyonlarMenusu;
+    private SimpleButton kazalarMenusu;
+    private SimpleButton asistanMenusu;
+    private SimpleButton analizMenusu;
+    private SimpleButton hesapMenusu;
+    private PencereBasligi ustCubuk;
 }
