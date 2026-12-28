@@ -31,6 +31,7 @@ namespace Kiralama.Win {
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             rezervasyonlarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            asistanMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
@@ -73,7 +74,7 @@ namespace Kiralama.Win {
             // accordionControl1
             //
             accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, rezervasyonlarMenusu, accordionControlElement1 });
+            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { araclarMenusu, rezervasyonlarMenusu, asistanMenusu, accordionControlElement1 });
             accordionControl1.Location = new Point(0, 31);
             accordionControl1.Margin = new Padding(2);
             accordionControl1.Name = "accordionControl1";
@@ -93,6 +94,12 @@ namespace Kiralama.Win {
             rezervasyonlarMenusu.Name = "rezervasyonlarMenusu";
             rezervasyonlarMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             rezervasyonlarMenusu.Text = "Rezervasyonlarım";
+            //
+            // asistanMenusu
+            //
+            asistanMenusu.Name = "asistanMenusu";
+            asistanMenusu.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            asistanMenusu.Text = "Kiralama asistanı";
             //
             // accordionControlElement1
             //
@@ -151,6 +158,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
         private DevExpress.XtraBars.Navigation.AccordionControlElement araclarMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement rezervasyonlarMenusu;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement asistanMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private AsistanPaneli asistanPaneli1;
