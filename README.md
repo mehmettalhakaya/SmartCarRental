@@ -18,7 +18,7 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Giriş, kayıt, şifre kurtarma ve profil ayarları](docs/Hesaplar.md) mtkaya.me hesabını kullanır. Kayıt ve profil değişiklikleri ortak hesapta gerçekleşir. Gerçek e-posta gönderilebildiği için yalnızca kendi bilgilerinizle deneyin.
 
-| Alan | Hazır | Kalan |
+| Alan | Hazır | Doğrulama |
 | --- | --- | --- |
 | Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | Son teslim öncesi senaryoları tekrar çalıştırma. |
 | Paneller | Ortak profil, yönetici listeleri, kullanıcı ana sayfası, rezervasyonlar, hasar, iki panelde asistan ve yönetici analiz merkezi. | Sunum provası. |
