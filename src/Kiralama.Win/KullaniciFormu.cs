@@ -25,6 +25,13 @@ public partial class KullaniciFormu : FluentDesignForm
         kiralamaPaneli1.OturumuKapat += Kapat;
         kiralamaPaneli1.GezisIzni += izin => accordionControl1.Enabled = izin;
         kiralamaPaneli1.Bagla(oturum, kiralama);
+        asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.KullaniciAsync(oturum, kiralama,
+            kiralamaPaneli1.SonArama, kiralamaPaneli1.Talep(), konu, ct), Kapat);
+        asistanMenusu.Click += (_, _) =>
+        {
+            profilAyarlari1.Visible = kiralamaPaneli1.Visible = false;
+            asistanPaneli1.Visible = true;
+        };
 
         Task Ac(bool gecmis)
         {
