@@ -32,6 +32,7 @@ partial class GirisFormu
         lciUserNameTextEdit = new LabelControl();
         userNameTextEdit = new TextEdit();
         epostaSatiri = new XtraUserControl();
+        epostaEtiketi = new LabelControl();
         epostaAlani = new TextEdit();
         sifreSatiri = new XtraUserControl();
         passwordTextEdit = new ButtonEdit();
@@ -240,8 +241,22 @@ partial class GirisFormu
         epostaSatiri.Appearance.BackColor = Color.White;
         epostaSatiri.Appearance.Options.UseBackColor = true;
         epostaSatiri.Visible = false;
+        epostaSatiri.Controls.Add(epostaEtiketi);
         epostaSatiri.Controls.Add(epostaAlani);
         // epostaEtiketi
+        epostaEtiketi.AutoSizeMode = LabelAutoSizeMode.None;
+        epostaEtiketi.Name = "epostaEtiketi";
+        epostaEtiketi.Location = new Point(1, 0);
+        epostaEtiketi.Size = new Size(412, 25);
+        epostaEtiketi.TabIndex = 14;
+        epostaEtiketi.Text = "E-posta";
+        epostaEtiketi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        epostaEtiketi.Appearance.Options.UseForeColor = true;
+        epostaEtiketi.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        epostaEtiketi.Appearance.Options.UseFont = true;
+        epostaEtiketi.Appearance.Options.UseTextOptions = true;
+        epostaEtiketi.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        epostaEtiketi.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // epostaAlani
         epostaAlani.Name = "epostaAlani";
         epostaAlani.Location = new Point(1, 29);
@@ -496,6 +511,7 @@ partial class GirisFormu
     private LabelControl lciUserNameTextEdit;
     private TextEdit userNameTextEdit;
     private XtraUserControl epostaSatiri;
+    private LabelControl epostaEtiketi;
     private TextEdit epostaAlani;
     private XtraUserControl sifreSatiri;
     private ButtonEdit passwordTextEdit;
