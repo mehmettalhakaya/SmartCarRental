@@ -2,6 +2,10 @@
 
 C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama projesi. Hedef, aynı site hesabıyla kiralama işlemlerini yürütmek ve Türkçe soruları yanıtlarken dil modeline taşınan metni azaltmak.
 
+**[Windows x64 için indir](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe)** · [Sürüm notları](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest)
+
+Kurulum dosyasını bir kez çalıştırın. Sonraki açılışlarda Başlat menüsünden **SmartCarRental** uygulamasını seçin ve mtkaya.me hesabınızla giriş yapın.
+
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
 ## 6. gün sürümü
