@@ -9,7 +9,7 @@ Aşağıdaki tarihler 2026 güz dönemi için hedeflenen çalışma aralıkları
 | Filo yönetimi | 17 Kasım – 14 Aralık | [Araç işlemleri ve yönetim listeleri](Yonetim.md) |
 | Kiralama ve hasar | 1 – 25 Aralık | [Tarih çakışması, fiyat hesabı, iptal ve hasar](Kiralama.md) |
 | Asistan ve ölçüm | 15 – 25 Aralık | [Konu testi ve karşılaştırmalı deney](Model.md) |
-| Test ve teslim | 26 – 28 Aralık | [Windows paketleri](Kurulum.md), [canlı demo](Sunum.md) ve [proje raporu](SmartCarRental-Rapor.pdf) |
+| Test ve teslim | 28 Aralık | [Windows paketleri](Kurulum.md), [canlı demo](Sunum.md) ve [proje raporu](SmartCarRental-Rapor.pdf) |
 
 ## İncelenen kiralama örnekleri
 
