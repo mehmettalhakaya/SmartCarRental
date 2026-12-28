@@ -17,4 +17,3 @@ A --> O : 1.2 Açıklama istenirse\nseçilen kaynak ve soru
 P --> K : 2. Konuya göre özet
 K --> S : 2.1 Yetkili okuma
 @enduml
-
