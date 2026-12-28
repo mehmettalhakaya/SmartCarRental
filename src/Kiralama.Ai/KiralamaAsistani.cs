@@ -1,6 +1,6 @@
 namespace Kiralama.Ai;
 
-public sealed class KiralamaAsistani
+public sealed partial class KiralamaAsistani
 {
     private readonly KonuModeli model = new(Veri.Oku("egitim"));
     private readonly Dictionary<string, string> bilgi = Veri.Oku("bilgi")
