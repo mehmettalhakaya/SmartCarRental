@@ -29,6 +29,7 @@ namespace Kiralama.Win {
             kaynak = new DevExpress.XtraEditors.LabelControl();
             etiket0 = new DevExpress.XtraEditors.LabelControl();
             deger0 = new DevExpress.XtraEditors.LabelControl();
+            etiket1 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -96,6 +97,18 @@ namespace Kiralama.Win {
             deger0.Size = new Size(211, 38);
             deger0.TabIndex = 4;
             //
+            //
+            // etiket1
+            //
+            etiket1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            etiket1.Text = "Giriş tasarrufu";
+            etiket1.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            etiket1.Appearance.Options.UseFont = true;
+            etiket1.Location = new Point(244, 111);
+            etiket1.Name = "etiket1";
+            etiket1.Size = new Size(205, 20);
+            etiket1.TabIndex = 5;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -107,10 +120,12 @@ namespace Kiralama.Win {
             Controls.Add(kaynak);
             Controls.Add(etiket0);
             Controls.Add(deger0);
+            Controls.Add(etiket1);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl etiket1;
         private DevExpress.XtraEditors.LabelControl deger0;
         private DevExpress.XtraEditors.LabelControl etiket0;
         private DevExpress.XtraEditors.LabelControl kaynak;
