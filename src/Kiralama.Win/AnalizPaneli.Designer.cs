@@ -40,6 +40,7 @@ namespace Kiralama.Win {
             detay = new DevExpress.XtraEditors.LabelControl();
             grafik = new DevExpress.XtraCharts.ChartControl();
             ((System.ComponentModel.ISupportInitialize)grafik).BeginInit();
+            durum = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -229,6 +230,18 @@ namespace Kiralama.Win {
             grafik.Size = new Size(845, 279);
             grafik.TabIndex = 13;
             //
+            //
+            // durum
+            //
+            durum.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            durum.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            durum.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            durum.Appearance.Options.UseFont = true;
+            durum.Location = new Point(28, 530);
+            durum.Name = "durum";
+            durum.Size = new Size(850, 40);
+            durum.TabIndex = 14;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -251,10 +264,12 @@ namespace Kiralama.Win {
             Controls.Add(detay);
             Controls.Add(grafik);
             ((System.ComponentModel.ISupportInitialize)grafik).EndInit();
+            Controls.Add(durum);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl durum;
         private DevExpress.XtraCharts.ChartControl grafik;
         private DevExpress.XtraEditors.LabelControl detay;
         private DevExpress.XtraEditors.ComboBoxEdit tur;
