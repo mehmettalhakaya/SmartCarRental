@@ -16,6 +16,9 @@ public sealed record Deney(DateTimeOffset Tarih, Olcum[] Satirlar)
     public int Once => Satirlar.Sum(x => x.Tam);
     public int Sonra => Satirlar.Sum(x => x.Secili);
     public double Tasarruf => 1d - (double)Sonra / Once;
+    public int ToplamOnce => Once + Satirlar.Sum(x => x.TamCikis);
+    public int ToplamSonra => Sonra + Satirlar.Sum(x => x.SeciliCikis);
+    public double ToplamTasarruf => 1d - (double)ToplamSonra / ToplamOnce;
     public double OrtalamaMs => Satirlar.Average(x => x.SeciliMs);
 }
 
