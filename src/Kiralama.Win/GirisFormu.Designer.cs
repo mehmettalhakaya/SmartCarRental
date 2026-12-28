@@ -399,6 +399,7 @@ namespace Kiralama.Win {
             ClientSize = new Size(550, 458);
             Controls.Add(panelControl1);
             Name = "GirisFormu";
+            StartPosition = FormStartPosition.CenterScreen;
             ((System.ComponentModel.ISupportInitialize)passwordTextEdit.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).EndInit();
             dataLayoutControl1.ResumeLayout(false);
