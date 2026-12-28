@@ -7,6 +7,12 @@ public sealed record Olcum(string Konu, int Tam, int Secili, int TamCikis, int S
 
 public sealed record Deney(DateTimeOffset Tarih, Olcum[] Satirlar)
 {
+    public static Deney Referans()
+    {
+        using var akis = typeof(Deney).Assembly.GetManifestResourceStream("Kiralama.Ai.deney.json");
+        return System.Text.Json.JsonSerializer.Deserialize<Deney>(akis!)!;
+    }
+
     public int Once => Satirlar.Sum(x => x.Tam);
     public int Sonra => Satirlar.Sum(x => x.Secili);
     public double Tasarruf => 1d - (double)Sonra / Once;
