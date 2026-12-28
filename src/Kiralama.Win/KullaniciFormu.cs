@@ -47,6 +47,7 @@ public partial class KullaniciFormu : FluentDesignForm
         accordionControlElement1.Click += async (_, _) =>
         {
             kiralamaPaneli1.Visible = false;
+            asistanPaneli1.Visible = false;
             profilAyarlari1.Visible = true;
             await profilAyarlari1.BaglaAsync(oturum, servis);
         };
