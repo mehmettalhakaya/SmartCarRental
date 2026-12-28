@@ -32,6 +32,7 @@ namespace Kiralama.Win {
             acikla = new DevExpress.XtraEditors.SimpleButton();
             durdur = new DevExpress.XtraEditors.SimpleButton();
             uyari = new DevExpress.XtraEditors.LabelControl();
+            konu = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -123,6 +124,21 @@ namespace Kiralama.Win {
             uyari.Size = new Size(360, 37);
             uyari.TabIndex = 6;
             //
+            //
+            // konu
+            //
+            konu.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            konu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            konu.Text = "Yanıt";
+            konu.Appearance.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            konu.Appearance.Options.UseFont = true;
+            konu.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
+            konu.Appearance.Options.UseForeColor = true;
+            konu.Location = new Point(28, 234);
+            konu.Name = "konu";
+            konu.Size = new Size(844, 28);
+            konu.TabIndex = 7;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -137,10 +153,12 @@ namespace Kiralama.Win {
             Controls.Add(acikla);
             Controls.Add(durdur);
             Controls.Add(uyari);
+            Controls.Add(konu);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl konu;
         private DevExpress.XtraEditors.LabelControl uyari;
         private DevExpress.XtraEditors.SimpleButton durdur;
         private DevExpress.XtraEditors.SimpleButton acikla;
