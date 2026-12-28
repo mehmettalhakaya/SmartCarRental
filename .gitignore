@@ -25,3 +25,4 @@ secrets*.json
 *.bak
 *.dmp
 *.gguf
+node_modules/
