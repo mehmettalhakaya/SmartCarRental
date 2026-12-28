@@ -1,6 +1,6 @@
 # Akıllı Araç Kiralama ve Token Optimizasyon Sistemi
 
-**Mehmet Talha Kaya** · 250542009  
+**Mehmet Talha Kaya** · 250542009<br>
 Fırat Üniversitesi, Yazılım Mühendisliği Bölümü · YMH219
 
 [19 sayfalık PDF raporu aç](SmartCarRental-Rapor.pdf) veya [düzenlenebilir Word dosyasını indir](SmartCarRental-Rapor.docx).
