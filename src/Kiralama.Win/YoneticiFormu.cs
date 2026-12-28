@@ -38,6 +38,13 @@ public partial class YoneticiFormu : FluentDesignForm
             asistanPaneli1.Visible = true;
         };
 
+        analizPaneli1.Bagla();
+        analizMenusu.Click += (_, _) =>
+        {
+            yonetimListesi1.Visible = profilAyarlari1.Visible = asistanPaneli1.Visible = false;
+            analizPaneli1.Visible = true;
+        };
+
         Task AraclariAc() => Ac(araclarMenusu.Text, token => yonetim.AraclarAsync(oturum, token));
         Shown += async (_, _) => await AraclariAc();
         araclarMenusu.Click += async (_, _) => await AraclariAc();
