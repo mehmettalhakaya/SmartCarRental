@@ -28,6 +28,7 @@ partial class AnalizPaneli
         etiket0 = new LabelControl();
         deger0 = new LabelControl();
         kart1 = new PanelControl();
+        etiket1 = new LabelControl();
         deger1 = new LabelControl();
         kart2 = new PanelControl();
         deger2 = new LabelControl();
@@ -218,8 +219,26 @@ partial class AnalizPaneli
         kart1.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         kart1.Appearance.Options.UseBorderColor = true;
         kart1.Margin = new Padding(6, 0, 6, 0);
+        kart1.Controls.Add(etiket1);
         kart1.Controls.Add(deger1);
         // etiket1
+        etiket1.AutoSizeMode = LabelAutoSizeMode.None;
+        etiket1.Name = "etiket1";
+        etiket1.Location = new Point(3, 12);
+        etiket1.Size = new Size(203, 30);
+        etiket1.TabIndex = 10;
+        etiket1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        etiket1.Text = "Giriş tasarrufu";
+        etiket1.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        etiket1.Appearance.Options.UseForeColor = true;
+        etiket1.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        etiket1.Appearance.Options.UseFont = true;
+        etiket1.Appearance.Options.UseTextOptions = true;
+        etiket1.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        etiket1.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        etiket1.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        etiket1.ImageOptions.Image = (Image)resources.GetObject("etiket1.ImageOptions.Image");
+        etiket1.ImageAlignToText = ImageAlignToText.LeftCenter;
         // deger1
         deger1.AutoSizeMode = LabelAutoSizeMode.None;
         deger1.Name = "deger1";
@@ -427,6 +446,7 @@ partial class AnalizPaneli
     private LabelControl etiket0;
     private LabelControl deger0;
     private PanelControl kart1;
+    private LabelControl etiket1;
     private LabelControl deger1;
     private PanelControl kart2;
     private LabelControl deger2;
