@@ -70,6 +70,7 @@ public partial class YoneticiFormu : FluentDesignForm
     {
         if (oturum == null || profil == null) return;
         yonetimListesi1.Visible = false;
+        asistanPaneli1.Visible = analizPaneli1.Visible = false;
         profilAyarlari1.Visible = true;
         await profilAyarlari1.BaglaAsync(oturum, profil);
     }
