@@ -36,6 +36,7 @@ public partial class KullaniciFormu : FluentDesignForm
         Task Ac(bool gecmis)
         {
             profilAyarlari1.Visible = false;
+            asistanPaneli1.Visible = false;
             kiralamaPaneli1.Visible = true;
             return kiralamaPaneli1.AcAsync(gecmis);
         }
