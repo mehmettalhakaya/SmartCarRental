@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+object "panel : AsistanPaneli" as P
+object "asistan : KiralamaAsistani" as A
+object "model : KonuModeli" as T
+object "istemci : Ollama" as O
+object "özet : KiralamaOzeti" as K
+object "site : SiteHesapServisi" as S
+P --> A : 1. SorAsync
+A --> T : 1.1 Tahmin
+A --> O : 1.2 Açıklama istenirse\nseçilen kaynak ve soru
+P --> K : 2. Konuya göre özet
+K --> S : 2.1 Yetkili okuma
+@enduml
+
