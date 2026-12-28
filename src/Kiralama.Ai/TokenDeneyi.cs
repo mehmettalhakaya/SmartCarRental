@@ -38,7 +38,7 @@ public sealed partial class KiralamaAsistani
             var tam = await dil.CalistirAsync(soru, tumu, iptal).ConfigureAwait(false);
             long tamMs = saat.ElapsedMilliseconds;
             saat.Restart();
-            var secili = await dil.CalistirAsync(soru, bilgi[konu], iptal);
+            var secili = await dil.CalistirAsync(soru, bilgi[konu], iptal).ConfigureAwait(false);
             satirlar.Add(new(konu, tam.Giris, secili.Giris, tam.Cikis, secili.Cikis,
                 tamMs, saat.ElapsedMilliseconds));
             ilerleme?.Report(satirlar.Count);
