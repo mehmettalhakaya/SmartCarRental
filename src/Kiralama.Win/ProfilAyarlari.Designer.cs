@@ -1,460 +1,316 @@
-namespace Kiralama.Win {
-    partial class ProfilAyarlari {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.Utils;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if (disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+namespace Kiralama.Win;
 
-        #region Component Designer generated code
+partial class ProfilAyarlari
+{
+    private System.ComponentModel.IContainer components;
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            components = new System.ComponentModel.Container();
-            mevcutSifreAlani = new DevExpress.XtraEditors.TextEdit();
-            dataLayoutControl1 = new DevExpress.XtraDataLayout.DataLayoutControl();
-            durum = new DevExpress.XtraEditors.LabelControl();
-            yonlendirme = new DevExpress.XtraEditors.LabelControl();
-            sifreDegistir = new DevExpress.XtraEditors.CheckEdit();
-            kaydetDugmesi = new DevExpress.XtraEditors.SimpleButton();
-            kullaniciAdiAlani = new DevExpress.XtraEditors.MRUEdit();
-            layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
-            lciSbLogin = new DevExpress.XtraLayout.LayoutControlItem();
-            emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            lciPasswordTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            lciRememberMeCheckEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            lciUserNameTextEdit = new DevExpress.XtraLayout.LayoutControlItem();
-            layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
-            layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
-            emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
-            panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            headerPanel = new DevExpress.XtraEditors.SidePanel();
-            headerTextLabel = new DevExpress.XtraEditors.LabelControl();
-            closeButton = new DevExpress.XtraEditors.SimpleButton();
-            mvvmContext = new DevExpress.Utils.MVVM.MVVMContext(components);
-            epostaAlani = new DevExpress.XtraEditors.MRUEdit();
-            layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
-            yeniSifreAlani = new DevExpress.XtraEditors.TextEdit();
-            layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
-            cikisDugmesi = new DevExpress.XtraEditors.SimpleButton();
-            layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
-            ((System.ComponentModel.ISupportInitialize)mevcutSifreAlani.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).BeginInit();
-            dataLayoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)sifreDegistir.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)kullaniciAdiAlani.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lciSbLogin).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lciPasswordTextEdit).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lciRememberMeCheckEdit).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lciUserNameTextEdit).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)emptySpaceItem2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
-            panelControl1.SuspendLayout();
-            headerPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)mvvmContext).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)epostaAlani.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)yeniSifreAlani.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem5).BeginInit();
-            SuspendLayout();
-            // 
-            // mevcutSifreAlani
-            // 
-            mevcutSifreAlani.Location = new Point(40, 159);
-            mevcutSifreAlani.MaximumSize = new Size(0, 30);
-            mevcutSifreAlani.MinimumSize = new Size(0, 30);
-            mevcutSifreAlani.Name = "mevcutSifreAlani";
-            mevcutSifreAlani.Properties.UseSystemPasswordChar = true;
-            mevcutSifreAlani.Properties.ValidateOnEnterKey = true;
-            mevcutSifreAlani.Size = new Size(466, 30);
-            mevcutSifreAlani.StyleController = dataLayoutControl1;
-            mevcutSifreAlani.TabIndex = 3;
-            // 
-            // dataLayoutControl1
-            // 
-            dataLayoutControl1.AllowGeneratingCollectionProperties = DevExpress.Utils.DefaultBoolean.True;
-            dataLayoutControl1.AllowGeneratingNestedGroups = DevExpress.Utils.DefaultBoolean.True;
-            dataLayoutControl1.Controls.Add(cikisDugmesi);
-            dataLayoutControl1.Controls.Add(yeniSifreAlani);
-            dataLayoutControl1.Controls.Add(epostaAlani);
-            dataLayoutControl1.Controls.Add(durum);
-            dataLayoutControl1.Controls.Add(yonlendirme);
-            dataLayoutControl1.Controls.Add(sifreDegistir);
-            dataLayoutControl1.Controls.Add(kaydetDugmesi);
-            dataLayoutControl1.Controls.Add(mevcutSifreAlani);
-            dataLayoutControl1.Controls.Add(kullaniciAdiAlani);
-            dataLayoutControl1.Dock = DockStyle.Fill;
-            dataLayoutControl1.Location = new Point(2, 33);
-            dataLayoutControl1.Name = "dataLayoutControl1";
-            dataLayoutControl1.Root = layoutControlGroup1;
-            dataLayoutControl1.Size = new Size(546, 423);
-            dataLayoutControl1.TabIndex = 3;
-            dataLayoutControl1.Text = "dataLayoutControl1";
-            // 
-            // durum
-            // 
-            durum.Appearance.FontSizeDelta = -1;
-            durum.Appearance.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
-            durum.Appearance.Options.UseFont = true;
-            durum.Appearance.Options.UseForeColor = true;
-            durum.Appearance.Options.UseTextOptions = true;
-            durum.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
-            durum.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Horizontal;
-            durum.Location = new Point(40, 362);
-            durum.Name = "durum";
-            durum.Size = new Size(287, 12);
-            durum.StyleController = dataLayoutControl1;
-            durum.TabIndex = 1;
-            // 
-            // yonlendirme
-            // 
-            yonlendirme.Appearance.FontStyleDelta = FontStyle.Bold;
-            yonlendirme.Appearance.Options.UseFont = true;
-            yonlendirme.Appearance.Options.UseTextOptions = true;
-            yonlendirme.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            yonlendirme.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-            yonlendirme.Location = new Point(40, 18);
-            yonlendirme.Name = "yonlendirme";
-            yonlendirme.Size = new Size(466, 13);
-            yonlendirme.StyleController = dataLayoutControl1;
-            yonlendirme.TabIndex = 19;
-            yonlendirme.Text = "mtkaya.me  •  Hesap ayarları";
-            // 
-            // sifreDegistir
-            // 
-            sifreDegistir.Location = new Point(40, 233);
-            sifreDegistir.Name = "sifreDegistir";
-            sifreDegistir.Properties.Caption = "Şifremi de değiştir";
-            sifreDegistir.Size = new Size(466, 20);
-            sifreDegistir.StyleController = dataLayoutControl1;
-            sifreDegistir.TabIndex = 5;
-            // 
-            // kaydetDugmesi
-            // 
-            kaydetDugmesi.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
-            kaydetDugmesi.Appearance.Options.UseBackColor = true;
-            kaydetDugmesi.Location = new Point(421, 353);
-            kaydetDugmesi.MaximumSize = new Size(85, 30);
-            kaydetDugmesi.MinimumSize = new Size(85, 30);
-            kaydetDugmesi.Name = "kaydetDugmesi";
-            kaydetDugmesi.Size = new Size(85, 30);
-            kaydetDugmesi.StyleController = dataLayoutControl1;
-            kaydetDugmesi.TabIndex = 7;
-            kaydetDugmesi.Text = "Kaydet";
-            // 
-            // kullaniciAdiAlani
-            // 
-            kullaniciAdiAlani.EditValue = "";
-            kullaniciAdiAlani.Location = new Point(40, 63);
-            kullaniciAdiAlani.MaximumSize = new Size(0, 30);
-            kullaniciAdiAlani.MinimumSize = new Size(0, 30);
-            kullaniciAdiAlani.Name = "kullaniciAdiAlani";
-            kullaniciAdiAlani.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
-            kullaniciAdiAlani.Properties.ValidateOnEnterKey = false;
-            kullaniciAdiAlani.Size = new Size(466, 30);
-            kullaniciAdiAlani.StyleController = dataLayoutControl1;
-            kullaniciAdiAlani.TabIndex = 0;
-            // 
-            // layoutControlGroup1
-            // 
-            layoutControlGroup1.AppearanceItemCaption.FontStyleDelta = FontStyle.Bold;
-            layoutControlGroup1.AppearanceItemCaption.ForeColor = DevExpress.LookAndFeel.DXSkinColors.ForeColors.DisabledText;
-            layoutControlGroup1.AppearanceItemCaption.Options.UseFont = true;
-            layoutControlGroup1.AppearanceItemCaption.Options.UseForeColor = true;
-            layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
-            layoutControlGroup1.GroupBordersVisible = false;
-            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { lciSbLogin, emptySpaceItem1, lciPasswordTextEdit, lciRememberMeCheckEdit, lciUserNameTextEdit, layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem3, layoutControlItem4, layoutControlItem5 });
-            layoutControlGroup1.Name = "Root";
-            layoutControlGroup1.Padding = new DevExpress.XtraLayout.Utils.Padding(38, 38, 10, 38);
-            layoutControlGroup1.Size = new Size(546, 423);
-            layoutControlGroup1.TextVisible = false;
-            // 
-            // lciSbLogin
-            // 
-            lciSbLogin.Control = kaydetDugmesi;
-            lciSbLogin.Location = new Point(381, 341);
-            lciSbLogin.Name = "lciSbLogin";
-            lciSbLogin.Size = new Size(89, 34);
-            lciSbLogin.TextVisible = false;
-            // 
-            // emptySpaceItem1
-            // 
-            emptySpaceItem1.Location = new Point(0, 245);
-            emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new Size(470, 96);
-            // 
-            // lciPasswordTextEdit
-            // 
-            lciPasswordTextEdit.Control = mevcutSifreAlani;
-            lciPasswordTextEdit.ControlAlignment = ContentAlignment.TopLeft;
-            lciPasswordTextEdit.CustomizationFormText = "Email";
-            lciPasswordTextEdit.Location = new Point(0, 125);
-            lciPasswordTextEdit.Name = "lciPasswordTextEdit";
-            lciPasswordTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            lciPasswordTextEdit.Size = new Size(470, 62);
-            lciPasswordTextEdit.Text = "Mevcut şifre";
-            lciPasswordTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
-            lciPasswordTextEdit.TextSize = new Size(144, 13);
-            // 
-            // lciRememberMeCheckEdit
-            // 
-            lciRememberMeCheckEdit.Control = sifreDegistir;
-            lciRememberMeCheckEdit.Location = new Point(0, 221);
-            lciRememberMeCheckEdit.Name = "lciRememberMeCheckEdit";
-            lciRememberMeCheckEdit.Size = new Size(470, 24);
-            lciRememberMeCheckEdit.TextVisible = false;
-            // 
-            // lciUserNameTextEdit
-            // 
-            lciUserNameTextEdit.Control = kullaniciAdiAlani;
-            lciUserNameTextEdit.ControlAlignment = ContentAlignment.TopLeft;
-            lciUserNameTextEdit.CustomizationFormText = "UserName";
-            lciUserNameTextEdit.Location = new Point(0, 29);
-            lciUserNameTextEdit.Name = "lciUserNameTextEdit";
-            lciUserNameTextEdit.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            lciUserNameTextEdit.Size = new Size(470, 62);
-            lciUserNameTextEdit.Text = "Kullanıcı adı";
-            lciUserNameTextEdit.TextLocation = DevExpress.Utils.Locations.Top;
-            lciUserNameTextEdit.TextSize = new Size(144, 13);
-            // 
-            // layoutControlItem1
-            // 
-            layoutControlItem1.Control = yonlendirme;
-            layoutControlItem1.Location = new Point(0, 0);
-            layoutControlItem1.Name = "layoutControlItem1";
-            layoutControlItem1.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            layoutControlItem1.Size = new Size(470, 29);
-            layoutControlItem1.TextVisible = false;
-            // 
-            // layoutControlItem2
-            // 
-            layoutControlItem2.ContentVertAlignment = DevExpress.Utils.VertAlignment.Center;
-            layoutControlItem2.Control = durum;
-            layoutControlItem2.Location = new Point(0, 341);
-            layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new Size(291, 34);
-            layoutControlItem2.TextVisible = false;
-            // 
-            // emptySpaceItem2
-            // 
-            emptySpaceItem2.Location = new Point(291, 341);
-            emptySpaceItem2.MinSize = new Size(1, 10);
-            emptySpaceItem2.Name = "emptySpaceItem2";
-            emptySpaceItem2.Size = new Size(1, 34);
-            emptySpaceItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            // 
-            // panelControl1
-            // 
-            panelControl1.CausesValidation = false;
-            panelControl1.Controls.Add(dataLayoutControl1);
-            panelControl1.Controls.Add(headerPanel);
-            panelControl1.Dock = DockStyle.Fill;
-            panelControl1.Location = new Point(0, 0);
-            panelControl1.Name = "panelControl1";
-            panelControl1.Size = new Size(550, 458);
-            panelControl1.TabIndex = 0;
-            // 
-            // headerPanel
-            // 
-            headerPanel.AllowResize = false;
-            headerPanel.Controls.Add(headerTextLabel);
-            headerPanel.Controls.Add(closeButton);
-            headerPanel.Dock = DockStyle.Top;
-            headerPanel.Location = new Point(2, 2);
-            headerPanel.MaximumSize = new Size(0, 31);
-            headerPanel.MinimumSize = new Size(0, 31);
-            headerPanel.Name = "headerPanel";
-            headerPanel.Size = new Size(546, 31);
-            headerPanel.TabIndex = 27;
-            // 
-            // headerTextLabel
-            // 
-            headerTextLabel.Appearance.FontStyleDelta = FontStyle.Bold;
-            headerTextLabel.Appearance.Options.UseFont = true;
-            headerTextLabel.Appearance.Options.UseTextOptions = true;
-            headerTextLabel.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            headerTextLabel.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            headerTextLabel.Dock = DockStyle.Fill;
-            headerTextLabel.Location = new Point(0, 0);
-            headerTextLabel.Name = "headerTextLabel";
-            headerTextLabel.Padding = new Padding(16, 0, 0, 0);
-            headerTextLabel.Size = new Size(536, 30);
-            headerTextLabel.TabIndex = 3;
-            headerTextLabel.Text = "Profilim";
-            // 
-            // closeButton
-            // 
-            closeButton.AllowFocus = false;
-            closeButton.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Danger;
-            closeButton.Appearance.Options.UseBackColor = true;
-            closeButton.AutoSize = true;
-            closeButton.DialogResult = DialogResult.Cancel;
-            closeButton.Dock = DockStyle.Right;
-            closeButton.Location = new Point(536, 0);
-            closeButton.Name = "closeButton";
-            closeButton.Padding = new Padding(6, 0, 6, 0);
-            closeButton.PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light;
-            closeButton.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
-            closeButton.Size = new Size(10, 30);
-            closeButton.TabIndex = 2;
-            closeButton.TabStop = false;
-            // 
-            // mvvmContext
-            // 
-            mvvmContext.ContainerControl = this;
-            mvvmContext.ViewModelType = typeof(GirisViewModel);
-            // 
-            // epostaAlani
-            // 
-            epostaAlani.EditValue = "";
-            epostaAlani.Location = new Point(196, 103);
-            epostaAlani.MaximumSize = new Size(0, 30);
-            epostaAlani.MinimumSize = new Size(0, 30);
-            epostaAlani.Name = "epostaAlani";
-            epostaAlani.Properties.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
-            epostaAlani.Properties.ValidateOnEnterKey = false;
-            epostaAlani.Size = new Size(310, 30);
-            epostaAlani.StyleController = dataLayoutControl1;
-            epostaAlani.TabIndex = 2;
-            // 
-            // layoutControlItem3
-            // 
-            layoutControlItem3.Control = epostaAlani;
-            layoutControlItem3.Location = new Point(0, 91);
-            layoutControlItem3.Name = "layoutControlItem3";
-            layoutControlItem3.Text = "E-posta";
-            layoutControlItem3.TextLocation = DevExpress.Utils.Locations.Top;
-            layoutControlItem3.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            layoutControlItem3.Size = new Size(470, 34);
-            layoutControlItem3.TextSize = new Size(144, 13);
-            // 
-            // yeniSifreAlani
-            // 
-            yeniSifreAlani.Location = new Point(196, 199);
-            yeniSifreAlani.MaximumSize = new Size(0, 30);
-            yeniSifreAlani.MinimumSize = new Size(0, 30);
-            yeniSifreAlani.Name = "yeniSifreAlani";
-            yeniSifreAlani.Properties.UseSystemPasswordChar = true;
-            yeniSifreAlani.Properties.ValidateOnEnterKey = true;
-            yeniSifreAlani.Size = new Size(310, 30);
-            yeniSifreAlani.StyleController = dataLayoutControl1;
-            yeniSifreAlani.TabIndex = 4;
-            // 
-            // layoutControlItem4
-            // 
-            layoutControlItem4.Control = yeniSifreAlani;
-            layoutControlItem4.Location = new Point(0, 187);
-            layoutControlItem4.Name = "layoutControlItem4";
-            layoutControlItem4.Text = "Yeni şifre";
-            layoutControlItem4.TextLocation = DevExpress.Utils.Locations.Top;
-            layoutControlItem4.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 8, 8);
-            layoutControlItem4.Size = new Size(470, 34);
-            layoutControlItem4.TextSize = new Size(144, 13);
-            // 
-            // cikisDugmesi
-            // 
-            cikisDugmesi.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
-            cikisDugmesi.Appearance.Options.UseBackColor = true;
-            cikisDugmesi.Location = new Point(332, 353);
-            cikisDugmesi.MaximumSize = new Size(85, 30);
-            cikisDugmesi.MinimumSize = new Size(85, 30);
-            cikisDugmesi.Name = "cikisDugmesi";
-            cikisDugmesi.Size = new Size(85, 30);
-            cikisDugmesi.StyleController = dataLayoutControl1;
-            cikisDugmesi.TabIndex = 6;
-            cikisDugmesi.Text = "Çıkış yap";
-            // 
-            // layoutControlItem5
-            // 
-            layoutControlItem5.Control = cikisDugmesi;
-            layoutControlItem5.Location = new Point(292, 341);
-            layoutControlItem5.Name = "layoutControlItem5";
-            layoutControlItem5.Size = new Size(89, 34);
-            layoutControlItem5.TextVisible = false;
-            // 
-            // ProfilAyarlari
-            // 
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-            AutoValidate = AutoValidate.EnableAllowFocusChange;
-            Size = new Size(550, 458);
-            Controls.Add(panelControl1);
-            Name = "ProfilAyarlari";
-            ((System.ComponentModel.ISupportInitialize)mevcutSifreAlani.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).EndInit();
-            dataLayoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)sifreDegistir.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)kullaniciAdiAlani.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lciSbLogin).EndInit();
-            ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lciPasswordTextEdit).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lciRememberMeCheckEdit).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lciUserNameTextEdit).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)emptySpaceItem2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)panelControl1).EndInit();
-            panelControl1.ResumeLayout(false);
-            headerPanel.ResumeLayout(false);
-            headerPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)mvvmContext).EndInit();
-            ((System.ComponentModel.ISupportInitialize)epostaAlani.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)yeniSifreAlani.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem5).EndInit();
-            ResumeLayout(false);
-
-        }
-
-        #endregion
-
-        private DevExpress.XtraEditors.PanelControl panelControl1;
-        private DevExpress.XtraDataLayout.DataLayoutControl dataLayoutControl1;
-        private DevExpress.XtraEditors.SimpleButton kaydetDugmesi;
-        private DevExpress.XtraLayout.LayoutControlGroup layoutControlGroup1;
-        private DevExpress.XtraLayout.LayoutControlItem lciSbLogin;
-        private DevExpress.XtraEditors.TextEdit mevcutSifreAlani;
-        private DevExpress.XtraLayout.LayoutControlItem lciPasswordTextEdit;
-        private DevExpress.Utils.MVVM.MVVMContext mvvmContext;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem1;
-        private DevExpress.XtraEditors.SidePanel headerPanel;
-        private DevExpress.XtraEditors.LabelControl headerTextLabel;
-        private DevExpress.XtraEditors.SimpleButton closeButton;
-        private DevExpress.XtraEditors.CheckEdit sifreDegistir;
-        private DevExpress.XtraLayout.LayoutControlItem lciRememberMeCheckEdit;
-        private DevExpress.XtraLayout.LayoutControlItem lciUserNameTextEdit;
-        private DevExpress.XtraEditors.LabelControl yonlendirme;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
-        private DevExpress.XtraEditors.LabelControl durum;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem2;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
-        private DevExpress.XtraEditors.MRUEdit kullaniciAdiAlani;
-        private DevExpress.XtraEditors.MRUEdit epostaAlani;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem3;
-        private DevExpress.XtraEditors.TextEdit yeniSifreAlani;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
-        private DevExpress.XtraEditors.SimpleButton cikisDugmesi;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem5;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProfilAyarlari));
+        dataLayoutControl1 = new PanelControl();
+        profilSeridi = new PanelControl();
+        headerTextLabel = new LabelControl();
+        yonlendirme = new LabelControl();
+        kullaniciAdiAlani = new TextEdit();
+        epostaAlani = new TextEdit();
+        mevcutSifreAlani = new TextEdit();
+        sifreDegistir = new CheckEdit();
+        yeniSifreAlani = new TextEdit();
+        durum = new LabelControl();
+        cikisDugmesi = new SimpleButton();
+        kaydetDugmesi = new SimpleButton();
+        ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)profilSeridi).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)kullaniciAdiAlani.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)epostaAlani.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mevcutSifreAlani.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)sifreDegistir.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)yeniSifreAlani.Properties).BeginInit();
+        SuspendLayout();
+        dataLayoutControl1.SuspendLayout();
+        profilSeridi.SuspendLayout();
+        // baslik
+        // dataLayoutControl1
+        dataLayoutControl1.Name = "dataLayoutControl1";
+        dataLayoutControl1.Location = new Point(28, 76);
+        dataLayoutControl1.Size = new Size(864, 538);
+        dataLayoutControl1.TabIndex = 2;
+        dataLayoutControl1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        dataLayoutControl1.BorderStyle = BorderStyles.Simple;
+        dataLayoutControl1.LookAndFeel.UseDefaultLookAndFeel = false;
+        dataLayoutControl1.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        dataLayoutControl1.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        dataLayoutControl1.Appearance.Options.UseBackColor = true;
+        dataLayoutControl1.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        dataLayoutControl1.Appearance.Options.UseBorderColor = true;
+        dataLayoutControl1.Controls.Add(profilSeridi);
+        dataLayoutControl1.Controls.Add(kullaniciAdiAlani);
+        dataLayoutControl1.Controls.Add(epostaAlani);
+        dataLayoutControl1.Controls.Add(mevcutSifreAlani);
+        dataLayoutControl1.Controls.Add(sifreDegistir);
+        dataLayoutControl1.Controls.Add(yeniSifreAlani);
+        dataLayoutControl1.Controls.Add(durum);
+        dataLayoutControl1.Controls.Add(cikisDugmesi);
+        dataLayoutControl1.Controls.Add(kaydetDugmesi);
+        // profilSeridi
+        profilSeridi.Name = "profilSeridi";
+        profilSeridi.Location = new Point(1, 1);
+        profilSeridi.Size = new Size(862, 99);
+        profilSeridi.TabIndex = 3;
+        profilSeridi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        profilSeridi.BorderStyle = BorderStyles.NoBorder;
+        profilSeridi.Appearance.BackColor = Color.FromArgb(236, 243, 255);
+        profilSeridi.Appearance.Options.UseBackColor = true;
+        profilSeridi.Controls.Add(headerTextLabel);
+        profilSeridi.Controls.Add(yonlendirme);
+        // avatar
+        // headerTextLabel
+        headerTextLabel.AutoSizeMode = LabelAutoSizeMode.None;
+        headerTextLabel.Name = "headerTextLabel";
+        headerTextLabel.Location = new Point(135, 15);
+        headerTextLabel.Size = new Size(675, 36);
+        headerTextLabel.TabIndex = 5;
+        headerTextLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        headerTextLabel.Text = "Kullanıcı profili";
+        headerTextLabel.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        headerTextLabel.Appearance.Options.UseForeColor = true;
+        headerTextLabel.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        headerTextLabel.Appearance.Options.UseFont = true;
+        headerTextLabel.Appearance.Options.UseTextOptions = true;
+        headerTextLabel.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        headerTextLabel.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // yonlendirme
+        yonlendirme.AutoSizeMode = LabelAutoSizeMode.None;
+        yonlendirme.Name = "yonlendirme";
+        yonlendirme.Location = new Point(136, 49);
+        yonlendirme.Size = new Size(676, 41);
+        yonlendirme.TabIndex = 6;
+        yonlendirme.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        yonlendirme.Text = "Değişiklikleri mevcut şifrenizle onaylayın.";
+        yonlendirme.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        yonlendirme.Appearance.Options.UseForeColor = true;
+        yonlendirme.Appearance.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        yonlendirme.Appearance.Options.UseFont = true;
+        yonlendirme.Appearance.Options.UseTextOptions = true;
+        yonlendirme.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        yonlendirme.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // alanAdi0
+        // kullaniciAdiAlani
+        kullaniciAdiAlani.Name = "kullaniciAdiAlani";
+        kullaniciAdiAlani.Location = new Point(224, 125);
+        kullaniciAdiAlani.Size = new Size(586, 42);
+        kullaniciAdiAlani.TabIndex = 8;
+        kullaniciAdiAlani.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        kullaniciAdiAlani.Properties.AutoHeight = false;
+        kullaniciAdiAlani.Properties.BorderStyle = BorderStyles.Simple;
+        kullaniciAdiAlani.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        kullaniciAdiAlani.Properties.Appearance.Options.UseBackColor = true;
+        kullaniciAdiAlani.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        kullaniciAdiAlani.Properties.Appearance.Options.UseForeColor = true;
+        kullaniciAdiAlani.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        kullaniciAdiAlani.Properties.Appearance.Options.UseBorderColor = true;
+        kullaniciAdiAlani.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        kullaniciAdiAlani.Properties.Appearance.Options.UseFont = true;
+        kullaniciAdiAlani.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        kullaniciAdiAlani.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        kullaniciAdiAlani.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        kullaniciAdiAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        kullaniciAdiAlani.Properties.Padding = new Padding(10, 0, 10, 0);
+        // alanAdi1
+        // epostaAlani
+        epostaAlani.Name = "epostaAlani";
+        epostaAlani.Location = new Point(224, 186);
+        epostaAlani.Size = new Size(586, 42);
+        epostaAlani.TabIndex = 10;
+        epostaAlani.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        epostaAlani.Properties.AutoHeight = false;
+        epostaAlani.Properties.BorderStyle = BorderStyles.Simple;
+        epostaAlani.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        epostaAlani.Properties.Appearance.Options.UseBackColor = true;
+        epostaAlani.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        epostaAlani.Properties.Appearance.Options.UseForeColor = true;
+        epostaAlani.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        epostaAlani.Properties.Appearance.Options.UseBorderColor = true;
+        epostaAlani.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        epostaAlani.Properties.Appearance.Options.UseFont = true;
+        epostaAlani.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        epostaAlani.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        epostaAlani.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        epostaAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        epostaAlani.Properties.Padding = new Padding(10, 0, 10, 0);
+        // alanAdi2
+        // mevcutSifreAlani
+        mevcutSifreAlani.Name = "mevcutSifreAlani";
+        mevcutSifreAlani.Location = new Point(224, 247);
+        mevcutSifreAlani.Size = new Size(586, 42);
+        mevcutSifreAlani.TabIndex = 12;
+        mevcutSifreAlani.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        mevcutSifreAlani.Properties.AutoHeight = false;
+        mevcutSifreAlani.Properties.BorderStyle = BorderStyles.Simple;
+        mevcutSifreAlani.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        mevcutSifreAlani.Properties.Appearance.Options.UseBackColor = true;
+        mevcutSifreAlani.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        mevcutSifreAlani.Properties.Appearance.Options.UseForeColor = true;
+        mevcutSifreAlani.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        mevcutSifreAlani.Properties.Appearance.Options.UseBorderColor = true;
+        mevcutSifreAlani.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        mevcutSifreAlani.Properties.Appearance.Options.UseFont = true;
+        mevcutSifreAlani.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        mevcutSifreAlani.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        mevcutSifreAlani.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        mevcutSifreAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        mevcutSifreAlani.Properties.UseSystemPasswordChar = true;
+        mevcutSifreAlani.Properties.Padding = new Padding(10, 0, 10, 0);
+        // sifreDegistir
+        sifreDegistir.Name = "sifreDegistir";
+        sifreDegistir.Location = new Point(54, 307);
+        sifreDegistir.Size = new Size(340, 36);
+        sifreDegistir.TabIndex = 13;
+        sifreDegistir.Properties.Caption = "Şifremi değiştir";
+        sifreDegistir.Properties.AutoHeight = false;
+        sifreDegistir.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        sifreDegistir.Properties.Appearance.Options.UseForeColor = true;
+        sifreDegistir.Properties.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        sifreDegistir.Properties.Appearance.Options.UseFont = true;
+        // alanAdi3
+        // yeniSifreAlani
+        yeniSifreAlani.Name = "yeniSifreAlani";
+        yeniSifreAlani.Location = new Point(224, 362);
+        yeniSifreAlani.Size = new Size(586, 42);
+        yeniSifreAlani.TabIndex = 15;
+        yeniSifreAlani.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        yeniSifreAlani.Properties.AutoHeight = false;
+        yeniSifreAlani.Properties.BorderStyle = BorderStyles.Simple;
+        yeniSifreAlani.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        yeniSifreAlani.Properties.Appearance.Options.UseBackColor = true;
+        yeniSifreAlani.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        yeniSifreAlani.Properties.Appearance.Options.UseForeColor = true;
+        yeniSifreAlani.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        yeniSifreAlani.Properties.Appearance.Options.UseBorderColor = true;
+        yeniSifreAlani.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        yeniSifreAlani.Properties.Appearance.Options.UseFont = true;
+        yeniSifreAlani.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        yeniSifreAlani.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        yeniSifreAlani.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        yeniSifreAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        yeniSifreAlani.Properties.UseSystemPasswordChar = true;
+        yeniSifreAlani.Properties.Padding = new Padding(10, 0, 10, 0);
+        yeniSifreAlani.Enabled = false;
+        // durum
+        durum.AutoSizeMode = LabelAutoSizeMode.None;
+        durum.Name = "durum";
+        durum.Location = new Point(54, 445);
+        durum.Size = new Size(381, 46);
+        durum.TabIndex = 16;
+        durum.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        durum.Text = "";
+        durum.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        durum.Appearance.Options.UseForeColor = true;
+        durum.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+        durum.Appearance.Options.UseFont = true;
+        durum.Appearance.Options.UseTextOptions = true;
+        durum.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        durum.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // cikisDugmesi
+        cikisDugmesi.Name = "cikisDugmesi";
+        cikisDugmesi.Location = new Point(458, 445);
+        cikisDugmesi.Size = new Size(163, 46);
+        cikisDugmesi.TabIndex = 17;
+        cikisDugmesi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        cikisDugmesi.Text = "Çıkış yap";
+        cikisDugmesi.ButtonStyle = BorderStyles.NoBorder;
+        cikisDugmesi.AllowFocus = true;
+        cikisDugmesi.ShowFocusRectangle = DefaultBoolean.False;
+        cikisDugmesi.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        cikisDugmesi.Appearance.Options.UseBackColor = true;
+        cikisDugmesi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        cikisDugmesi.Appearance.Options.UseForeColor = true;
+        cikisDugmesi.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        cikisDugmesi.Appearance.Options.UseFont = true;
+        cikisDugmesi.AppearanceHovered.BackColor = Color.FromArgb(222, 236, 255);
+        cikisDugmesi.AppearanceHovered.Options.UseBackColor = true;
+        cikisDugmesi.AppearanceHovered.ForeColor = Color.FromArgb(16, 28, 48);
+        cikisDugmesi.AppearanceHovered.Options.UseForeColor = true;
+        cikisDugmesi.AppearancePressed.BackColor = Color.FromArgb(205, 223, 246);
+        cikisDugmesi.AppearancePressed.Options.UseBackColor = true;
+        cikisDugmesi.AppearancePressed.ForeColor = Color.FromArgb(16, 28, 48);
+        cikisDugmesi.AppearancePressed.Options.UseForeColor = true;
+        cikisDugmesi.ImageOptions.Image = (Image)resources.GetObject("cikisDugmesi.ImageOptions.Image");
+        cikisDugmesi.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        cikisDugmesi.ImageOptions.ImageToTextIndent = 10;
+        cikisDugmesi.ButtonStyle = BorderStyles.Simple;
+        cikisDugmesi.Appearance.BorderColor = Color.FromArgb(154, 179, 226);
+        cikisDugmesi.Appearance.Options.UseBorderColor = true;
+        // kaydetDugmesi
+        kaydetDugmesi.Name = "kaydetDugmesi";
+        kaydetDugmesi.Location = new Point(638, 445);
+        kaydetDugmesi.Size = new Size(172, 46);
+        kaydetDugmesi.TabIndex = 18;
+        kaydetDugmesi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        kaydetDugmesi.Text = "Kaydet";
+        kaydetDugmesi.ButtonStyle = BorderStyles.NoBorder;
+        kaydetDugmesi.AllowFocus = true;
+        kaydetDugmesi.ShowFocusRectangle = DefaultBoolean.False;
+        kaydetDugmesi.Appearance.BackColor = Color.FromArgb(7, 95, 229);
+        kaydetDugmesi.Appearance.Options.UseBackColor = true;
+        kaydetDugmesi.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydetDugmesi.Appearance.Options.UseForeColor = true;
+        kaydetDugmesi.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        kaydetDugmesi.Appearance.Options.UseFont = true;
+        kaydetDugmesi.AppearanceHovered.BackColor = Color.FromArgb(0, 82, 212);
+        kaydetDugmesi.AppearanceHovered.Options.UseBackColor = true;
+        kaydetDugmesi.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydetDugmesi.AppearanceHovered.Options.UseForeColor = true;
+        kaydetDugmesi.AppearancePressed.BackColor = Color.FromArgb(4, 71, 170);
+        kaydetDugmesi.AppearancePressed.Options.UseBackColor = true;
+        kaydetDugmesi.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydetDugmesi.AppearancePressed.Options.UseForeColor = true;
+        kaydetDugmesi.ImageOptions.Image = (Image)resources.GetObject("kaydetDugmesi.ImageOptions.Image");
+        kaydetDugmesi.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        kaydetDugmesi.ImageOptions.ImageToTextIndent = 10;
+        // ProfilAyarlari
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Size = new Size(920, 644);
+        Name = "ProfilAyarlari";
+        Appearance.BackColor = Color.FromArgb(243, 247, 253);
+        Appearance.Options.UseBackColor = true;
+        Controls.Add(dataLayoutControl1);
+        ((System.ComponentModel.ISupportInitialize)yeniSifreAlani.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)sifreDegistir.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mevcutSifreAlani.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)epostaAlani.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)kullaniciAdiAlani.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)profilSeridi).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dataLayoutControl1).EndInit();
+        profilSeridi.ResumeLayout(false);
+        dataLayoutControl1.ResumeLayout(false);
+        ResumeLayout(false);
+    }
+    #endregion
+
+    private PanelControl dataLayoutControl1;
+    private PanelControl profilSeridi;
+    private LabelControl headerTextLabel;
+    private LabelControl yonlendirme;
+    private TextEdit kullaniciAdiAlani;
+    private TextEdit epostaAlani;
+    private TextEdit mevcutSifreAlani;
+    private CheckEdit sifreDegistir;
+    private TextEdit yeniSifreAlani;
+    private LabelControl durum;
+    private SimpleButton cikisDugmesi;
+    private SimpleButton kaydetDugmesi;
 }

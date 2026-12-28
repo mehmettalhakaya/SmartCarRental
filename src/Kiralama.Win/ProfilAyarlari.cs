@@ -16,10 +16,8 @@ public partial class ProfilAyarlari : XtraUserControl
     public ProfilAyarlari()
     {
         InitializeComponent();
-        if (mvvmContext.IsDesignMode) return;
         Disposed += (_, _) => iptal.Cancel();
         cikisDugmesi.Click += (_, _) => OturumuKapat?.Invoke("");
-        closeButton.Click += (_, _) => OturumuKapat?.Invoke("");
         kaydetDugmesi.Click += Kaydet;
         sifreDegistir.CheckedChanged += (_, _) => ParolaSecimi();
         ParolaSecimi();
