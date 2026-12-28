@@ -125,7 +125,11 @@ public partial class AnalizPaneli : XtraUserControl
         finally
         {
             islem = null;
-            if (!IsDisposed) yenile.Text = "Deneyi tekrarla";
+            if (!IsDisposed)
+            {
+                yenile.Text = "Deneyi tekrarla";
+                pdfKaydet.Enabled = true;
+            }
         }
     }
 }
