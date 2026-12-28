@@ -24,7 +24,20 @@ namespace Kiralama.Win {
         /// </summary>
         private void InitializeComponent()
         {
+            baslik = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
+            //
+            //
+            // baslik
+            //
+            baslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            baslik.Text = "Yapay zekâ ve token analizi";
+            baslik.Appearance.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+            baslik.Appearance.Options.UseFont = true;
+            baslik.Location = new Point(28, 21);
+            baslik.Name = "baslik";
+            baslik.Size = new Size(540, 40);
+            baslik.TabIndex = 0;
             //
             // AnalizPaneli
             //
@@ -32,9 +45,11 @@ namespace Kiralama.Win {
             AutoScaleMode = AutoScaleMode.Font;
             Name = "AnalizPaneli";
             Size = new Size(900, 590);
+            Controls.Add(baslik);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl baslik;
     }
 }
