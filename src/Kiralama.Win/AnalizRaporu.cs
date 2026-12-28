@@ -12,7 +12,7 @@ internal static class AnalizRaporu
         using var sistem = new PrintingSystem();
         using var belge = new Link(sistem)
         {
-            PaperKind = PaperKind.A4,
+            PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4,
             Margins = new Margins(50, 50, 55, 55)
         };
         using var govde = new Font("Segoe UI", 10);
