@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId={{1CE6BE53-318A-40D3-92D9-214EAB190B36}
 AppName=SmartCarRental
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=SmartCarRental
 DefaultDirName={localappdata}\Programs\SmartCarRental
 PrivilegesRequired=lowest
