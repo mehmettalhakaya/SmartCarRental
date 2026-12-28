@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+hide footbox
+actor "Müşteri" as U
+participant "Kiralama paneli" as P
+participant "Site API" as S
+database "MySQL" as M
+U -> P : Seçimi onayla
+P -> S : Kiralama talebi
+S -> S : Oturum ve tarih kontrolü
+S -> M : İşlem başlat, araç satırını kilitle
+M --> S : Fiyat ve çakışma bilgisi
+alt Talep uygun
+ S -> M : Kayıtları ekle ve işlemi onayla
+ S --> P : 201 ve rezervasyon no
+ P --> U : Rezervasyonlarım
+else Çakışma
+ S -> M : İşlemi geri al
+ S --> P : 409
+ P --> U : Tekrar arama uyarısı
+end
+@enduml
+
