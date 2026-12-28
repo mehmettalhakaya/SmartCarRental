@@ -29,6 +29,7 @@ namespace Kiralama.Win {
             baslik = new DevExpress.XtraEditors.LabelControl();
             ipucu = new DevExpress.XtraEditors.LabelControl();
             sor = new DevExpress.XtraEditors.SimpleButton();
+            acikla = new DevExpress.XtraEditors.SimpleButton();
             SuspendLayout();
             //
             //
@@ -84,6 +85,17 @@ namespace Kiralama.Win {
             sor.Size = new Size(155, 37);
             sor.TabIndex = 3;
             //
+            //
+            // acikla
+            //
+            acikla.Text = "Qwen ile açıkla";
+            acikla.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            acikla.Appearance.Options.UseFont = true;
+            acikla.Location = new Point(195, 170);
+            acikla.Name = "acikla";
+            acikla.Size = new Size(176, 37);
+            acikla.TabIndex = 4;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -95,10 +107,12 @@ namespace Kiralama.Win {
             Controls.Add(baslik);
             Controls.Add(ipucu);
             Controls.Add(sor);
+            Controls.Add(acikla);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.SimpleButton acikla;
         private DevExpress.XtraEditors.SimpleButton sor;
         private DevExpress.XtraEditors.LabelControl ipucu;
         private DevExpress.XtraEditors.LabelControl baslik;
