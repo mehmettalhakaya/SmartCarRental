@@ -2,7 +2,7 @@
 
 ## Ekranlar
 
-**Giriş** için mtkaya.me kullanıcı adınızı veya e-postanızı ve mevcut şifrenizi yazın. Site oturumu doğruladıktan sonra rolünüze uygun panel açılır.
+**Giriş** için mtkaya.me kullanıcı adınızı veya e-postanızı ve mevcut şifrenizi yazın. Şifre kutusunun sağındaki göz simgesi şifreyi gösterir veya gizler. Site oturumu doğruladıktan sonra rolünüze uygun panel açılır.
 
 ![Giriş](Giris.png)
 
@@ -14,7 +14,7 @@
 
 ![Sıfırlama isteği](Sifirlama.png)
 
-**Hesap ayarları** iki panelde aynı DevExpress kullanıcı denetimini kullanır. Kullanıcı adı veya e-posta değişikliği için mevcut şifrenizi girin. Parolayı değiştirmek için **Şifremi de değiştir** seçeneğini işaretleyin. Kaydetmeden önce e-posta adresini dikkatle kontrol edin. Bu sürüm yeni adresin mülkiyetini ayrıca doğrulamaz. Kaydetme başarılı olunca site ve uygulamadaki önceki oturumlar kapanır. Yeni bilgilerle tekrar giriş yapın.
+**Hesap ayarları** iki panelde aynı DevExpress kullanıcı denetimini kullanır. Kullanıcı adı veya e-posta değişikliği için mevcut şifrenizi girin. Parolayı değiştirmek için **Şifremi değiştir** seçeneğini işaretleyin. Kaydetmeden önce e-posta adresini dikkatle kontrol edin. Bu sürüm yeni adresin mülkiyetini ayrıca doğrulamaz. Kaydetme başarılı olunca site ve uygulamadaki önceki oturumlar kapanır. Yeni bilgilerle tekrar giriş yapın.
 
 ![Kullanıcı ayarları, temsili veriler](KullaniciProfili.png)
 
