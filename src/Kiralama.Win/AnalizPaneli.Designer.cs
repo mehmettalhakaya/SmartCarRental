@@ -38,6 +38,8 @@ namespace Kiralama.Win {
             tur = new DevExpress.XtraEditors.ComboBoxEdit();
             ((System.ComponentModel.ISupportInitialize)tur.Properties).BeginInit();
             detay = new DevExpress.XtraEditors.LabelControl();
+            grafik = new DevExpress.XtraCharts.ChartControl();
+            ((System.ComponentModel.ISupportInitialize)grafik).BeginInit();
             SuspendLayout();
             //
             //
@@ -209,6 +211,24 @@ namespace Kiralama.Win {
             detay.Size = new Size(580, 35);
             detay.TabIndex = 12;
             //
+            //
+            // grafik
+            //
+            grafik.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
+            grafik.Legend.AlignmentHorizontal = DevExpress.XtraCharts.LegendAlignmentHorizontal.Center;
+            grafik.Legend.AlignmentVertical = DevExpress.XtraCharts.LegendAlignmentVertical.BottomOutside;
+            grafik.Legend.Border.Visibility = DevExpress.Utils.DefaultBoolean.False;
+            grafik.Legend.Direction = DevExpress.XtraCharts.LegendDirection.LeftToRight;
+            grafik.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            grafik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            grafik.SeriesDataMember = "Seri";
+            grafik.SeriesTemplate.ArgumentDataMember = "Ad";
+            grafik.SeriesTemplate.ValueDataMembersSerializable = "Deger";
+            grafik.Location = new Point(27, 239);
+            grafik.Name = "grafik";
+            grafik.Size = new Size(845, 279);
+            grafik.TabIndex = 13;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -229,10 +249,13 @@ namespace Kiralama.Win {
             Controls.Add(tur);
             ((System.ComponentModel.ISupportInitialize)tur.Properties).EndInit();
             Controls.Add(detay);
+            Controls.Add(grafik);
+            ((System.ComponentModel.ISupportInitialize)grafik).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraCharts.ChartControl grafik;
         private DevExpress.XtraEditors.LabelControl detay;
         private DevExpress.XtraEditors.ComboBoxEdit tur;
         private DevExpress.XtraEditors.LabelControl deger3;
