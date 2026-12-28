@@ -85,7 +85,7 @@ Asistan önce konuyu tahmin eder. Kullanıcı açıklama isterse yerel model yal
 
 ### Modüllerin ve formların tasarımı
 
-Kiralama.Core alan kurallarını, Kiralama.Data HTTPS istemcisini, Kiralama.Ai sınıflandırma ve ölçümü, Kiralama.Win kullanıcı arayüzünü içerir. Kullanıcı ve yönetici formları FluentDesignForm sınıfından türetilmiştir. AsistanPaneli ve ProfilAyarlari iki formda da kullanılan DevExpress denetimleridir.
+Kiralama.Core alan kurallarını, Kiralama.Data HTTPS istemcisini, Kiralama.Ai sınıflandırma ve ölçümü, Kiralama.Win kullanıcı arayüzünü içerir. Giriş, kullanıcı ve yönetici formları DevExpress XtraForm sınıfından türetilmiştir. AsistanPaneli ve ProfilAyarlari iki formda da kullanılan DevExpress denetimleridir.
 
 #### Giriş formu
 
