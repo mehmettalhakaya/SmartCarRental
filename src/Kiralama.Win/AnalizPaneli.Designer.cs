@@ -127,7 +127,7 @@ partial class AnalizPaneli
         // kaynak
         kaynak.AutoSizeMode = LabelAutoSizeMode.None;
         kaynak.Name = "kaynak";
-        kaynak.Location = new Point(26, 55);
+        kaynak.Location = new Point(26, 58);
         kaynak.Size = new Size(862, 29);
         kaynak.TabIndex = 4;
         kaynak.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
