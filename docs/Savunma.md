@@ -122,3 +122,113 @@ Kaza ile fotoğraf arasında bire çok ilişki var. Listeye her fotoğrafın iki
 [008_fotograflar.sql](../database/008_fotograflar.sql)
 
 </details>
+
+## Yapay zekâ ve ölçüm
+
+<details>
+<summary>14. Kendi eğittiğin model hangisi?</summary>
+
+69 etiketli Türkçe cümleden yedi konu merkezini öğrenen sınıflandırıcı. TF-IDF vektörleri oluşturup her sınıfın normalize edilmiş merkezini hesaplıyorum. Qwen 3.5 4B hazır model, ağırlıklarını değiştirmedim.
+
+[KonuModeli.cs](../src/Kiralama.Ai/KonuModeli.cs)
+
+</details>
+
+<details>
+<summary>15. TF-IDF ve kosinüs benzerliğini açıklayabilir misin?</summary>
+
+Bir sözcük veya üç karakterli parça örnekte sık, diğer örneklerde seyrek geçiyorsa ağırlığı artar. Normalleştirilmiş iki vektörün skaler çarpımı kosinüs benzerliğini verir. Türkçe eklerde ortak parçalar eşleşmeye yardım eder.
+
+[TfIdf.cs](../src/Kiralama.Ai/TfIdf.cs)
+
+</details>
+
+<details>
+<summary>16. Bir soru belirsizse ne yapıyorsun?</summary>
+
+En yüksek benzerlik 0,21’in altındaysa veya ilk iki puanın farkı 0,06’dan küçükse soru netleştirilir. Bunlar deneysel eşiklerdir. Olasılık veya garantili doğruluk anlamına gelmez.
+
+[KonuModeli.cs](../src/Kiralama.Ai/KonuModeli.cs)
+
+</details>
+
+<details>
+<summary>17. RAG burada nasıl işliyor?</summary>
+
+Konu belirlendikten sonra rehberden o konuya ait tek metin seçilir. Qwen seçeneğinde soru ve bu metin yerel modele gider. Kullanıcının kayıtlarını uygulama ayrıca alır. Fiyatı dil modeli hesaplamaz.
+
+[AsistanYaniti.cs](../src/Kiralama.Ai/AsistanYaniti.cs)
+
+</details>
+
+<details>
+<summary>18. Token nedir? Hızlı yanıt gerçekten ücretsiz mi?</summary>
+
+Token modelin metni işlediği birimdir. Her sözcük bir token olmak zorunda değildir. Hızlı yanıt üretken model çağırmaz. Yine de işlemci kullanır ve güncel özet için siteye istek yapabilir.
+
+[Ollama.cs](../src/Kiralama.Ai/Ollama.cs)
+
+</details>
+
+<details>
+<summary>19. Tasarruf oranını tahtada hesapla.</summary>
+
+Giriş için (2.941 − 838) / 2.941 = %71,51. Çıkış 289’dan 318’e yükseldi. Giriş ve çıkış birlikte (3.230 − 1.156) / 3.230 = %64,21 azaldı. Yedi sorudaki toplamları kullandım.
+
+[TokenDeneyi.cs](../src/Kiralama.Ai/TokenDeneyi.cs)
+
+</details>
+
+<details>
+<summary>20. Her yanıtta iki model çağrısı yapmıyor musun?</summary>
+
+Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapar. Sadece Deneyi tekrarla, yedi sabit soru için ikişer çağrı yapar. Kayıtlı sonuçlar canlı sonuçlardan ayrı etiketlenir.
+
+[TokenDeneyi.cs](../src/Kiralama.Ai/TokenDeneyi.cs)
+
+</details>
+
+<details>
+<summary>21. %84,38 neyin doğruluğu?</summary>
+
+Eğitimden ve geliştirmeden ayrılmış 32 soruda 27 doğru sınıflandırma veya doğru ret. Yedi konuya ait 28 soru ve dört konu dışı örnek var. Bu, Qwen cevaplarının doğruluk oranı değildir. Otobüs bileti fiyatı hatalı bir eşleşmedir.
+
+[test.tsv](../src/Kiralama.Ai/test.tsv)
+
+</details>
+
+<details>
+<summary>22. Token azalınca neden hızlanmadı?</summary>
+
+Seçili bağlamda çıktı biraz uzadı. Kayıtlı deneyde ortalama süre 1.522 ms’den 1.528 ms’ye çıktı. Sıra, donanım ve önbellek etkili olabilir. Hız iddiası için daha çok tekrara ve dengeli sıraya ihtiyaç var.
+
+[Model.md](../docs/Model.md)
+
+</details>
+
+<details>
+<summary>23. İnternet veya Ollama kesilirse ne çalışır?</summary>
+
+Giriş ve güncel veriler siteye bağlıdır. Ollama çalışmıyorsa oturumdaki kullanıcı rehber yanıtı alabilir. Önceki deney görülebilir ve PDF olarak kaydedilebilir. Yeni ölçüm için yerel model gerekir.
+
+[AsistanPaneli.cs](../src/Kiralama.Win/AsistanPaneli.cs)
+
+</details>
+
+<details>
+<summary>24. Sonraki çalışmada neyi değiştirirdin?</summary>
+
+Konu dışı ve çok anlamlı örnekleri artırır, yeni bir test kümesi ayırırdım. Aynı soruyu farklı sırada tekrarlayıp süre dağılımını ve üretilen cevapların kaynakla tutarlılığını ayrıca ölçerdim.
+
+[Model.md](../docs/Model.md)
+
+</details>
+
+<details>
+<summary>25. Kod yazarken yapay zekâ kullandın mı?</summary>
+
+Evet. Kod, test, deney düzeni ve belgeleri hazırlarken OpenAI Codex desteği aldım. Bu geliştirme yardımını, uygulamanın içindeki TF-IDF sınıflandırıcısından ve Qwen modelinden ayrı açıklıyorum.
+
+[README.md](../README.md)
+
+</details>
