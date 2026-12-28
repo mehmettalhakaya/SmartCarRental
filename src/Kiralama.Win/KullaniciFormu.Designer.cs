@@ -263,6 +263,7 @@ partial class KullaniciFormu
         Appearance.BackColor = Color.FromArgb(243, 247, 253);
         Appearance.Options.UseBackColor = true;
         FormBorderStyle = FormBorderStyle.None;
+        Icon = (Icon)resources.GetObject("$this.Icon");
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MTK · Akıllı Araç Kiralama";
         MinimumSize = new Size(1040, 680);
