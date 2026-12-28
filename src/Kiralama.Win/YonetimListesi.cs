@@ -3,22 +3,18 @@ using Kiralama.Core;
 
 namespace Kiralama.Win;
 
-public partial class YonetimListesi : XtraUserControl
+public partial class YonetimListesi : IslemPaneli
 {
-    private readonly CancellationTokenSource iptal = new();
     private Func<Task>? yenile;
-    private bool mesgul;
     private bool araclar;
     private AracSatiri? taslak;
     internal event Func<AracSatiri, CancellationToken, Task<long>>? Kaydet;
     internal event Func<long, CancellationToken, Task>? Sil;
-    internal event Action<string>? OturumuKapat;
     internal event Action<bool>? GezisIzni;
 
     public YonetimListesi()
     {
         InitializeComponent();
-        Disposed += (_, _) => iptal.Cancel();
         ekle.Click += (_, _) => Duzenle(new AracSatiri());
         duzenle.Click += (_, _) =>
         {
@@ -26,13 +22,13 @@ public partial class YonetimListesi : XtraUserControl
         };
         sil.Click += async (_, _) =>
         {
-            if (mesgul || Sil == null || gridView.GetFocusedRow() is not AracSatiri arac) return;
+            if (Mesgul || Sil == null || gridView.GetFocusedRow() is not AracSatiri arac) return;
             if (XtraMessageBox.Show(this, $"{arac.Plaka} plakalı araç silinsin mi?", "Araç sil",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
                 != DialogResult.Yes) return;
             await CalistirAsync(async () =>
             {
-                await Sil(arac.Id, iptal.Token);
+                await Sil(arac.Id, Iptal);
                 if (!IsDisposed) await YenileAsync();
             });
         };
@@ -44,7 +40,7 @@ public partial class YonetimListesi : XtraUserControl
         kaydet.Click += async (_, _) => await KaydetAsync();
         aramaAlani.EditValueChanged += (_, _) =>
         {
-            if (mesgul || taslak != null) return;
+            if (Mesgul || taslak != null) return;
             gridView.ApplyFindFilter(aramaAlani.Text.Trim());
             durum.Text = $"{gridView.DataRowCount} kayıt";
             Komutlar();
@@ -54,17 +50,17 @@ public partial class YonetimListesi : XtraUserControl
 
     private void Komutlar()
     {
-        aramaAlani.Enabled = !mesgul && taslak == null;
-        ekle.Enabled = araclar && !mesgul && taslak == null;
+        aramaAlani.Enabled = !Mesgul && taslak == null;
+        ekle.Enabled = araclar && !Mesgul && taslak == null;
         duzenle.Enabled = sil.Enabled = ekle.Enabled && gridView.GetFocusedRow() is AracSatiri;
-        yenileDugmesi.Enabled = !mesgul;
-        kaydet.Enabled = !mesgul && taslak != null;
+        yenileDugmesi.Enabled = !Mesgul;
+        kaydet.Enabled = !Mesgul && taslak != null;
         yenileDugmesi.Text = taslak == null ? "Yenile" : "Vazgeç";
     }
 
     internal async Task ListeleAsync<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
     {
-        if (mesgul) return;
+        if (Mesgul) return;
         sayfaBasligi.Text = baslik;
         araclar = typeof(T) == typeof(AracSatiri);
         ekle.Visible = duzenle.Visible = sil.Visible = araclar;
@@ -75,7 +71,7 @@ public partial class YonetimListesi : XtraUserControl
             ? "Araç, plaka, marka veya model ara…" : "Listede ara…";
         yenile = async () =>
         {
-            var liste = await getir(iptal.Token);
+            var liste = await getir(Iptal);
             if (IsDisposed) return;
             Goster(liste);
             durum.Text = liste.Length == 0 ? "Henüz kayıt yok." : $"{liste.Length} kayıt";
@@ -119,32 +115,18 @@ public partial class YonetimListesi : XtraUserControl
         finally { gridControl.EndUpdate(); }
     }
 
-    private async Task CalistirAsync(Func<Task> islem)
+    protected override void MesgulDegisti(bool mesgul)
     {
-        if (mesgul || IsDisposed) return;
-        mesgul = true;
-        GezisIzni?.Invoke(false);
+        gridControl.Enabled = !mesgul;
+        GezisIzni?.Invoke(!mesgul && taslak == null);
         Komutlar();
-        gridControl.Enabled = false;
-        try { await islem(); }
-        catch (OturumGecersiz hata) { if (!IsDisposed) OturumuKapat?.Invoke(hata.Message); }
-        catch (HesapHatasi hata) { if (!IsDisposed) durum.Text = hata.Message; }
-        catch (OperationCanceledException) when (iptal.IsCancellationRequested) { }
-        finally
-        {
-            mesgul = false;
-            if (!IsDisposed)
-            {
-                gridControl.Enabled = true;
-                GezisIzni?.Invoke(taslak == null);
-                Komutlar();
-            }
-        }
     }
+
+    protected override void HataGoster(string mesaj) => durum.Text = mesaj;
 
     private void Duzenle(AracSatiri arac)
     {
-        if (!araclar || mesgul || taslak != null) return;
+        if (!araclar || Mesgul || taslak != null) return;
         GezisIzni?.Invoke(false);
         aramaAlani.Text = "";
         taslak = arac with { };
@@ -170,7 +152,7 @@ public partial class YonetimListesi : XtraUserControl
 
     private async Task KaydetAsync()
     {
-        if (mesgul || taslak == null || Kaydet == null) return;
+        if (Mesgul || taslak == null || Kaydet == null) return;
         if (!gridView.PostEditor() || !gridView.UpdateCurrentRow())
         {
             durum.Text = "Hücredeki değeri kontrol edin.";
@@ -178,7 +160,7 @@ public partial class YonetimListesi : XtraUserControl
         }
         await CalistirAsync(async () =>
         {
-            long id = await Kaydet(taslak, iptal.Token);
+            long id = await Kaydet(taslak, Iptal);
             if (IsDisposed) return;
             OkumayaDon();
             await YenileAsync();

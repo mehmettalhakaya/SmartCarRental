@@ -4,20 +4,16 @@ using Kiralama.Core;
 
 namespace Kiralama.Win;
 
-public partial class KiralamaPaneli : XtraUserControl
+public partial class KiralamaPaneli : IslemPaneli
 {
-    private readonly CancellationTokenSource kapanis = new();
     private IKiralamaServisi servis = null!;
     private Oturum oturum = null!;
     private KiralamaAraligi? arama;
     private HizmetSatiri[] ekler = [];
     private Kiralamam? bildirim;
     private bool gecmis;
-    private bool mesgul;
-    internal event Action<string>? OturumuKapat;
     internal event Action<bool>? GezisIzni;
     internal event Action? RezervasyonOlusturuldu;
-    private CancellationToken Iptal => kapanis.Token;
     private Kiralamam? Secili => gridView.GetFocusedRow() as Kiralamam;
 
     public KiralamaPaneli()
@@ -29,7 +25,6 @@ public partial class KiralamaPaneli : XtraUserControl
     {
         oturum = kullanici;
         servis = hizmet;
-        Disposed += (_, _) => kapanis.Cancel();
         dateEdit1.DateTime = Turkiye.Simdi.Date;
         dateEdit2.DateTime = dateEdit1.DateTime.AddDays(1);
         dateEdit1.EditValueChanged += TarihDegisti;
@@ -37,7 +32,7 @@ public partial class KiralamaPaneli : XtraUserControl
         checkedComboBoxEdit1.EditValueChanged += (_, _) =>
         {
             // DevExpress işaretli öğeleri güncelledikten sonra toplamı yenile.
-            if (!mesgul && IsHandleCreated) BeginInvoke(Goster);
+            if (!Mesgul && IsHandleCreated) BeginInvoke(Goster);
         };
         gridView.FocusedRowChanged += (_, _) => Goster();
         kaydet.Click += async (_, _) =>
@@ -57,13 +52,13 @@ public partial class KiralamaPaneli : XtraUserControl
 
     private void TarihDegisti(object? sender, EventArgs e)
     {
-        if (mesgul || gecmis) return;
+        if (Mesgul || gecmis) return;
         arama = null;
         gridControl.DataSource = null;
         Goster();
     }
 
-    internal Task AcAsync(bool rezervasyonlar) => Calistir(async () =>
+    internal Task AcAsync(bool rezervasyonlar) => CalistirAsync(async () =>
     {
         gecmis = rezervasyonlar;
         await Yukle();
@@ -119,7 +114,7 @@ public partial class KiralamaPaneli : XtraUserControl
 
     private void Goster()
     {
-        if (mesgul || IsDisposed) return;
+        if (Mesgul || IsDisposed) return;
         bool hasar = bildirim != null;
         sayfaBasligi.Text = hasar ? "Hasar bildirimi" : gecmis ? "Rezervasyonlarım" : "Araç kirala";
         labelControl1.Visible = !gecmis || hasar;
@@ -149,29 +144,14 @@ public partial class KiralamaPaneli : XtraUserControl
             : arama == null ? "Tarihleri seçip Araç bul düğmesine basın." : "Bu tarihler için müsait araç bulunamadı.";
     }
 
-    private async Task Calistir(Func<Task> islem)
+    protected override void MesgulDegisti(bool mesgul)
     {
-        if (mesgul || IsDisposed) return;
-        mesgul = true;
-        Enabled = false;
-        GezisIzni?.Invoke(false);
-        string? hata = null;
-        try { await islem(); }
-        catch (OturumGecersiz e) { if (!IsDisposed) OturumuKapat?.Invoke(e.Message); }
-        catch (HesapHatasi e) { hata = e.Message; }
-        catch (OperationCanceledException) when (kapanis.IsCancellationRequested) { }
-        finally
-        {
-            mesgul = false;
-            if (!IsDisposed)
-            {
-                Enabled = true;
-                GezisIzni?.Invoke(bildirim == null);
-                Goster();
-                if (hata != null) durum.Text = hata;
-            }
-        }
+        base.MesgulDegisti(mesgul);
+        GezisIzni?.Invoke(!mesgul && bildirim == null);
+        if (!mesgul) Goster();
     }
+
+    protected override void HataGoster(string mesaj) => durum.Text = mesaj;
 
     private bool Onay(string mesaj, string baslik) =>
         XtraMessageBox.Show(this, mesaj, baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
@@ -183,7 +163,7 @@ public partial class KiralamaPaneli : XtraUserControl
         var bilgi = $"{arac.Marka} {arac.Model} • {arac.Plaka}\n{talep.Alis:dd.MM.yyyy} – {talep.Iade:dd.MM.yyyy}\n" +
             $"Ek hizmetler dahil toplam {talep.Toplam:N2} ₺\nRezervasyonu onaylıyor musunuz?";
         if (!Onay(bilgi, "Rezervasyon yap")) return;
-        await Calistir(async () =>
+        await CalistirAsync(async () =>
         {
             var id = await servis.KiralaAsync(oturum, talep, Iptal);
             Iptal.ThrowIfCancellationRequested();
@@ -198,7 +178,7 @@ public partial class KiralamaPaneli : XtraUserControl
     {
         if (Secili is not { IptalEdilebilir: true } kayit ||
             !Onay($"#{kayit.Id} • {kayit.Plaka} rezervasyonu iptal edilsin mi?", "Rezervasyon iptali")) return;
-        await Calistir(async () =>
+        await CalistirAsync(async () =>
         {
             await servis.IptalAsync(oturum, kayit.Id, Iptal);
             Iptal.ThrowIfCancellationRequested();
@@ -230,7 +210,7 @@ public partial class KiralamaPaneli : XtraUserControl
         dateEdit1.Properties.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.False;
         dateEdit1.Properties.MaskSettings.Set("mask", "dd.MM.yyyy");
         dateEdit1.DateTime = oncekiAlis;
-        if (!mesgul)
+        if (!Mesgul)
         {
             GezisIzni?.Invoke(true);
             Goster();
@@ -259,7 +239,7 @@ public partial class KiralamaPaneli : XtraUserControl
         };
         if (sec.ShowDialog(this) != DialogResult.OK ||
             !Onay($"{Path.GetFileName(sec.FileName)} dosyası {kayit.Plaka} için gönderilsin mi?", "Hasar bildirimi")) return;
-        await Calistir(async () =>
+        await CalistirAsync(async () =>
         {
             byte[] veri;
             try

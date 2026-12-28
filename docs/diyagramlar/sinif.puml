@@ -7,6 +7,15 @@ skinparam shadowing false
 skinparam monochrome true
 hide circle
 hide empty members
+class IslemPaneli {
+ # Mesgul : bool
+ # Iptal : CancellationToken
+ # CalistirAsync(islem)
+ # MesgulDegisti(mesgul)
+ # HataGoster(mesaj)
+}
+class YonetimListesi
+class ProfilAyarlari
 class KullaniciFormu
 class KiralamaPaneli
 interface IKiralamaServisi {
@@ -25,6 +34,9 @@ class KiralamaAraligi {
  + GunSayisi
  + Cakisir()
 }
+IslemPaneli <|-- KiralamaPaneli
+IslemPaneli <|-- YonetimListesi
+IslemPaneli <|-- ProfilAyarlari
 KullaniciFormu *-right- KiralamaPaneli
 KiralamaPaneli --> IKiralamaServisi
 SiteHesapServisi ..|> IKiralamaServisi

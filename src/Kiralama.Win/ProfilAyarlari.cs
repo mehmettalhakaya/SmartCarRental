@@ -1,23 +1,17 @@
-using DevExpress.XtraEditors;
 using Kiralama.Core;
 
 namespace Kiralama.Win;
 
-public partial class ProfilAyarlari : XtraUserControl
+public partial class ProfilAyarlari : IslemPaneli
 {
-    private readonly CancellationTokenSource iptal = new();
     private IProfilServisi? servis;
     private Oturum? oturum;
     private Profil? profil;
-    private bool mesgul;
-
-    internal event Action<string>? OturumuKapat;
 
     public ProfilAyarlari()
     {
         InitializeComponent();
-        Disposed += (_, _) => iptal.Cancel();
-        cikisDugmesi.Click += (_, _) => OturumuKapat?.Invoke("");
+        cikisDugmesi.Click += (_, _) => OturumuSonlandir("");
         kaydetDugmesi.Click += Kaydet;
         sifreDegistir.CheckedChanged += (_, _) => ParolaSecimi();
         ParolaSecimi();
@@ -32,12 +26,12 @@ public partial class ProfilAyarlari : XtraUserControl
 
     internal async Task BaglaAsync(Oturum kullanici, IProfilServisi hesaplar)
     {
-        if (mesgul) return;
+        if (Mesgul) return;
         oturum = kullanici;
         servis = hesaplar;
         await CalistirAsync(async () =>
         {
-            profil = await hesaplar.OkuAsync(kullanici, iptal.Token);
+            profil = await hesaplar.OkuAsync(kullanici, Iptal);
             if (IsDisposed) return;
             kullaniciAdiAlani.Text = profil.KullaniciAdi;
             epostaAlani.Text = profil.Eposta;
@@ -49,7 +43,7 @@ public partial class ProfilAyarlari : XtraUserControl
 
     private async void Kaydet(object? sender, EventArgs e)
     {
-        if (mesgul || oturum == null || servis == null) return;
+        if (Mesgul || oturum == null || servis == null) return;
         if (profil == null)
         {
             await BaglaAsync(oturum, servis);
@@ -64,46 +58,25 @@ public partial class ProfilAyarlari : XtraUserControl
             if (yeni == null && ad.Equals(profil.KullaniciAdi, StringComparison.OrdinalIgnoreCase)
                 && eposta.Equals(profil.Eposta, StringComparison.OrdinalIgnoreCase))
                 throw new HesapHatasi("Önce bir hesap bilgisini değiştirin.");
-            await servis.GuncelleAsync(oturum, ad, eposta, mevcutSifreAlani.Text, yeni, iptal.Token);
-            if (!IsDisposed) OturumuKapat?.Invoke("Profil güncellendi. Yeni bilgilerinizle giriş yapın.");
+            await servis.GuncelleAsync(oturum, ad, eposta, mevcutSifreAlani.Text, yeni, Iptal);
+            OturumuSonlandir("Profil güncellendi. Yeni bilgilerinizle giriş yapın.");
         });
     }
 
-    private async Task CalistirAsync(Func<Task> islem)
+    protected override void MesgulDegisti(bool mesgul)
     {
-        mesgul = true;
-        dataLayoutControl1.Enabled = false;
-        durum.Text = "Lütfen bekleyin…";
-        try
-        {
-            await islem();
-            if (!IsDisposed) durum.Text = "";
-        }
-        catch (OturumGecersiz hata)
-        {
-            if (!IsDisposed) OturumuKapat?.Invoke(hata.Message);
-        }
-        catch (HesapHatasi hata)
-        {
-            if (!IsDisposed)
-            {
-                durum.Text = "";
-                yonlendirme.Text = hata.Message;
-                if (profil == null) kaydetDugmesi.Text = "Tekrar dene";
-                mevcutSifreAlani.Text = "";
-            }
-        }
-        catch (OperationCanceledException) when (iptal.IsCancellationRequested) { }
-        finally
-        {
-            mesgul = false;
-            if (!IsDisposed)
-            {
-                dataLayoutControl1.Enabled = true;
-                kullaniciAdiAlani.Enabled = epostaAlani.Enabled = mevcutSifreAlani.Enabled =
-                    sifreDegistir.Enabled = profil != null;
-                yeniSifreAlani.Enabled = profil != null && sifreDegistir.Checked;
-            }
-        }
+        dataLayoutControl1.Enabled = !mesgul;
+        durum.Text = mesgul ? "Lütfen bekleyin…" : "";
+        if (mesgul) return;
+        kullaniciAdiAlani.Enabled = epostaAlani.Enabled = mevcutSifreAlani.Enabled =
+            sifreDegistir.Enabled = profil != null;
+        yeniSifreAlani.Enabled = profil != null && sifreDegistir.Checked;
+    }
+
+    protected override void HataGoster(string mesaj)
+    {
+        yonlendirme.Text = mesaj;
+        if (profil == null) kaydetDugmesi.Text = "Tekrar dene";
+        mevcutSifreAlani.Text = "";
     }
 }
