@@ -28,6 +28,7 @@ namespace Kiralama.Win {
             yenile = new DevExpress.XtraEditors.SimpleButton();
             kaynak = new DevExpress.XtraEditors.LabelControl();
             etiket0 = new DevExpress.XtraEditors.LabelControl();
+            deger0 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -81,6 +82,20 @@ namespace Kiralama.Win {
             etiket0.Size = new Size(205, 20);
             etiket0.TabIndex = 3;
             //
+            //
+            // deger0
+            //
+            deger0.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            deger0.Text = "—";
+            deger0.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            deger0.Appearance.Options.UseFont = true;
+            deger0.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
+            deger0.Appearance.Options.UseForeColor = true;
+            deger0.Location = new Point(28, 133);
+            deger0.Name = "deger0";
+            deger0.Size = new Size(211, 38);
+            deger0.TabIndex = 4;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -91,10 +106,12 @@ namespace Kiralama.Win {
             Controls.Add(yenile);
             Controls.Add(kaynak);
             Controls.Add(etiket0);
+            Controls.Add(deger0);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl deger0;
         private DevExpress.XtraEditors.LabelControl etiket0;
         private DevExpress.XtraEditors.LabelControl kaynak;
         private DevExpress.XtraEditors.SimpleButton yenile;
