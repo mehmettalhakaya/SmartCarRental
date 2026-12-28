@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+hide circle
+hide methods
+entity musteriler {
+ * id (PK)
+ --
+ site_kullanici_id (UQ)
+}
+entity araclar {
+ * id (PK)
+ --
+ plaka (UQ)
+ gunluk_bedel
+}
+entity rezervasyonlar {
+ * id (PK)
+ --
+ musteri_id (FK)
+ arac_id (FK)
+ baslangic, bitis
+ gunluk_bedel, iptal_zamani
+}
+entity rezervasyon_hizmetleri {
+ * rezervasyon_id (PK, FK)
+ * hizmet_id (PK, FK)
+ --
+ bedel
+}
+entity ek_hizmetler {
+ * id (PK)
+ --
+ ad (UQ)
+ bedel
+}
+entity kazalar {
+ * id (PK)
+ --
+ rezervasyon_id (FK)
+ aciklama
+}
+entity hasar_fotograflari {
+ * id (PK)
+ --
+ kaza_id (FK)
+ tur, icerik
+}
+musteriler ||--o{ rezervasyonlar
+araclar ||--o{ rezervasyonlar
+rezervasyonlar ||--o{ kazalar
+rezervasyonlar ||--o{ rezervasyon_hizmetleri
+ek_hizmetler ||--o{ rezervasyon_hizmetleri
+kazalar ||--o{ hasar_fotograflari
+@enduml
+
