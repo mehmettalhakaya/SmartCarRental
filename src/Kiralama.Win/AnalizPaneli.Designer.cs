@@ -34,6 +34,7 @@ namespace Kiralama.Win {
             etiket2 = new DevExpress.XtraEditors.LabelControl();
             deger2 = new DevExpress.XtraEditors.LabelControl();
             etiket3 = new DevExpress.XtraEditors.LabelControl();
+            deger3 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -165,6 +166,20 @@ namespace Kiralama.Win {
             etiket3.Size = new Size(205, 20);
             etiket3.TabIndex = 9;
             //
+            //
+            // deger3
+            //
+            deger3.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            deger3.Text = "—";
+            deger3.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            deger3.Appearance.Options.UseFont = true;
+            deger3.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
+            deger3.Appearance.Options.UseForeColor = true;
+            deger3.Location = new Point(670, 133);
+            deger3.Name = "deger3";
+            deger3.Size = new Size(211, 38);
+            deger3.TabIndex = 10;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -181,10 +196,12 @@ namespace Kiralama.Win {
             Controls.Add(etiket2);
             Controls.Add(deger2);
             Controls.Add(etiket3);
+            Controls.Add(deger3);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl deger3;
         private DevExpress.XtraEditors.LabelControl etiket3;
         private DevExpress.XtraEditors.LabelControl deger2;
         private DevExpress.XtraEditors.LabelControl etiket2;
