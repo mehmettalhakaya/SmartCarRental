@@ -36,6 +36,7 @@ namespace Kiralama.Win {
             cevap = new DevExpress.XtraEditors.MemoEdit();
             ((System.ComponentModel.ISupportInitialize)cevap.Properties).BeginInit();
             sayac = new DevExpress.XtraEditors.LabelControl();
+            aciklama = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -168,6 +169,19 @@ namespace Kiralama.Win {
             sayac.Size = new Size(844, 28);
             sayac.TabIndex = 9;
             //
+            //
+            // aciklama
+            //
+            aciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            aciklama.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            aciklama.Text = "Qwen yalnızca bu bilgisayarda çalışır. Üretilen açıklamayı kaynak metinle karşılaştırın.";
+            aciklama.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            aciklama.Appearance.Options.UseFont = true;
+            aciklama.Location = new Point(28, 545);
+            aciklama.Name = "aciklama";
+            aciklama.Size = new Size(844, 25);
+            aciklama.TabIndex = 10;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -186,10 +200,12 @@ namespace Kiralama.Win {
             Controls.Add(cevap);
             ((System.ComponentModel.ISupportInitialize)cevap.Properties).EndInit();
             Controls.Add(sayac);
+            Controls.Add(aciklama);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl aciklama;
         private DevExpress.XtraEditors.LabelControl sayac;
         private DevExpress.XtraEditors.MemoEdit cevap;
         private DevExpress.XtraEditors.LabelControl konu;
