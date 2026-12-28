@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+left to right direction
+actor "Müşteri" as U
+actor "Yönetici" as A
+rectangle "SmartCarRental" {
+ (Araç ara ve kirala) as K
+ (Kendi kaydını iptal et) as I
+ (Hasar bildir) as H
+ (Hesabı düzenle) as P
+ (Asistana sor) as S
+ (Filoyu yönet) as F
+ (Kayıtları incele) as R
+ (Analiz ve PDF al) as D
+}
+U --> K
+U --> I
+U --> H
+U --> P
+U --> S
+A --> P
+A --> S
+A --> F
+A --> R
+A --> D
+@enduml
+
