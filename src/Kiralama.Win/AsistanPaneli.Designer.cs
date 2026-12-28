@@ -31,6 +31,7 @@ namespace Kiralama.Win {
             sor = new DevExpress.XtraEditors.SimpleButton();
             acikla = new DevExpress.XtraEditors.SimpleButton();
             durdur = new DevExpress.XtraEditors.SimpleButton();
+            uyari = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -109,6 +110,19 @@ namespace Kiralama.Win {
             durdur.Size = new Size(109, 37);
             durdur.TabIndex = 5;
             //
+            //
+            // uyari
+            //
+            uyari.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            uyari.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            uyari.Text = "Sorunuza şifre veya kişisel bilgi yazmayın.";
+            uyari.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            uyari.Appearance.Options.UseFont = true;
+            uyari.Location = new Point(510, 170);
+            uyari.Name = "uyari";
+            uyari.Size = new Size(360, 37);
+            uyari.TabIndex = 6;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -122,10 +136,12 @@ namespace Kiralama.Win {
             Controls.Add(sor);
             Controls.Add(acikla);
             Controls.Add(durdur);
+            Controls.Add(uyari);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl uyari;
         private DevExpress.XtraEditors.SimpleButton durdur;
         private DevExpress.XtraEditors.SimpleButton acikla;
         private DevExpress.XtraEditors.SimpleButton sor;
