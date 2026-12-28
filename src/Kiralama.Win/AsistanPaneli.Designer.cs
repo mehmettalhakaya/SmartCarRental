@@ -28,6 +28,7 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)soru.Properties).BeginInit();
             baslik = new DevExpress.XtraEditors.LabelControl();
             ipucu = new DevExpress.XtraEditors.LabelControl();
+            sor = new DevExpress.XtraEditors.SimpleButton();
             SuspendLayout();
             //
             //
@@ -70,6 +71,19 @@ namespace Kiralama.Win {
             ipucu.Size = new Size(840, 32);
             ipucu.TabIndex = 2;
             //
+            //
+            // sor
+            //
+            sor.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
+            sor.Appearance.Options.UseBackColor = true;
+            sor.Text = "Hızlı yanıt";
+            sor.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            sor.Appearance.Options.UseFont = true;
+            sor.Location = new Point(28, 170);
+            sor.Name = "sor";
+            sor.Size = new Size(155, 37);
+            sor.TabIndex = 3;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -80,10 +94,12 @@ namespace Kiralama.Win {
             ((System.ComponentModel.ISupportInitialize)soru.Properties).EndInit();
             Controls.Add(baslik);
             Controls.Add(ipucu);
+            Controls.Add(sor);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.SimpleButton sor;
         private DevExpress.XtraEditors.LabelControl ipucu;
         private DevExpress.XtraEditors.LabelControl baslik;
         private DevExpress.XtraEditors.TextEdit soru;
