@@ -1,0 +1,72 @@
+{
+  "Tarih": "2026-12-28T08:48:41.099667+03:00",
+  "Satirlar": [
+    {
+      "Konu": "musaitlik",
+      "Tam": 420,
+      "Secili": 121,
+      "TamCikis": 31,
+      "SeciliCikis": 44,
+      "TamMs": 975,
+      "SeciliMs": 1723
+    },
+    {
+      "Konu": "ucret",
+      "Tam": 419,
+      "Secili": 120,
+      "TamCikis": 28,
+      "SeciliCikis": 49,
+      "TamMs": 1640,
+      "SeciliMs": 2169
+    },
+    {
+      "Konu": "iptal",
+      "Tam": 427,
+      "Secili": 136,
+      "TamCikis": 46,
+      "SeciliCikis": 37,
+      "TamMs": 2081,
+      "SeciliMs": 1324
+    },
+    {
+      "Konu": "hasar",
+      "Tam": 419,
+      "Secili": 116,
+      "TamCikis": 33,
+      "SeciliCikis": 49,
+      "TamMs": 2315,
+      "SeciliMs": 2510
+    },
+    {
+      "Konu": "hizmet",
+      "Tam": 418,
+      "Secili": 107,
+      "TamCikis": 37,
+      "SeciliCikis": 19,
+      "TamMs": 944,
+      "SeciliMs": 437
+    },
+    {
+      "Konu": "sifre",
+      "Tam": 421,
+      "Secili": 125,
+      "TamCikis": 60,
+      "SeciliCikis": 68,
+      "TamMs": 1408,
+      "SeciliMs": 1403
+    },
+    {
+      "Konu": "kayit",
+      "Tam": 417,
+      "Secili": 113,
+      "TamCikis": 54,
+      "SeciliCikis": 52,
+      "TamMs": 1290,
+      "SeciliMs": 1129
+    }
+  ],
+  "Once": 2941,
+  "Sonra": 838,
+  "Tasarruf": 0.7150629037742264,
+  "OrtalamaMs": 1527.857142857143
+}
