@@ -4,7 +4,9 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
-## 4. gün sürümü
+## 5. gün sürümü
+
+[Kiralama asistanı ve token analizi](docs/Model.md) iki paneldeki asistanı, yönetici grafiklerini ve deneyin nasıl tekrarlanacağını anlatır.
 
 [Kullanıcı paneli ve kiralama rehberi](docs/Kiralama.md) tarih seçimi, ek hizmet, ücret, iptal ve fotoğraflı hasar işlemlerini gösterir.
 
