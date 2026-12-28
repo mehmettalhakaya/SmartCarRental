@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -117,4 +117,19 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="yenileDugmesi.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAABvklEQVR4nMVUQUtUURT+CrNVUlsXrmpSQ1roRhlwY9BKYeI7M9gmWig1kC4Usc2Dd85MmW5atgkKBDcuWiSCy6Fa9B/aRcxSBGtRGvfeN8M8573BNvbB4fLeO++73z33Owe4UMQcg/EZlFsw2YSyivjBnVTOKS7BKhN+zUWN01B+hcmpD5XfMP7peP4MLU/5XGUxvGMxm0z5PPzM71CuoM6bHYpvw7gGk2bYRJZR4z1P6NaMIy4FFdzFxuy13BNEc9dh/Jgo3skmjMsjUPkF5T6i6b78erRI2Q+TRrsMXYQm76FyjKgymEviCu9qpTKTxCJUTroJX9+/CpMjKN/1VBVzvK3obGjnpcRyN6ndo56E3QpnQrCYtk1cugWTb6iXC/jvqJcLXowT9e9HyYDxsS+X66o2Wm7PCncRvaCyDeOht1EbLbc7CwQrnE/hSw557xrfpj+0CEM00rvl4M3CFRgPYPyZrl+aMLSRcg8v5m/kkkUPB2DyIcmtdid0Nrjr59D4TZiso1YaRhRd9hGGwypMfiQDZDV7x7MjqM5JGD+lOyFpsZD3JX9cOeQNyRpHoXwC4wZUXsHkadoeF4C/5wr7LV/jv7QAAAAASUVORK5CYII=</value>
+  </data>
+  <data name="bul.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABQElEQVR4nMWUPUoDURSFJwkhRCFaWpgyS9BeGy1iqZU/IIKFtbuwUbIA04ga1N4N2OkOFNTOJhCJIsgnNx7IIEPue2EkpxmYd943Z+aeN0kyKQFVoJYXrA6cAM8M9Q5cA0vjQreBvmCPwDnQBu6Ab90/BSox0B1tfAWaGesN4FYeS18Mff2+oPMjfCXgUvD9EPCxzM0Abw14A17c1PwO6slNMPQfKciiVynTRQR4fbADNkeZZmVqR4DXtGfPM/asUhHgQ4FXPOONetoIgBaAB7Vo2jMvK4H1tOR4D+RteSEG0okydYCZJDupQb+AD2AuCRFQ0YlCPbVKbWhQ9k3vtfap6xVQDoUX7USp/H9l37RlSQWNg6cesABsAbvAanpQBhsb7kn/jbP/gpdTyW3ohbzhHaALTOUGFtyqWM0VmqUfInQCEZ9vo54AAAAASUVORK5CYII=</value>
+  </data>
+  <data name="hasarBildir.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABI0lEQVR4nMWTQWoCQRBFZ6OirtwPZKHBg3gBV5ILCOYAmp0InsIjmAO4MhcIup2ICzFnCKKC5IUyJXaano5OCxZ86Pp/+s9M/e4ouncBNaB6a9MB8K3o38q0oYYzYK7rRqhpHkiAHfCo2CmXDzF+4beGBjdUrpfVNAa+gE+gbPBFYAVsgIcsxmP9sqb2TwJdN1UbZwlMamJwMtfE6CfHJy4NknNge6Bu8AuBda63wBIoZArMZXxVkKQE5jG+LEiswCztQ+Dg/UHiCMzSO4IUzR2kfcM8Y4pTNPeNlOG7ArM2vws8+t8gjcDWQMmzsS3w6CX1EK9YiK6+qRUFlnioV1eaZ22mwCgQb+rVOZ3FV+CgZEiJhxzZovkbOaASiFzoOP+tH82UpOAo7kONAAAAAElFTkSuQmCC</value>
+  </data>
+  <data name="iptalEt.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAABdUlEQVR4nL1UsU7DMBANIzAyIAEror5GLCwMhXKXVGKAMnUuH9ChLJ0pn9BfgO+ArVMHhGoXOjJAP4Gt6MUJRCmO6QAnPclnP78739kOgv+yeRCsjCmuaRXFeWAOa0sLjimuGZL5T8Da0oKmIg1s1kp63xlKLxGtSKN082Qv3tKKHzTJKIMhntqMeFo2pwHF99BYEDSKZ0lWeXIJEnHFswXBzLTiPkijg7M1X0ke9xvrtiR8XVa3Lkgvu7Jt/WhDk7S+ApK0MIcxOGk9u25BitqWVA+tLx34T6FsAmmXOzZYPbR+1HYKjombaWeP8hmjPkA+I634OFmryrlTEEL2nnHTL3hy4b2TpnCMMsEJyWXalKpTsFjoMkFDfJWtBS7DdUmj9v1Hlhv4rzuHq07BhEj8YZQMbJOiU03yjEAAxphLgikZgBv4zCh5N8S3fh7faZK3Xwiy0cTD4re1AOIhuIHP8C5d31YR4HoF0WlvdimyJ/qn9gkyZmbPsdT3PwAAAABJRU5ErkJggg==</value>
+  </data>
+  <data name="kaydet.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABBElEQVR4nL2TsYrCQBRFdbFRRNBO2HYrK+3FxsLCShBB260t/QDZH7CLjaWFfoKlfoOdrbW94llGr6AhmbCTcS88yNy57yR5mWQy/y2g4CPzIqAHnIGaJVNTpheXiWoac1fbkmkrM06CNYG+aqGm6ZMXLrOHsg+vGYZWgCvpZRiVZ3BVG5sUT2x6japR4EDroe5et4yursxQ68AGPgArYA1sdW2rrbIr9caCfSh+FC5KGkXwVjDQAS7yjkBe/k7ejyv4C1jqo8yAD/kTeV1XcA5oAQ3foxhpbc7pp09wCfgGBkDWG9hFSeA9MHesfRS4CJz++IdFyTCK4VfJA+WUdTvvb9UvvkKYF9a1T+IAAAAASUVORK5CYII=</value>
+  </data>
 </root>

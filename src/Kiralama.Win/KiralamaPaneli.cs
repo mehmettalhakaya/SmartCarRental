@@ -1,5 +1,4 @@
 using System.IO;
-using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using Kiralama.Core;
 
@@ -40,15 +39,15 @@ public partial class KiralamaPaneli : XtraUserControl
             if (!mesgul && IsHandleCreated) BeginInvoke(Goster);
         };
         gridView.FocusedRowChanged += (_, _) => Goster();
-        bbiKaydet.ItemClick += async (_, _) =>
+        kaydet.Click += async (_, _) =>
         {
             if (bildirim != null) await FotografGonder();
             else await Kirala();
         };
-        bbiDelete.ItemClick += async (_, _) => await IptalEt();
-        bbiEdit.ItemClick += (_, _) => HasariAc();
-        bbiNew.ItemClick += async (_, _) => await AcAsync(false);
-        bbiRefresh.ItemClick += async (_, _) =>
+        iptalEt.Click += async (_, _) => await IptalEt();
+        hasarBildir.Click += (_, _) => HasariAc();
+        bul.Click += async (_, _) => await AcAsync(false);
+        yenileDugmesi.Click += async (_, _) =>
         {
             if (bildirim != null) HasariKapat();
             else await AcAsync(gecmis);
@@ -75,7 +74,7 @@ public partial class KiralamaPaneli : XtraUserControl
         gridControl.DataSource = null;
         gridView.Columns.Clear();
         gridView.ActiveFilter.Clear();
-        bsiRecordsCount.Caption = "Yükleniyor…";
+        durum.Text = "Yükleniyor…";
         if (gecmis)
         {
             var liste = await servis.GecmisAsync(oturum, Iptal);
@@ -121,28 +120,29 @@ public partial class KiralamaPaneli : XtraUserControl
     {
         if (mesgul || IsDisposed) return;
         bool hasar = bildirim != null;
-        ribbonPage1.Text = hasar ? "Hasar bildirimi" : gecmis ? "Rezervasyonlarım" : "Araç kirala";
-        labelControl1.Visible = true;
+        sayfaBasligi.Text = hasar ? "Hasar bildirimi" : gecmis ? "Rezervasyonlarım" : "Araç kirala";
+        labelControl1.Visible = !gecmis || hasar;
+        rezervasyonOzeti.Visible = gecmis && !hasar;
         dateEdit1.Visible = !gecmis || hasar;
         labelControl2.Visible = !gecmis || hasar;
-        labelControl1.Text = hasar ? "Olay zamanı (Türkiye)" : !gecmis ? "Alış tarihi"
-            : Secili is { } r ? $"#{r.Id}   •   {r.Arac}   •   {r.Plaka}   •   {r.Durum}   •   {r.Toplam:N2} ₺"
+        labelControl1.Text = hasar ? "Olay zamanı (Türkiye)" : "Alış tarihi";
+        rezervasyonOzeti.Text = Secili is { } r ? $"#{r.Id}   •   {r.Arac}   •   {r.Plaka}   •   {r.Durum}   •   {r.Toplam:N2} ₺"
             : "Rezervasyonlarınız burada gösterilir.";
         labelControl2.Text = hasar ? "Hasar açıklaması" : "İade tarihi";
         dateEdit2.Visible = labelControl3.Visible = checkedComboBoxEdit1.Visible = !gecmis;
         hasarAciklamasi.Visible = hasar;
         checkedComboBoxEdit1.Enabled = arama != null;
         gridControl.Enabled = !hasar;
-        bbiNew.Visibility = gecmis ? BarItemVisibility.Never : BarItemVisibility.Always;
-        bbiEdit.Visibility = bbiDelete.Visibility = gecmis && !hasar ? BarItemVisibility.Always : BarItemVisibility.Never;
-        bbiEdit.Enabled = Secili?.Bildirilebilir == true;
-        bbiDelete.Enabled = Secili?.IptalEdilebilir == true;
-        bbiRefresh.Caption = hasar ? "Vazgeç" : "Yenile";
-        ribbonPageGroup2.Visible = !gecmis || hasar;
-        bbiKaydet.Caption = hasar ? "Fotoğraf seç ve gönder" : "Rezervasyon yap";
+        bul.Visible = !gecmis;
+        hasarBildir.Visible = iptalEt.Visible = gecmis && !hasar;
+        hasarBildir.Enabled = Secili?.Bildirilebilir == true;
+        iptalEt.Enabled = Secili?.IptalEdilebilir == true;
+        yenileDugmesi.Text = hasar ? "Vazgeç" : "Yenile";
+        kaydet.Visible = !gecmis || hasar;
+        kaydet.Text = hasar ? "Fotoğraf seç ve gönder" : "Rezervasyon yap";
         var talep = Talep();
-        bbiKaydet.Enabled = talep != null || hasar;
-        bsiRecordsCount.Caption = hasar ? $"#{bildirim!.Id} • {bildirim.Plaka}   |   JPEG veya PNG, en fazla 5 MB"
+        kaydet.Enabled = talep != null || hasar;
+        durum.Text = hasar ? $"#{bildirim!.Id} • {bildirim.Plaka}   |   JPEG veya PNG, en fazla 5 MB"
             : gecmis ? (gridView.DataRowCount == 0 ? "Henüz rezervasyonunuz yok." : $"{gridView.DataRowCount} rezervasyon")
             : talep != null ? $"{gridView.DataRowCount} araç   •   {arama!.GunSayisi} gün   •   Ek hizmetler dahil toplam {talep.Toplam:N2} ₺"
             : arama == null ? "Tarihleri seçip Araç bul düğmesine basın." : "Bu tarihler için müsait araç bulunamadı.";
@@ -167,7 +167,7 @@ public partial class KiralamaPaneli : XtraUserControl
                 Enabled = true;
                 GezisIzni?.Invoke(bildirim == null);
                 Goster();
-                if (hata != null) bsiRecordsCount.Caption = hata;
+                if (hata != null) durum.Text = hata;
             }
         }
     }
@@ -240,14 +240,14 @@ public partial class KiralamaPaneli : XtraUserControl
         if (bildirim is not { } kayit) return;
         if (string.IsNullOrWhiteSpace(hasarAciklamasi.Text))
         {
-            bsiRecordsCount.Caption = "Hasar açıklamasını yazın.";
+            durum.Text = "Hasar açıklamasını yazın.";
             return;
         }
         var olay = dateEdit1.DateTime;
         var gun = DateOnly.FromDateTime(olay);
         if (gun < kayit.Alis || gun >= kayit.Iade || olay > Turkiye.Simdi)
         {
-            bsiRecordsCount.Caption = "Olay zamanı kiralama aralığında ve geçmişte olmalı.";
+            durum.Text = "Olay zamanı kiralama aralığında ve geçmişte olmalı.";
             return;
         }
         using var sec = new XtraOpenFileDialog

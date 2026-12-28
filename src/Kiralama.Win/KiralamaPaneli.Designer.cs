@@ -1,289 +1,532 @@
-namespace Kiralama.Win {
-    partial class KiralamaPaneli {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.Utils;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if(disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+namespace Kiralama.Win;
 
-        #region Windows Form Designer generated code
+partial class KiralamaPaneli
+{
+    private System.ComponentModel.IContainer components;
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            gridControl = new DevExpress.XtraGrid.GridControl();
-            gridView = new DevExpress.XtraGrid.Views.Grid.GridView();
-            ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
-            bbiKaydet = new DevExpress.XtraBars.BarButtonItem();
-            bsiRecordsCount = new DevExpress.XtraBars.BarStaticItem();
-            bbiNew = new DevExpress.XtraBars.BarButtonItem();
-            bbiEdit = new DevExpress.XtraBars.BarButtonItem();
-            bbiDelete = new DevExpress.XtraBars.BarButtonItem();
-            bbiRefresh = new DevExpress.XtraBars.BarButtonItem();
-            ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
-            ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
-            dateEdit1 = new DevExpress.XtraEditors.DateEdit();
-            dateEdit2 = new DevExpress.XtraEditors.DateEdit();
-            hasarAciklamasi = new DevExpress.XtraEditors.TextEdit();
-            checkedComboBoxEdit1 = new DevExpress.XtraEditors.CheckedComboBoxEdit();
-            labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).BeginInit();
-            SuspendLayout();
-            //
-            // gridControl
-            //
-            gridControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gridControl.Location = new Point(0, 211);
-            gridControl.MainView = gridView;
-            gridControl.MenuManager = ribbonControl;
-            gridControl.Name = "gridControl";
-            gridControl.Size = new Size(800, 362);
-            gridControl.TabIndex = 2;
-            gridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView });
-            //
-            // gridView
-            //
-            gridView.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            gridView.GridControl = gridControl;
-            gridView.Name = "gridView";
-            gridView.OptionsBehavior.Editable = false;
-            gridView.OptionsBehavior.ReadOnly = true;
-            gridView.OptionsView.ShowGroupPanel = false;
-            //
-            // ribbonControl
-            //
-            ribbonControl.ExpandCollapseItem.Id = 0;
-            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, bbiKaydet, bsiRecordsCount, bbiNew, bbiEdit, bbiDelete, bbiRefresh });
-            ribbonControl.Location = new Point(0, 0);
-            ribbonControl.MaxItemId = 20;
-            ribbonControl.Name = "ribbonControl";
-            ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
-            ribbonControl.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2013;
-            ribbonControl.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
-            ribbonControl.Size = new Size(800, 126);
-            ribbonControl.StatusBar = ribbonStatusBar;
-            ribbonControl.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
-            //
-            // bbiKaydet
-            //
-            bbiKaydet.Caption = "Rezervasyon yap";
-            bbiKaydet.Id = 14;
-            bbiKaydet.ImageOptions.ImageUri.Uri = "Save";
-            bbiKaydet.Name = "bbiKaydet";
-            //
-            // bsiRecordsCount
-            //
-            bsiRecordsCount.Caption = "0 kayıt";
-            bsiRecordsCount.Id = 15;
-            bsiRecordsCount.Name = "bsiRecordsCount";
-            //
-            // bbiNew
-            //
-            bbiNew.Caption = "Araç bul";
-            bbiNew.Id = 16;
-            bbiNew.ImageOptions.ImageUri.Uri = "Find";
-            bbiNew.Name = "bbiNew";
-            //
-            // bbiEdit
-            //
-            bbiEdit.Caption = "Hasar bildir";
-            bbiEdit.Id = 17;
-            bbiEdit.ImageOptions.ImageUri.Uri = "Edit";
-            bbiEdit.Name = "bbiEdit";
-            //
-            // bbiDelete
-            //
-            bbiDelete.Caption = "İptal et";
-            bbiDelete.Id = 18;
-            bbiDelete.ImageOptions.ImageUri.Uri = "Delete";
-            bbiDelete.Name = "bbiDelete";
-            //
-            // bbiRefresh
-            //
-            bbiRefresh.Caption = "Yenile";
-            bbiRefresh.Id = 19;
-            bbiRefresh.ImageOptions.ImageUri.Uri = "Refresh";
-            bbiRefresh.Name = "bbiRefresh";
-            //
-            // ribbonPage1
-            //
-            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup1, ribbonPageGroup2 });
-            ribbonPage1.MergeOrder = 0;
-            ribbonPage1.Name = "ribbonPage1";
-            ribbonPage1.Text = "Araç kirala";
-            //
-            // ribbonPageGroup1
-            //
-            ribbonPageGroup1.AllowTextClipping = false;
-            ribbonPageGroup1.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
-            ribbonPageGroup1.ItemLinks.Add(bbiNew);
-            ribbonPageGroup1.ItemLinks.Add(bbiEdit);
-            ribbonPageGroup1.ItemLinks.Add(bbiDelete);
-            ribbonPageGroup1.ItemLinks.Add(bbiRefresh);
-            ribbonPageGroup1.Name = "ribbonPageGroup1";
-            ribbonPageGroup1.Text = "İşlemler";
-            //
-            // ribbonPageGroup2
-            //
-            ribbonPageGroup2.AllowTextClipping = false;
-            ribbonPageGroup2.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
-            ribbonPageGroup2.ItemLinks.Add(bbiKaydet);
-            ribbonPageGroup2.Name = "ribbonPageGroup2";
-            ribbonPageGroup2.Text = "Kiralama";
-            //
-            // ribbonStatusBar
-            //
-            ribbonStatusBar.ItemLinks.Add(bsiRecordsCount);
-            ribbonStatusBar.Location = new Point(0, 573);
-            ribbonStatusBar.Name = "ribbonStatusBar";
-            ribbonStatusBar.Ribbon = ribbonControl;
-            ribbonStatusBar.Size = new Size(800, 27);
-            //
-            // dateEdit1
-            //
-            dateEdit1.EditValue = null;
-            dateEdit1.Location = new Point(18, 162);
-            dateEdit1.MenuManager = ribbonControl;
-            dateEdit1.Name = "dateEdit1";
-            dateEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit1.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit1.Properties.AutoHeight = false;
-            dateEdit1.Size = new Size(170, 30);
-            dateEdit1.TabIndex = 5;
-            //
-            // dateEdit2
-            //
-            dateEdit2.EditValue = null;
-            dateEdit2.Location = new Point(206, 162);
-            dateEdit2.MenuManager = ribbonControl;
-            dateEdit2.Name = "dateEdit2";
-            dateEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit2.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit2.Properties.AutoHeight = false;
-            dateEdit2.Size = new Size(170, 30);
-            dateEdit2.TabIndex = 8;
-            //
-            hasarAciklamasi.Location = new Point(206, 162);
-            hasarAciklamasi.MaximumSize = new Size(0, 30);
-            hasarAciklamasi.MinimumSize = new Size(0, 30);
-            hasarAciklamasi.Name = "hasarAciklamasi";
-            hasarAciklamasi.Properties.ValidateOnEnterKey = true;
-            hasarAciklamasi.Size = new Size(574, 30);
-            hasarAciklamasi.TabIndex = 13;
-            hasarAciklamasi.Properties.MaxLength = 2000;
-            hasarAciklamasi.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right;
-            hasarAciklamasi.Visible = false;
-            // checkedComboBoxEdit1
-            //
-            checkedComboBoxEdit1.Location = new Point(394, 162);
-            checkedComboBoxEdit1.MenuManager = ribbonControl;
-            checkedComboBoxEdit1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right;
-            checkedComboBoxEdit1.Properties.NullText = "Ek hizmet seçin";
-            checkedComboBoxEdit1.Name = "checkedComboBoxEdit1";
-            checkedComboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            checkedComboBoxEdit1.Properties.AutoHeight = false;
-            checkedComboBoxEdit1.Size = new Size(386, 30);
-            checkedComboBoxEdit1.TabIndex = 9;
-            //
-            // labelControl1
-            //
-            labelControl1.Location = new Point(18, 142);
-            labelControl1.Name = "labelControl1";
-            labelControl1.Size = new Size(63, 13);
-            labelControl1.TabIndex = 10;
-            labelControl1.Text = "Alış tarihi";
-            //
-            // labelControl3
-            //
-            labelControl3.Location = new Point(394, 142);
-            labelControl3.Name = "labelControl3";
-            labelControl3.Size = new Size(63, 13);
-            labelControl3.TabIndex = 12;
-            labelControl3.Text = "Ek hizmetler (isteğe bağlı)";
-            //
-            // labelControl2
-            //
-            labelControl2.Location = new Point(206, 142);
-            labelControl2.Name = "labelControl2";
-            labelControl2.Size = new Size(63, 13);
-            labelControl2.TabIndex = 11;
-            labelControl2.Text = "İade tarihi";
-            //
-            // KiralamaPaneli
-            //
-            AutoScaleDimensions = new SizeF(6F, 13F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(labelControl3);
-            Controls.Add(labelControl2);
-            Controls.Add(labelControl1);
-            Controls.Add(hasarAciklamasi);
-            Controls.Add(checkedComboBoxEdit1);
-            Controls.Add(dateEdit2);
-            Controls.Add(dateEdit1);
-            Controls.Add(gridControl);
-            Controls.Add(ribbonStatusBar);
-            Controls.Add(ribbonControl);
-            Name = "KiralamaPaneli";
-            Size = new Size(800, 600);
-            ((System.ComponentModel.ISupportInitialize)gridControl).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView).EndInit();
-            ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
-
-        }
-
-        #endregion
-        private DevExpress.XtraGrid.GridControl gridControl;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView;
-        private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl;
-        private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
-        private DevExpress.XtraBars.BarButtonItem bbiKaydet;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
-        private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
-        private DevExpress.XtraBars.BarStaticItem bsiRecordsCount;
-        private DevExpress.XtraBars.BarButtonItem bbiNew;
-        private DevExpress.XtraBars.BarButtonItem bbiEdit;
-        private DevExpress.XtraBars.BarButtonItem bbiDelete;
-        private DevExpress.XtraBars.BarButtonItem bbiRefresh;
-        private DevExpress.XtraEditors.DateEdit dateEdit1;
-        private DevExpress.XtraEditors.DateEdit dateEdit2;
-        private DevExpress.XtraEditors.TextEdit hasarAciklamasi;
-        private DevExpress.XtraEditors.CheckedComboBoxEdit checkedComboBoxEdit1;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.LabelControl labelControl2;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(KiralamaPaneli));
+        sayfaBasligi = new LabelControl();
+        yenileDugmesi = new SimpleButton();
+        secimler = new PanelControl();
+        labelControl1 = new LabelControl();
+        labelControl2 = new LabelControl();
+        labelControl3 = new LabelControl();
+        dateEdit1 = new DateEdit();
+        dateEdit2 = new DateEdit();
+        checkedComboBoxEdit1 = new CheckedComboBoxEdit();
+        hasarAciklamasi = new TextEdit();
+        bul = new SimpleButton();
+        rezervasyonOzeti = new LabelControl();
+        hasarBildir = new SimpleButton();
+        iptalEt = new SimpleButton();
+        liste = new PanelControl();
+        gridControl = new DevExpress.XtraGrid.GridControl();
+        gridView = new DevExpress.XtraGrid.Views.Grid.GridView();
+        altSerit = new PanelControl();
+        durum = new LabelControl();
+        kaydet = new SimpleButton();
+        ((System.ComponentModel.ISupportInitialize)secimler).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)liste).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)altSerit).BeginInit();
+        SuspendLayout();
+        secimler.SuspendLayout();
+        liste.SuspendLayout();
+        altSerit.SuspendLayout();
+        // sayfaBasligi
+        sayfaBasligi.AutoSizeMode = LabelAutoSizeMode.None;
+        sayfaBasligi.Name = "sayfaBasligi";
+        sayfaBasligi.Location = new Point(26, 9);
+        sayfaBasligi.Size = new Size(440, 52);
+        sayfaBasligi.TabIndex = 1;
+        sayfaBasligi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        sayfaBasligi.Text = "Araç kirala";
+        sayfaBasligi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        sayfaBasligi.Appearance.Options.UseForeColor = true;
+        sayfaBasligi.Appearance.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+        sayfaBasligi.Appearance.Options.UseFont = true;
+        sayfaBasligi.Appearance.Options.UseTextOptions = true;
+        sayfaBasligi.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        sayfaBasligi.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // yenileDugmesi
+        yenileDugmesi.Name = "yenileDugmesi";
+        yenileDugmesi.Location = new Point(769, 15);
+        yenileDugmesi.Size = new Size(127, 42);
+        yenileDugmesi.TabIndex = 2;
+        yenileDugmesi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        yenileDugmesi.Text = "Yenile";
+        yenileDugmesi.ButtonStyle = BorderStyles.NoBorder;
+        yenileDugmesi.AllowFocus = true;
+        yenileDugmesi.ShowFocusRectangle = DefaultBoolean.False;
+        yenileDugmesi.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        yenileDugmesi.Appearance.Options.UseBackColor = true;
+        yenileDugmesi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        yenileDugmesi.Appearance.Options.UseForeColor = true;
+        yenileDugmesi.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        yenileDugmesi.Appearance.Options.UseFont = true;
+        yenileDugmesi.AppearanceHovered.BackColor = Color.FromArgb(222, 236, 255);
+        yenileDugmesi.AppearanceHovered.Options.UseBackColor = true;
+        yenileDugmesi.AppearanceHovered.ForeColor = Color.FromArgb(16, 28, 48);
+        yenileDugmesi.AppearanceHovered.Options.UseForeColor = true;
+        yenileDugmesi.AppearancePressed.BackColor = Color.FromArgb(205, 223, 246);
+        yenileDugmesi.AppearancePressed.Options.UseBackColor = true;
+        yenileDugmesi.AppearancePressed.ForeColor = Color.FromArgb(16, 28, 48);
+        yenileDugmesi.AppearancePressed.Options.UseForeColor = true;
+        yenileDugmesi.ImageOptions.Image = (Image)resources.GetObject("yenileDugmesi.ImageOptions.Image");
+        yenileDugmesi.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        yenileDugmesi.ImageOptions.ImageToTextIndent = 10;
+        // secimler
+        secimler.Name = "secimler";
+        secimler.Location = new Point(24, 74);
+        secimler.Size = new Size(872, 108);
+        secimler.TabIndex = 3;
+        secimler.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        secimler.BorderStyle = BorderStyles.Simple;
+        secimler.LookAndFeel.UseDefaultLookAndFeel = false;
+        secimler.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        secimler.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        secimler.Appearance.Options.UseBackColor = true;
+        secimler.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        secimler.Appearance.Options.UseBorderColor = true;
+        secimler.Controls.Add(labelControl1);
+        secimler.Controls.Add(labelControl2);
+        secimler.Controls.Add(labelControl3);
+        secimler.Controls.Add(dateEdit1);
+        secimler.Controls.Add(dateEdit2);
+        secimler.Controls.Add(checkedComboBoxEdit1);
+        secimler.Controls.Add(hasarAciklamasi);
+        secimler.Controls.Add(bul);
+        secimler.Controls.Add(rezervasyonOzeti);
+        secimler.Controls.Add(hasarBildir);
+        secimler.Controls.Add(iptalEt);
+        // labelControl1
+        labelControl1.AutoSizeMode = LabelAutoSizeMode.None;
+        labelControl1.Name = "labelControl1";
+        labelControl1.Location = new Point(18, 9);
+        labelControl1.Size = new Size(195, 27);
+        labelControl1.TabIndex = 4;
+        labelControl1.Text = "Alış tarihi";
+        labelControl1.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        labelControl1.Appearance.Options.UseForeColor = true;
+        labelControl1.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        labelControl1.Appearance.Options.UseFont = true;
+        labelControl1.Appearance.Options.UseTextOptions = true;
+        labelControl1.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        labelControl1.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // labelControl2
+        labelControl2.AutoSizeMode = LabelAutoSizeMode.None;
+        labelControl2.Name = "labelControl2";
+        labelControl2.Location = new Point(231, 9);
+        labelControl2.Size = new Size(172, 27);
+        labelControl2.TabIndex = 5;
+        labelControl2.Text = "İade tarihi";
+        labelControl2.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        labelControl2.Appearance.Options.UseForeColor = true;
+        labelControl2.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        labelControl2.Appearance.Options.UseFont = true;
+        labelControl2.Appearance.Options.UseTextOptions = true;
+        labelControl2.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        labelControl2.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // labelControl3
+        labelControl3.AutoSizeMode = LabelAutoSizeMode.None;
+        labelControl3.Name = "labelControl3";
+        labelControl3.Location = new Point(421, 9);
+        labelControl3.Size = new Size(262, 27);
+        labelControl3.TabIndex = 6;
+        labelControl3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        labelControl3.Text = "Ek hizmetler";
+        labelControl3.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        labelControl3.Appearance.Options.UseForeColor = true;
+        labelControl3.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        labelControl3.Appearance.Options.UseFont = true;
+        labelControl3.Appearance.Options.UseTextOptions = true;
+        labelControl3.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        labelControl3.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // dateEdit1
+        dateEdit1.Name = "dateEdit1";
+        dateEdit1.Location = new Point(18, 43);
+        dateEdit1.Size = new Size(195, 42);
+        dateEdit1.TabIndex = 7;
+        dateEdit1.Properties.AutoHeight = false;
+        dateEdit1.Properties.BorderStyle = BorderStyles.Simple;
+        dateEdit1.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        dateEdit1.Properties.Appearance.Options.UseBackColor = true;
+        dateEdit1.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        dateEdit1.Properties.Appearance.Options.UseForeColor = true;
+        dateEdit1.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        dateEdit1.Properties.Appearance.Options.UseBorderColor = true;
+        dateEdit1.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        dateEdit1.Properties.Appearance.Options.UseFont = true;
+        dateEdit1.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        dateEdit1.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        dateEdit1.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        dateEdit1.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        dateEdit1.Properties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        dateEdit1.Properties.CalendarTimeProperties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        // dateEdit2
+        dateEdit2.Name = "dateEdit2";
+        dateEdit2.Location = new Point(231, 43);
+        dateEdit2.Size = new Size(172, 42);
+        dateEdit2.TabIndex = 8;
+        dateEdit2.Properties.AutoHeight = false;
+        dateEdit2.Properties.BorderStyle = BorderStyles.Simple;
+        dateEdit2.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        dateEdit2.Properties.Appearance.Options.UseBackColor = true;
+        dateEdit2.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        dateEdit2.Properties.Appearance.Options.UseForeColor = true;
+        dateEdit2.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        dateEdit2.Properties.Appearance.Options.UseBorderColor = true;
+        dateEdit2.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        dateEdit2.Properties.Appearance.Options.UseFont = true;
+        dateEdit2.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        dateEdit2.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        dateEdit2.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        dateEdit2.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        dateEdit2.Properties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        dateEdit2.Properties.CalendarTimeProperties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        // checkedComboBoxEdit1
+        checkedComboBoxEdit1.Name = "checkedComboBoxEdit1";
+        checkedComboBoxEdit1.Location = new Point(421, 43);
+        checkedComboBoxEdit1.Size = new Size(281, 42);
+        checkedComboBoxEdit1.TabIndex = 9;
+        checkedComboBoxEdit1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        checkedComboBoxEdit1.Properties.AutoHeight = false;
+        checkedComboBoxEdit1.Properties.BorderStyle = BorderStyles.Simple;
+        checkedComboBoxEdit1.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        checkedComboBoxEdit1.Properties.Appearance.Options.UseBackColor = true;
+        checkedComboBoxEdit1.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        checkedComboBoxEdit1.Properties.Appearance.Options.UseForeColor = true;
+        checkedComboBoxEdit1.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        checkedComboBoxEdit1.Properties.Appearance.Options.UseBorderColor = true;
+        checkedComboBoxEdit1.Properties.Appearance.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        checkedComboBoxEdit1.Properties.Appearance.Options.UseFont = true;
+        checkedComboBoxEdit1.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        checkedComboBoxEdit1.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        checkedComboBoxEdit1.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        checkedComboBoxEdit1.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        checkedComboBoxEdit1.Properties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        checkedComboBoxEdit1.Properties.NullText = "Ek hizmet seçin";
+        // hasarAciklamasi
+        hasarAciklamasi.Name = "hasarAciklamasi";
+        hasarAciklamasi.Location = new Point(231, 43);
+        hasarAciklamasi.Size = new Size(620, 42);
+        hasarAciklamasi.TabIndex = 10;
+        hasarAciklamasi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        hasarAciklamasi.Properties.AutoHeight = false;
+        hasarAciklamasi.Properties.BorderStyle = BorderStyles.Simple;
+        hasarAciklamasi.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        hasarAciklamasi.Properties.Appearance.Options.UseBackColor = true;
+        hasarAciklamasi.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        hasarAciklamasi.Properties.Appearance.Options.UseForeColor = true;
+        hasarAciklamasi.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        hasarAciklamasi.Properties.Appearance.Options.UseBorderColor = true;
+        hasarAciklamasi.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        hasarAciklamasi.Properties.Appearance.Options.UseFont = true;
+        hasarAciklamasi.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        hasarAciklamasi.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        hasarAciklamasi.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        hasarAciklamasi.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        hasarAciklamasi.Visible = false;
+        hasarAciklamasi.Properties.MaxLength = 2000;
+        hasarAciklamasi.Properties.ValidateOnEnterKey = true;
+        // bul
+        bul.Name = "bul";
+        bul.Location = new Point(720, 43);
+        bul.Size = new Size(131, 42);
+        bul.TabIndex = 11;
+        bul.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        bul.Text = "Araç bul";
+        bul.ButtonStyle = BorderStyles.NoBorder;
+        bul.AllowFocus = true;
+        bul.ShowFocusRectangle = DefaultBoolean.False;
+        bul.Appearance.BackColor = Color.FromArgb(7, 95, 229);
+        bul.Appearance.Options.UseBackColor = true;
+        bul.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        bul.Appearance.Options.UseForeColor = true;
+        bul.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        bul.Appearance.Options.UseFont = true;
+        bul.AppearanceHovered.BackColor = Color.FromArgb(0, 82, 212);
+        bul.AppearanceHovered.Options.UseBackColor = true;
+        bul.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        bul.AppearanceHovered.Options.UseForeColor = true;
+        bul.AppearancePressed.BackColor = Color.FromArgb(4, 71, 170);
+        bul.AppearancePressed.Options.UseBackColor = true;
+        bul.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        bul.AppearancePressed.Options.UseForeColor = true;
+        bul.ImageOptions.Image = (Image)resources.GetObject("bul.ImageOptions.Image");
+        bul.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        bul.ImageOptions.ImageToTextIndent = 10;
+        // rezervasyonOzeti
+        rezervasyonOzeti.AutoSizeMode = LabelAutoSizeMode.None;
+        rezervasyonOzeti.Name = "rezervasyonOzeti";
+        rezervasyonOzeti.Location = new Point(18, 9);
+        rezervasyonOzeti.Size = new Size(825, 28);
+        rezervasyonOzeti.TabIndex = 12;
+        rezervasyonOzeti.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        rezervasyonOzeti.Text = "Rezervasyonlarınız burada gösterilir.";
+        rezervasyonOzeti.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        rezervasyonOzeti.Appearance.Options.UseForeColor = true;
+        rezervasyonOzeti.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        rezervasyonOzeti.Appearance.Options.UseFont = true;
+        rezervasyonOzeti.Appearance.Options.UseTextOptions = true;
+        rezervasyonOzeti.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        rezervasyonOzeti.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        rezervasyonOzeti.Visible = false;
+        // hasarBildir
+        hasarBildir.Name = "hasarBildir";
+        hasarBildir.Location = new Point(18, 46);
+        hasarBildir.Size = new Size(165, 42);
+        hasarBildir.TabIndex = 13;
+        hasarBildir.Text = "Hasar bildir";
+        hasarBildir.ButtonStyle = BorderStyles.NoBorder;
+        hasarBildir.AllowFocus = true;
+        hasarBildir.ShowFocusRectangle = DefaultBoolean.False;
+        hasarBildir.Appearance.BackColor = Color.FromArgb(7, 95, 229);
+        hasarBildir.Appearance.Options.UseBackColor = true;
+        hasarBildir.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        hasarBildir.Appearance.Options.UseForeColor = true;
+        hasarBildir.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        hasarBildir.Appearance.Options.UseFont = true;
+        hasarBildir.AppearanceHovered.BackColor = Color.FromArgb(0, 82, 212);
+        hasarBildir.AppearanceHovered.Options.UseBackColor = true;
+        hasarBildir.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        hasarBildir.AppearanceHovered.Options.UseForeColor = true;
+        hasarBildir.AppearancePressed.BackColor = Color.FromArgb(4, 71, 170);
+        hasarBildir.AppearancePressed.Options.UseBackColor = true;
+        hasarBildir.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        hasarBildir.AppearancePressed.Options.UseForeColor = true;
+        hasarBildir.ImageOptions.Image = (Image)resources.GetObject("hasarBildir.ImageOptions.Image");
+        hasarBildir.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        hasarBildir.ImageOptions.ImageToTextIndent = 10;
+        hasarBildir.Visible = false;
+        // iptalEt
+        iptalEt.Name = "iptalEt";
+        iptalEt.Location = new Point(198, 46);
+        iptalEt.Size = new Size(128, 42);
+        iptalEt.TabIndex = 14;
+        iptalEt.Text = "İptal et";
+        iptalEt.ButtonStyle = BorderStyles.NoBorder;
+        iptalEt.AllowFocus = true;
+        iptalEt.ShowFocusRectangle = DefaultBoolean.False;
+        iptalEt.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        iptalEt.Appearance.Options.UseBackColor = true;
+        iptalEt.Appearance.ForeColor = Color.FromArgb(188, 28, 52);
+        iptalEt.Appearance.Options.UseForeColor = true;
+        iptalEt.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        iptalEt.Appearance.Options.UseFont = true;
+        iptalEt.AppearanceHovered.BackColor = Color.FromArgb(255, 234, 236);
+        iptalEt.AppearanceHovered.Options.UseBackColor = true;
+        iptalEt.AppearanceHovered.ForeColor = Color.FromArgb(188, 28, 52);
+        iptalEt.AppearanceHovered.Options.UseForeColor = true;
+        iptalEt.AppearancePressed.BackColor = Color.FromArgb(255, 221, 224);
+        iptalEt.AppearancePressed.Options.UseBackColor = true;
+        iptalEt.AppearancePressed.ForeColor = Color.FromArgb(188, 28, 52);
+        iptalEt.AppearancePressed.Options.UseForeColor = true;
+        iptalEt.ImageOptions.Image = (Image)resources.GetObject("iptalEt.ImageOptions.Image");
+        iptalEt.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        iptalEt.ImageOptions.ImageToTextIndent = 10;
+        iptalEt.Visible = false;
+        // liste
+        liste.Name = "liste";
+        liste.Location = new Point(24, 199);
+        liste.Size = new Size(872, 355);
+        liste.TabIndex = 15;
+        liste.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        liste.BorderStyle = BorderStyles.Simple;
+        liste.LookAndFeel.UseDefaultLookAndFeel = false;
+        liste.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        liste.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        liste.Appearance.Options.UseBackColor = true;
+        liste.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        liste.Appearance.Options.UseBorderColor = true;
+        liste.Controls.Add(gridControl);
+        liste.Controls.Add(altSerit);
+        // gridControl
+        gridControl.Name = "gridControl";
+        gridControl.Location = new Point(1, 1);
+        gridControl.Size = new Size(870, 311);
+        gridControl.TabIndex = 16;
+        gridControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        gridControl.MainView = gridView;
+        gridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView });
+        // gridView
+        gridView.Name = "gridView";
+        gridView.GridControl = gridControl;
+        gridView.BorderStyle = BorderStyles.NoBorder;
+        gridView.OptionsBehavior.ReadOnly = true;
+        gridView.OptionsBehavior.Editable = false;
+        gridView.OptionsView.ShowGroupPanel = false;
+        gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
+        gridView.OptionsView.EnableAppearanceEvenRow = true;
+        gridView.OptionsView.ShowVerticalLines = DefaultBoolean.True;
+        gridView.ColumnPanelRowHeight = 43;
+        gridView.RowHeight = 41;
+        gridView.IndicatorWidth = 26;
+        gridView.PaintStyleName = "Flat";
+        gridView.OptionsFind.AlwaysVisible = false;
+        gridView.OptionsFind.AllowFindPanel = false;
+        gridView.OptionsView.ColumnHeaderAutoHeight = DefaultBoolean.True;
+        gridView.Appearance.HeaderPanel.BackColor = Color.FromArgb(239, 245, 255);
+        gridView.Appearance.HeaderPanel.Options.UseBackColor = true;
+        gridView.Appearance.HeaderPanel.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.HeaderPanel.Options.UseForeColor = true;
+        gridView.Appearance.HeaderPanel.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        gridView.Appearance.HeaderPanel.Options.UseFont = true;
+        gridView.Appearance.Row.BackColor = Color.FromArgb(255, 255, 255);
+        gridView.Appearance.Row.Options.UseBackColor = true;
+        gridView.Appearance.Row.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.Row.Options.UseForeColor = true;
+        gridView.Appearance.Row.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        gridView.Appearance.Row.Options.UseFont = true;
+        gridView.Appearance.EvenRow.BackColor = Color.FromArgb(249, 251, 255);
+        gridView.Appearance.EvenRow.Options.UseBackColor = true;
+        gridView.Appearance.EvenRow.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.EvenRow.Options.UseForeColor = true;
+        gridView.Appearance.EvenRow.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        gridView.Appearance.EvenRow.Options.UseFont = true;
+        gridView.Appearance.FocusedRow.BackColor = Color.FromArgb(166, 213, 255);
+        gridView.Appearance.FocusedRow.Options.UseBackColor = true;
+        gridView.Appearance.FocusedRow.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.FocusedRow.Options.UseForeColor = true;
+        gridView.Appearance.FocusedRow.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        gridView.Appearance.FocusedRow.Options.UseFont = true;
+        gridView.Appearance.HideSelectionRow.BackColor = Color.FromArgb(184, 222, 255);
+        gridView.Appearance.HideSelectionRow.Options.UseBackColor = true;
+        gridView.Appearance.HideSelectionRow.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.HideSelectionRow.Options.UseForeColor = true;
+        gridView.Appearance.HideSelectionRow.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        gridView.Appearance.HideSelectionRow.Options.UseFont = true;
+        gridView.Appearance.Empty.BackColor = Color.FromArgb(255, 255, 255);
+        gridView.Appearance.Empty.Options.UseBackColor = true;
+        gridView.Appearance.Empty.ForeColor = Color.FromArgb(16, 28, 48);
+        gridView.Appearance.Empty.Options.UseForeColor = true;
+        gridView.Appearance.Empty.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        gridView.Appearance.Empty.Options.UseFont = true;
+        gridView.Appearance.HorzLine.BackColor = Color.FromArgb(220, 230, 244);
+        gridView.Appearance.HorzLine.Options.UseBackColor = true;
+        gridView.Appearance.VertLine.BackColor = Color.FromArgb(220, 230, 244);
+        gridView.Appearance.VertLine.Options.UseBackColor = true;
+        // altSerit
+        altSerit.Name = "altSerit";
+        altSerit.Location = new Point(1, 312);
+        altSerit.Size = new Size(870, 42);
+        altSerit.TabIndex = 17;
+        altSerit.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        altSerit.BorderStyle = BorderStyles.NoBorder;
+        altSerit.Appearance.BackColor = Color.FromArgb(234, 242, 252);
+        altSerit.Appearance.Options.UseBackColor = true;
+        altSerit.Controls.Add(durum);
+        // durum
+        durum.AutoSizeMode = LabelAutoSizeMode.None;
+        durum.Name = "durum";
+        durum.Location = new Point(15, 0);
+        durum.Size = new Size(840, 42);
+        durum.TabIndex = 18;
+        durum.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        durum.Text = "0 kayıt";
+        durum.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        durum.Appearance.Options.UseForeColor = true;
+        durum.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        durum.Appearance.Options.UseFont = true;
+        durum.Appearance.Options.UseTextOptions = true;
+        durum.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        durum.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // kaydet
+        kaydet.Name = "kaydet";
+        kaydet.Location = new Point(633, 574);
+        kaydet.Size = new Size(263, 46);
+        kaydet.TabIndex = 19;
+        kaydet.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        kaydet.Text = "Rezervasyon yap";
+        kaydet.ButtonStyle = BorderStyles.NoBorder;
+        kaydet.AllowFocus = true;
+        kaydet.ShowFocusRectangle = DefaultBoolean.False;
+        kaydet.Appearance.BackColor = Color.FromArgb(7, 95, 229);
+        kaydet.Appearance.Options.UseBackColor = true;
+        kaydet.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydet.Appearance.Options.UseForeColor = true;
+        kaydet.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        kaydet.Appearance.Options.UseFont = true;
+        kaydet.AppearanceHovered.BackColor = Color.FromArgb(0, 82, 212);
+        kaydet.AppearanceHovered.Options.UseBackColor = true;
+        kaydet.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydet.AppearanceHovered.Options.UseForeColor = true;
+        kaydet.AppearancePressed.BackColor = Color.FromArgb(4, 71, 170);
+        kaydet.AppearancePressed.Options.UseBackColor = true;
+        kaydet.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        kaydet.AppearancePressed.Options.UseForeColor = true;
+        kaydet.ImageOptions.Image = (Image)resources.GetObject("kaydet.ImageOptions.Image");
+        kaydet.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        kaydet.ImageOptions.ImageToTextIndent = 10;
+        // KiralamaPaneli
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Size = new Size(920, 644);
+        Name = "KiralamaPaneli";
+        Appearance.BackColor = Color.FromArgb(243, 247, 253);
+        Appearance.Options.UseBackColor = true;
+        Controls.Add(sayfaBasligi);
+        Controls.Add(yenileDugmesi);
+        Controls.Add(secimler);
+        Controls.Add(liste);
+        Controls.Add(kaydet);
+        ((System.ComponentModel.ISupportInitialize)altSerit).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridView).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridControl).EndInit();
+        ((System.ComponentModel.ISupportInitialize)liste).EndInit();
+        ((System.ComponentModel.ISupportInitialize)hasarAciklamasi.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)checkedComboBoxEdit1.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties.CalendarTimeProperties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit2.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)secimler).EndInit();
+        altSerit.ResumeLayout(false);
+        liste.ResumeLayout(false);
+        secimler.ResumeLayout(false);
+        ResumeLayout(false);
+    }
+    #endregion
+
+    private LabelControl sayfaBasligi;
+    private SimpleButton yenileDugmesi;
+    private PanelControl secimler;
+    private LabelControl labelControl1;
+    private LabelControl labelControl2;
+    private LabelControl labelControl3;
+    private DateEdit dateEdit1;
+    private DateEdit dateEdit2;
+    private CheckedComboBoxEdit checkedComboBoxEdit1;
+    private TextEdit hasarAciklamasi;
+    private SimpleButton bul;
+    private LabelControl rezervasyonOzeti;
+    private SimpleButton hasarBildir;
+    private SimpleButton iptalEt;
+    private PanelControl liste;
+    private DevExpress.XtraGrid.GridControl gridControl;
+    private DevExpress.XtraGrid.Views.Grid.GridView gridView;
+    private PanelControl altSerit;
+    private LabelControl durum;
+    private SimpleButton kaydet;
 }
