@@ -1,4 +1,4 @@
-# 4. gün • Kullanıcı paneli
+# Kullanıcı paneli
 
 `KullaniciFormu.cs` menüyü ve profil alanını, `KiralamaPaneli.cs` arama ve rezervasyon bileşenlerini içerir. Visual Studio'da dosyayı seçip Shift+F7 ile tasarım görünümünü açabilirsiniz. Tablo sütunları yüklenen modele göre oluşur. Uygulama giriş, kullanıcı ve yönetici olmak üzere üç form içerir. Ekran görüntüleri örnek verilerle alınmıştır.
 
