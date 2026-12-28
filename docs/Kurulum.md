@@ -2,7 +2,7 @@
 
 ## Uygulamayı çalıştırma
 
-1. Teslim dosyalarındaki **SmartCarRental-Setup.exe** dosyasını Windows x64 üzerinde çalıştırın. Paket kullanıcı hesabına kurulur. Ek .NET kurulumu gerekmez. Kurulum dosyası dijital olarak imzalanmamıştır.
+1. [SmartCarRental-Setup.exe](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) dosyasını indirip Windows x64 üzerinde bir kez çalıştırın. Paket kullanıcı hesabına kurulur. Ek .NET kurulumu gerekmez. Kurulum dosyası dijital olarak imzalanmamıştır.
 2. **Sonraki** ile ilerleyip klasörü kontrol edin. Varsayılan yol `%LOCALAPPDATA%\Programs\SmartCarRental`. Yaklaşık 350 MB boş alan gerekir.
 3. **Kur** ve **Bitti** adımlarını izleyin. Uygulamaya Başlat menüsünden de erişebilirsiniz. mtkaya.me hesabıyla giriş ve güncel veriler internet gerektirir.
 4. Yerel Qwen açıklaması ve yeni deney için Ollama çalışmalı ve `qwen3.5:4b` bilgisayarda kurulu olmalıdır. Gerekirse `ollama pull qwen3.5:4b` ile modeli indirin. Kurulum paketi bu modeli içermez.
