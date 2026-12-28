@@ -66,7 +66,7 @@ public partial class AnalizPaneli : XtraUserControl
         {
             1 => $"Üretilen token toplamı   {deney.Satirlar.Sum(x => x.TamCikis)} → {deney.Satirlar.Sum(x => x.SeciliCikis)}",
             2 => $"Ortalama   {deney.Satirlar.Average(x => x.TamMs):N0} → {deney.OrtalamaMs:N0} ms",
-            3 => $"Toplam {deney.Once - deney.Sonra:N0} giriş tokenı tasarrufu",
+            3 => $"Giriş ve çıkış toplamı   {deney.ToplamOnce:N0} → {deney.ToplamSonra:N0}  ({deney.ToplamTasarruf:P2} azalma)",
             4 => "Her grupta 4 soru var. Diğer, konu dışı soruları gösterir.",
             _ => "Her soruda aynı model ve aynı talimat kullanıldı."
         };
