@@ -32,6 +32,7 @@ partial class AsistanPaneli
         cevap = new MemoEdit();
         olcumSeridi = new PanelControl();
         sayac = new LabelControl();
+        aciklama = new LabelControl();
         ((System.ComponentModel.ISupportInitialize)soruKarti).BeginInit();
         ((System.ComponentModel.ISupportInitialize)soru.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)yanitKarti).BeginInit();
@@ -292,6 +293,20 @@ partial class AsistanPaneli
         sayac.ImageOptions.Image = (Image)resources.GetObject("sayac.ImageOptions.Image");
         sayac.ImageAlignToText = ImageAlignToText.LeftCenter;
         // aciklama
+        aciklama.AutoSizeMode = LabelAutoSizeMode.None;
+        aciklama.Name = "aciklama";
+        aciklama.Location = new Point(29, 592);
+        aciklama.Size = new Size(862, 41);
+        aciklama.TabIndex = 14;
+        aciklama.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        aciklama.Text = "Qwen yalnızca bu bilgisayarda çalışır. Üretilen açıklamayı kaynak metinle karşılaştırın.";
+        aciklama.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        aciklama.Appearance.Options.UseForeColor = true;
+        aciklama.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+        aciklama.Appearance.Options.UseFont = true;
+        aciklama.Appearance.Options.UseTextOptions = true;
+        aciklama.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        aciklama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // AsistanPaneli
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -303,6 +318,7 @@ partial class AsistanPaneli
         Controls.Add(ipucu);
         Controls.Add(soruKarti);
         Controls.Add(yanitKarti);
+        Controls.Add(aciklama);
         ((System.ComponentModel.ISupportInitialize)olcumSeridi).EndInit();
         ((System.ComponentModel.ISupportInitialize)cevap.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)yanitKarti).EndInit();
@@ -328,4 +344,5 @@ partial class AsistanPaneli
     private MemoEdit cevap;
     private PanelControl olcumSeridi;
     private LabelControl sayac;
+    private LabelControl aciklama;
 }
