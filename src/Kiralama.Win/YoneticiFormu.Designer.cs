@@ -26,6 +26,7 @@ partial class YoneticiFormu
         profilAyarlari1 = new ProfilAyarlari();
         yanMenu = new PanelControl();
         menuDugmesi = new SimpleButton();
+        menuCizgisi = new PanelControl();
         araclarMenusu = new SimpleButton();
         musterilerMenusu = new SimpleButton();
         hizmetlerMenusu = new SimpleButton();
@@ -41,6 +42,7 @@ partial class YoneticiFormu
         SuspendLayout();
         icerik.SuspendLayout();
         yanMenu.SuspendLayout();
+        menuCizgisi.SuspendLayout();
         // icerik
         icerik.Name = "icerik";
         icerik.Location = new Point(240, 58);
@@ -91,6 +93,7 @@ partial class YoneticiFormu
         yanMenu.Appearance.BackColor = Color.FromArgb(3, 34, 70);
         yanMenu.Appearance.Options.UseBackColor = true;
         yanMenu.Controls.Add(menuDugmesi);
+        yanMenu.Controls.Add(menuCizgisi);
         yanMenu.Controls.Add(araclarMenusu);
         yanMenu.Controls.Add(musterilerMenusu);
         yanMenu.Controls.Add(hizmetlerMenusu);
@@ -131,6 +134,14 @@ partial class YoneticiFormu
         menuDugmesi.Padding = new Padding(23, 0, 0, 0);
         menuDugmesi.ImageOptions.ImageToTextIndent = 16;
         // menuCizgisi
+        menuCizgisi.Name = "menuCizgisi";
+        menuCizgisi.Location = new Point(0, 62);
+        menuCizgisi.Size = new Size(240, 1);
+        menuCizgisi.TabIndex = 8;
+        menuCizgisi.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        menuCizgisi.BorderStyle = BorderStyles.NoBorder;
+        menuCizgisi.Appearance.BackColor = Color.FromArgb(17, 55, 93);
+        menuCizgisi.Appearance.Options.UseBackColor = true;
         // araclarMenusu
         araclarMenusu.Name = "araclarMenusu";
         araclarMenusu.Location = new Point(0, 82);
@@ -403,6 +414,7 @@ partial class YoneticiFormu
         ((System.ComponentModel.ISupportInitialize)menuCizgisi).EndInit();
         ((System.ComponentModel.ISupportInitialize)yanMenu).EndInit();
         ((System.ComponentModel.ISupportInitialize)icerik).EndInit();
+        menuCizgisi.ResumeLayout(false);
         yanMenu.ResumeLayout(false);
         icerik.ResumeLayout(false);
         ResumeLayout(false);
@@ -416,6 +428,7 @@ partial class YoneticiFormu
     private ProfilAyarlari profilAyarlari1;
     private PanelControl yanMenu;
     private SimpleButton menuDugmesi;
+    private PanelControl menuCizgisi;
     private SimpleButton araclarMenusu;
     private SimpleButton musterilerMenusu;
     private SimpleButton hizmetlerMenusu;
