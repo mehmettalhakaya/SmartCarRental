@@ -35,7 +35,7 @@ public sealed partial class KiralamaAsistani
             if (model.Tahmin(soru) != konu)
                 throw new InvalidDataException("Deney sorusu doğru yönlendirilemedi.");
             var saat = Stopwatch.StartNew();
-            var tam = await dil.CalistirAsync(soru, tumu, iptal);
+            var tam = await dil.CalistirAsync(soru, tumu, iptal).ConfigureAwait(false);
             long tamMs = saat.ElapsedMilliseconds;
             saat.Restart();
             var secili = await dil.CalistirAsync(soru, bilgi[konu], iptal);
