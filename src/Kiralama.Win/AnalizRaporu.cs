@@ -22,7 +22,7 @@ internal static class AnalizRaporu
         belge.CreateDetailArea += (_, e) =>
         {
             var g = e.Graph;
-            g.PageUnit = GraphicsUnit.Pixel;
+            g.PageUnit = DevExpress.Drawing.DXGraphicsUnit.Pixel;
             void Metin(string metin, int x, int y, int genislik = 670, Font? font = null)
             {
                 g.Font = font ?? govde;
