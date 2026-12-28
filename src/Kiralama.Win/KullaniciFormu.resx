@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -117,7 +117,19 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="fluentFormDefaultManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
+  <data name="menuDugmesi.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAWElEQVR4nO3UoRGAMBBE0RgUtaQLfLqgRwydUAniMbFBHkHdn1n7xc7slpKMoGILpo7SFbc43bGO8oY9mPaqIpkLFpy4gjm6a744+QczJj37hL6/zaQ38ABG/CAhRiOYhQAAAABJRU5ErkJggg==</value>
+  </data>
+  <data name="araclarMenusu.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABFUlEQVR4nNWUMW7CQBBFbeHOHVIkyhSUVKEA0RlxCg5A6WuQC4RcIUKkoeUkCLmhIilyA3hopG+0iRbHayiSL41k6c9/Ox6vHEX/XkAX6AdW9zfoCDgRLsuMqsALNb4AzzXLek2La9AW8AEUDda3Az6BxGeOdfK8AdgmN2U+81XmUwNw37sOreEAHIFlwzqK0XLBGfdTdpc1XF0HEOsVCuAR2ANfKvvabQ+kLa/s2ytbiBVbU6KT3oEHYA1sVCsg9YBTeWXfWlljmJJv4OhGVYKBITAJrGElGBjccBsGVeCJnt+AWc2yXpT1grdOUx6w19wZZuuCY10ZV9MA8PRH1lhxaXacn3bvYtQD22CWKfOdutm/pTO7J4FCDApqUwAAAABJRU5ErkJggg==</value>
+  </data>
+  <data name="rezervasyonlarMenusu.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABBElEQVR4nL2TsYrCQBRFdbFRRNBO2HYrK+3FxsLCShBB260t/QDZH7CLjaWFfoKlfoOdrbW94llGr6AhmbCTcS88yNy57yR5mWQy/y2g4CPzIqAHnIGaJVNTpheXiWoac1fbkmkrM06CNYG+aqGm6ZMXLrOHsg+vGYZWgCvpZRiVZ3BVG5sUT2x6japR4EDroe5et4yursxQ68AGPgArYA1sdW2rrbIr9caCfSh+FC5KGkXwVjDQAS7yjkBe/k7ejyv4C1jqo8yAD/kTeV1XcA5oAQ3foxhpbc7pp09wCfgGBkDWG9hFSeA9MHesfRS4CJz++IdFyTCK4VfJA+WUdTvvb9UvvkKYF9a1T+IAAAAASUVORK5CYII=</value>
+  </data>
+  <data name="asistanMenusu.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAAB5ElEQVR4nL2Vu0pcURSGR8WMRSy0iLcqJIWgSN5AH0BEUcZLWkkTSCOIF2wEwUYH8SW8VFaitmqjY6kIjlFDGoM3FEW8fLLw32R7PB7PgLhgw5y1//XN3utyTiLx3gYUAd+BGSALXGpl5esCkrlCO4B9Hu0e2AQWtbbkM/sNpOIAC4AJBZ0A/UBliK4KGJDGLG2xUeAJCZeBTzEOUg6sOPhLok4PmsyxFg6eCtvc09XK4kIDJz9Vzv8fStU369dzPlANtAA9wCgwqTUqX7M0+YoZFKPTB8/IOQzMAcfEtyPFWKzZlA8+8IS3QEaF/AHUAzXAZ61aoEF7ptkA7rz4fQfNA24E7wZKQnI4oMHYdukK7Jcq9kCsPLdxac0fUZxIsKdbMpbvyOoa58CaBuNjjG4oVtHWgQsxdsKKl/Gm6Q9QFwH9Bvz1pjQTVrwuOe3KhcAv4Bo4BCpCoJXAP2l+KmYorN2Sam5r8vLAn02HgGe1167nCuAM2H02tUBKYhvPIvkW1X5fPN1Xtde8N7Wrim17KW9pD25j2qTnXk/TJ1+jTuqgY6+9NtMSWlpGdLqFQEvdac+ubzYe+dpMPE2L5dzZlYCWGvvtzHLa+iowALeC2qvUYHZ692my1lrQV+ZDTtC3sAe/fqWei7enMQAAAABJRU5ErkJggg==</value>
+  </data>
+  <data name="hesapMenusu.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABT0lEQVR4nMWVsWoCURBFVxAs9ScEOwOGQIQFsTGFIPgZsU7yCf5CLG1iNNHOwk9JLZgiSSGpUoQTBq4wrLvrJuySCws7d+5c982b9wyC/wIw5hjjPIy3wDuw0GPv29+aXABNFzf0hRPHTcQ1HNe02iTTOvClohfgHtgpHjrdUNxOGtOi2nqc8UqCJ+BN76/AHVByupI4yyGt1RhWUdNQibXiMnAGVBSfA9d6WuIq0pQVr+UReuONyH7kB2vAY8xUGFeNaPvKbTw5Ar6BD6Dr+LlrTw+4ApYHc6frqtY8RtF2DIBPYK9l2vINzzH7cTBvS7tX7SBpMqYqqKmfhl6MrqPcrbSGaaxpYcYct6KVoRWXqa1I2byZDJb6yo6b94eTm5cyblVn7jHLOm7hiQPSVj9vbPmZD4gS+R9pFRRzCRV2bQYJyOWiTzAu5q/pr/gB1p6MPGjcl/sAAAAASUVORK5CYII=</value>
+  </data>
 </root>

@@ -1,13 +1,14 @@
-using DevExpress.XtraBars.FluentDesignSystem;
+using DevExpress.XtraEditors;
 using Kiralama.Core;
 
 namespace Kiralama.Win;
 
-public partial class KullaniciFormu : FluentDesignForm
+public partial class KullaniciFormu : XtraForm
 {
     public KullaniciFormu()
     {
         InitializeComponent();
+        PanelGezintisi.Bagla(yanMenu, menuDugmesi, araclarMenusu, ustCubuk);
     }
 
     internal KullaniciFormu(Oturum oturum, IProfilServisi servis, IKiralamaServisi kiralama,
@@ -23,7 +24,7 @@ public partial class KullaniciFormu : FluentDesignForm
         profilAyarlari1.Visible = false;
         profilAyarlari1.OturumuKapat += Kapat;
         kiralamaPaneli1.OturumuKapat += Kapat;
-        kiralamaPaneli1.GezisIzni += izin => accordionControl1.Enabled = izin;
+        kiralamaPaneli1.GezisIzni += izin => yanMenu.Enabled = izin;
         kiralamaPaneli1.Bagla(oturum, kiralama);
         asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.KullaniciAsync(oturum, kiralama,
             kiralamaPaneli1.SonArama, kiralamaPaneli1.Talep(), konu, ct), Kapat);
@@ -44,7 +45,7 @@ public partial class KullaniciFormu : FluentDesignForm
         Shown += async (_, _) => await Ac(false);
         araclarMenusu.Click += async (_, _) => await Ac(false);
         rezervasyonlarMenusu.Click += async (_, _) => await Ac(true);
-        accordionControlElement1.Click += async (_, _) =>
+        hesapMenusu.Click += async (_, _) =>
         {
             kiralamaPaneli1.Visible = false;
             asistanPaneli1.Visible = false;
