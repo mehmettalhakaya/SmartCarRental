@@ -31,6 +31,7 @@ partial class AnalizPaneli
         etiket1 = new LabelControl();
         deger1 = new LabelControl();
         kart2 = new PanelControl();
+        etiket2 = new LabelControl();
         deger2 = new LabelControl();
         kart3 = new PanelControl();
         deger3 = new LabelControl();
@@ -269,8 +270,26 @@ partial class AnalizPaneli
         kart2.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         kart2.Appearance.Options.UseBorderColor = true;
         kart2.Margin = new Padding(6, 0, 6, 0);
+        kart2.Controls.Add(etiket2);
         kart2.Controls.Add(deger2);
         // etiket2
+        etiket2.AutoSizeMode = LabelAutoSizeMode.None;
+        etiket2.Name = "etiket2";
+        etiket2.Location = new Point(3, 12);
+        etiket2.Size = new Size(203, 30);
+        etiket2.TabIndex = 13;
+        etiket2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        etiket2.Text = "Konu doğruluğu";
+        etiket2.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        etiket2.Appearance.Options.UseForeColor = true;
+        etiket2.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        etiket2.Appearance.Options.UseFont = true;
+        etiket2.Appearance.Options.UseTextOptions = true;
+        etiket2.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        etiket2.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        etiket2.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        etiket2.ImageOptions.Image = (Image)resources.GetObject("etiket2.ImageOptions.Image");
+        etiket2.ImageAlignToText = ImageAlignToText.LeftCenter;
         // deger2
         deger2.AutoSizeMode = LabelAutoSizeMode.None;
         deger2.Name = "deger2";
@@ -449,6 +468,7 @@ partial class AnalizPaneli
     private LabelControl etiket1;
     private LabelControl deger1;
     private PanelControl kart2;
+    private LabelControl etiket2;
     private LabelControl deger2;
     private PanelControl kart3;
     private LabelControl deger3;
