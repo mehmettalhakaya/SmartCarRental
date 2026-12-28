@@ -35,6 +35,8 @@ namespace Kiralama.Win {
             deger2 = new DevExpress.XtraEditors.LabelControl();
             etiket3 = new DevExpress.XtraEditors.LabelControl();
             deger3 = new DevExpress.XtraEditors.LabelControl();
+            tur = new DevExpress.XtraEditors.ComboBoxEdit();
+            ((System.ComponentModel.ISupportInitialize)tur.Properties).BeginInit();
             SuspendLayout();
             //
             //
@@ -180,6 +182,20 @@ namespace Kiralama.Win {
             deger3.Size = new Size(211, 38);
             deger3.TabIndex = 10;
             //
+            //
+            // tur
+            //
+            tur.Properties.AutoHeight = false;
+            tur.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            tur.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            tur.Properties.Items.AddRange(new object[] { "Giriş tokenı", "Çıkış tokenı", "Yanıt süresi (ms)", "Giriş tasarrufu (%)", "Konu doğruluğu (%)" });
+            tur.Properties.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            tur.Properties.Appearance.Options.UseFont = true;
+            tur.Location = new Point(28, 194);
+            tur.Name = "tur";
+            tur.Size = new Size(249, 32);
+            tur.TabIndex = 11;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -197,10 +213,13 @@ namespace Kiralama.Win {
             Controls.Add(deger2);
             Controls.Add(etiket3);
             Controls.Add(deger3);
+            Controls.Add(tur);
+            ((System.ComponentModel.ISupportInitialize)tur.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.ComboBoxEdit tur;
         private DevExpress.XtraEditors.LabelControl deger3;
         private DevExpress.XtraEditors.LabelControl etiket3;
         private DevExpress.XtraEditors.LabelControl deger2;
