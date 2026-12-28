@@ -29,6 +29,7 @@ partial class ProfilAyarlari
         kullaniciAdiAlani = new TextEdit();
         alanAdi1 = new LabelControl();
         epostaAlani = new TextEdit();
+        alanAdi2 = new LabelControl();
         mevcutSifreAlani = new TextEdit();
         sifreDegistir = new CheckEdit();
         yeniSifreAlani = new TextEdit();
@@ -78,6 +79,7 @@ partial class ProfilAyarlari
         dataLayoutControl1.Controls.Add(kullaniciAdiAlani);
         dataLayoutControl1.Controls.Add(alanAdi1);
         dataLayoutControl1.Controls.Add(epostaAlani);
+        dataLayoutControl1.Controls.Add(alanAdi2);
         dataLayoutControl1.Controls.Add(mevcutSifreAlani);
         dataLayoutControl1.Controls.Add(sifreDegistir);
         dataLayoutControl1.Controls.Add(yeniSifreAlani);
@@ -206,6 +208,19 @@ partial class ProfilAyarlari
         epostaAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
         epostaAlani.Properties.Padding = new Padding(10, 0, 10, 0);
         // alanAdi2
+        alanAdi2.AutoSizeMode = LabelAutoSizeMode.None;
+        alanAdi2.Name = "alanAdi2";
+        alanAdi2.Location = new Point(54, 247);
+        alanAdi2.Size = new Size(158, 42);
+        alanAdi2.TabIndex = 11;
+        alanAdi2.Text = "Mevcut şifre";
+        alanAdi2.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        alanAdi2.Appearance.Options.UseForeColor = true;
+        alanAdi2.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        alanAdi2.Appearance.Options.UseFont = true;
+        alanAdi2.Appearance.Options.UseTextOptions = true;
+        alanAdi2.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        alanAdi2.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // mevcutSifreAlani
         mevcutSifreAlani.Name = "mevcutSifreAlani";
         mevcutSifreAlani.Location = new Point(224, 247);
@@ -367,6 +382,7 @@ partial class ProfilAyarlari
     private TextEdit kullaniciAdiAlani;
     private LabelControl alanAdi1;
     private TextEdit epostaAlani;
+    private LabelControl alanAdi2;
     private TextEdit mevcutSifreAlani;
     private CheckEdit sifreDegistir;
     private TextEdit yeniSifreAlani;
