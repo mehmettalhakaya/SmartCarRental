@@ -35,6 +35,7 @@ partial class GirisFormu
         epostaEtiketi = new LabelControl();
         epostaAlani = new TextEdit();
         sifreSatiri = new XtraUserControl();
+        sifreEtiketi = new LabelControl();
         passwordTextEdit = new ButtonEdit();
         tekrarSatiri = new XtraUserControl();
         sifreTekrari = new TextEdit();
@@ -286,8 +287,22 @@ partial class GirisFormu
         sifreSatiri.Margin = new Padding(0);
         sifreSatiri.Appearance.BackColor = Color.White;
         sifreSatiri.Appearance.Options.UseBackColor = true;
+        sifreSatiri.Controls.Add(sifreEtiketi);
         sifreSatiri.Controls.Add(passwordTextEdit);
         // sifreEtiketi
+        sifreEtiketi.AutoSizeMode = LabelAutoSizeMode.None;
+        sifreEtiketi.Name = "sifreEtiketi";
+        sifreEtiketi.Location = new Point(1, 0);
+        sifreEtiketi.Size = new Size(412, 25);
+        sifreEtiketi.TabIndex = 17;
+        sifreEtiketi.Text = "Şifre";
+        sifreEtiketi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        sifreEtiketi.Appearance.Options.UseForeColor = true;
+        sifreEtiketi.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        sifreEtiketi.Appearance.Options.UseFont = true;
+        sifreEtiketi.Appearance.Options.UseTextOptions = true;
+        sifreEtiketi.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        sifreEtiketi.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // passwordTextEdit
         passwordTextEdit.Name = "passwordTextEdit";
         passwordTextEdit.Location = new Point(1, 29);
@@ -514,6 +529,7 @@ partial class GirisFormu
     private LabelControl epostaEtiketi;
     private TextEdit epostaAlani;
     private XtraUserControl sifreSatiri;
+    private LabelControl sifreEtiketi;
     private ButtonEdit passwordTextEdit;
     private XtraUserControl tekrarSatiri;
     private TextEdit sifreTekrari;
