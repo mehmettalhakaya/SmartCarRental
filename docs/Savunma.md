@@ -25,7 +25,7 @@ Rezervasyon.Toplam dışarıdan atanamaz. İptal durumunun yazıcısı sınıfa 
 <details>
 <summary>3. Kalıtım ile bileşim arasındaki farkı bu projede gösterebilir misin?</summary>
 
-KullaniciFormu bir FluentDesignForm türüdür. İçerdiği KiralamaPaneli ise formun parçasıdır. Formun yaşam döngüsü denetimi de yönetir.
+KullaniciFormu bir XtraForm türüdür. İçerdiği KiralamaPaneli ise formun parçasıdır. Formun yaşam döngüsü denetimi de yönetir.
 
 [KullaniciFormu.Designer.cs](../src/Kiralama.Win/KullaniciFormu.Designer.cs)
 
