@@ -31,6 +31,7 @@ namespace Kiralama.Win {
             deger0 = new DevExpress.XtraEditors.LabelControl();
             etiket1 = new DevExpress.XtraEditors.LabelControl();
             deger1 = new DevExpress.XtraEditors.LabelControl();
+            etiket2 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -124,6 +125,18 @@ namespace Kiralama.Win {
             deger1.Size = new Size(211, 38);
             deger1.TabIndex = 6;
             //
+            //
+            // etiket2
+            //
+            etiket2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            etiket2.Text = "Konu doğruluğu";
+            etiket2.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            etiket2.Appearance.Options.UseFont = true;
+            etiket2.Location = new Point(458, 111);
+            etiket2.Name = "etiket2";
+            etiket2.Size = new Size(205, 20);
+            etiket2.TabIndex = 7;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -137,10 +150,12 @@ namespace Kiralama.Win {
             Controls.Add(deger0);
             Controls.Add(etiket1);
             Controls.Add(deger1);
+            Controls.Add(etiket2);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl etiket2;
         private DevExpress.XtraEditors.LabelControl deger1;
         private DevExpress.XtraEditors.LabelControl etiket1;
         private DevExpress.XtraEditors.LabelControl deger0;
