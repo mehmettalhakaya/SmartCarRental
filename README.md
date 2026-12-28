@@ -31,7 +31,8 @@ Windows, Visual Studio 2026, .NET masaüstü geliştirme araçları, .NET 10 SDK
 1. `Kiralama.slnx` dosyasını Visual Studio'da açın.
 2. `Kiralama.Win` projesini başlangıç projesi seçin. F5 ile çalıştırın.
 3. Tasarım görünümü için `GirisFormu.cs`, `KullaniciFormu.cs` veya `YoneticiFormu.cs` seçiliyken Shift+F7 tuşlarına basın. Her formun tasarımcı ve kaynak dosyaları aynı düğüm altında gruplanır.
-4. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifre sıfırlamayı seçtiğinizde parola alanının devre dışı kaldığını doğrulayın.
+4. Asistan ve grafiklerin tasarımı için `AsistanPaneli.cs` veya `AnalizPaneli.cs` dosyasını seçip Shift+F7 tuşlarına basın.
+5. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifre sıfırlamayı seçtiğinizde parola alanının devre dışı kaldığını doğrulayın.
 
 Komut satırında proje kökünden şu komutları çalıştırabilirsiniz.
 
