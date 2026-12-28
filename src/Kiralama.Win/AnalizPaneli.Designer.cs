@@ -25,6 +25,7 @@ namespace Kiralama.Win {
         private void InitializeComponent()
         {
             baslik = new DevExpress.XtraEditors.LabelControl();
+            yenile = new DevExpress.XtraEditors.SimpleButton();
             SuspendLayout();
             //
             //
@@ -39,6 +40,20 @@ namespace Kiralama.Win {
             baslik.Size = new Size(540, 40);
             baslik.TabIndex = 0;
             //
+            //
+            // yenile
+            //
+            yenile.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
+            yenile.Appearance.Options.UseBackColor = true;
+            yenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            yenile.Text = "Deneyi tekrarla";
+            yenile.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            yenile.Appearance.Options.UseFont = true;
+            yenile.Location = new Point(690, 25);
+            yenile.Name = "yenile";
+            yenile.Size = new Size(180, 36);
+            yenile.TabIndex = 1;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -46,10 +61,12 @@ namespace Kiralama.Win {
             Name = "AnalizPaneli";
             Size = new Size(900, 590);
             Controls.Add(baslik);
+            Controls.Add(yenile);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.SimpleButton yenile;
         private DevExpress.XtraEditors.LabelControl baslik;
     }
 }
