@@ -21,6 +21,7 @@ partial class GirisFormu
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GirisFormu));
         bolmeler = new TableLayoutPanel();
         kapak = new Panel();
+        otomobil = new LabelControl();
         dataLayoutControl1 = new PanelControl();
         akisim = new FlowLayoutPanel();
         baslikSatiri = new XtraUserControl();
@@ -88,7 +89,17 @@ partial class GirisFormu
         kapak.Margin = new Padding(0);
         kapak.BackgroundImageLayout = ImageLayout.Stretch;
         kapak.BackgroundImage = (Image)resources.GetObject("kapak.BackgroundImage");
+        kapak.Controls.Add(otomobil);
         // otomobil
+        otomobil.AutoSizeMode = LabelAutoSizeMode.None;
+        otomobil.Name = "otomobil";
+        otomobil.Location = new Point(174, 34);
+        otomobil.Size = new Size(172, 56);
+        otomobil.TabIndex = 3;
+        otomobil.Anchor = AnchorStyles.Top;
+        otomobil.Text = "";
+        otomobil.ImageOptions.Alignment = ContentAlignment.MiddleCenter;
+        otomobil.ImageOptions.Image = (Image)resources.GetObject("otomobil.ImageOptions.Image");
         // uygulama
         // dataLayoutControl1
         dataLayoutControl1.Name = "dataLayoutControl1";
@@ -457,6 +468,7 @@ partial class GirisFormu
 
     private TableLayoutPanel bolmeler;
     private Panel kapak;
+    private LabelControl otomobil;
     private PanelControl dataLayoutControl1;
     private FlowLayoutPanel akisim;
     private XtraUserControl baslikSatiri;
