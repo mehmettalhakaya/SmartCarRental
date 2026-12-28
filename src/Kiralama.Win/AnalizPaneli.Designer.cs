@@ -26,6 +26,7 @@ namespace Kiralama.Win {
         {
             baslik = new DevExpress.XtraEditors.LabelControl();
             yenile = new DevExpress.XtraEditors.SimpleButton();
+            kaynak = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -54,6 +55,19 @@ namespace Kiralama.Win {
             yenile.Size = new Size(180, 36);
             yenile.TabIndex = 1;
             //
+            //
+            // kaynak
+            //
+            kaynak.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            kaynak.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            kaynak.Text = "Ölçüm hazırlanıyor…";
+            kaynak.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            kaynak.Appearance.Options.UseFont = true;
+            kaynak.Location = new Point(30, 65);
+            kaynak.Name = "kaynak";
+            kaynak.Size = new Size(842, 24);
+            kaynak.TabIndex = 2;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -62,10 +76,12 @@ namespace Kiralama.Win {
             Size = new Size(900, 590);
             Controls.Add(baslik);
             Controls.Add(yenile);
+            Controls.Add(kaynak);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl kaynak;
         private DevExpress.XtraEditors.SimpleButton yenile;
         private DevExpress.XtraEditors.LabelControl baslik;
     }
