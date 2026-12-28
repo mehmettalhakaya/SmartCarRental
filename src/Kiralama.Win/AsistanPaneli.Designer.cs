@@ -27,6 +27,7 @@ namespace Kiralama.Win {
             soru = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)soru.Properties).BeginInit();
             baslik = new DevExpress.XtraEditors.LabelControl();
+            ipucu = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -56,6 +57,19 @@ namespace Kiralama.Win {
             baslik.Size = new Size(840, 40);
             baslik.TabIndex = 1;
             //
+            //
+            // ipucu
+            //
+            ipucu.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            ipucu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            ipucu.Text = "Müsaitlik, fiyat, ek hizmet, iptal, hasar, geçmiş veya şifre hakkında bir soru sorun.";
+            ipucu.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            ipucu.Appearance.Options.UseFont = true;
+            ipucu.Location = new Point(30, 61);
+            ipucu.Name = "ipucu";
+            ipucu.Size = new Size(840, 32);
+            ipucu.TabIndex = 2;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -65,10 +79,12 @@ namespace Kiralama.Win {
             Controls.Add(soru);
             ((System.ComponentModel.ISupportInitialize)soru.Properties).EndInit();
             Controls.Add(baslik);
+            Controls.Add(ipucu);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl ipucu;
         private DevExpress.XtraEditors.LabelControl baslik;
         private DevExpress.XtraEditors.TextEdit soru;
     }
