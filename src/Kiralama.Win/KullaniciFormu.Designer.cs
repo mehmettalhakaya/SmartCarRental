@@ -142,6 +142,7 @@ namespace Kiralama.Win {
             FluentDesignFormControl = fluentDesignFormControl1;
             Margin = new Padding(2);
             Name = "KullaniciFormu";
+            StartPosition = FormStartPosition.CenterScreen;
             NavigationControl = accordionControl1;
             Text = "Akıllı Araç Kiralama · Kullanıcı";
             fluentDesignFormContainer1.ResumeLayout(false);
