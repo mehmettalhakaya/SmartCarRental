@@ -1,8 +1,8 @@
-# 3. gün • Yönetici paneli
+# Yönetici paneli
 
 Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki menüde beş liste, kiralama asistanı, token analizi ve hesap ayarları bulunur. Yönetim düğmesine tıklayarak menüyü daraltıp genişletebilirsiniz. Sağ üstteki arama alanı açık listedeki kayıtları süzer. Aramayı temizlemek için metni silin. Görsellerdeki kayıtlar yerel test verileridir. Uygulama ilk çalıştırmada veritabanına örnek veri yazmaz.
 
-![Örnek araç listesi](gorseller/araclar.png)
+![Örnek araç listesi](gorseller/yonetim.png)
 
 ## Araç işlemleri
 
