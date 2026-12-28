@@ -16,6 +16,7 @@ public partial class KiralamaPaneli : XtraUserControl
     private bool mesgul;
     internal event Action<string>? OturumuKapat;
     internal event Action<bool>? GezisIzni;
+    internal event Action? RezervasyonOlusturuldu;
     private CancellationToken Iptal => kapanis.Token;
     private Kiralamam? Secili => gridView.GetFocusedRow() as Kiralamam;
 
@@ -187,6 +188,7 @@ public partial class KiralamaPaneli : XtraUserControl
             var id = await servis.KiralaAsync(oturum, talep, Iptal);
             Iptal.ThrowIfCancellationRequested();
             gecmis = true;
+            RezervasyonOlusturuldu?.Invoke();
             await Yukle();
             gridView.FocusedRowHandle = gridView.LocateByValue(nameof(Kiralamam.Id), id);
         });

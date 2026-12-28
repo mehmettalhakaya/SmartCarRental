@@ -8,7 +8,8 @@ public partial class KullaniciFormu : XtraForm
     public KullaniciFormu()
     {
         InitializeComponent();
-        PanelGezintisi.Bagla(yanMenu, menuDugmesi, araclarMenusu, ustCubuk);
+        var sec = PanelGezintisi.Bagla(yanMenu, menuDugmesi, araclarMenusu, ustCubuk);
+        kiralamaPaneli1.RezervasyonOlusturuldu += () => sec(rezervasyonlarMenusu);
     }
 
     internal KullaniciFormu(Oturum oturum, IProfilServisi servis, IKiralamaServisi kiralama,

@@ -4,7 +4,7 @@ namespace Kiralama.Win;
 
 internal static class PanelGezintisi
 {
-    internal static void Bagla(PanelControl menu, SimpleButton daralt, SimpleButton ilk, PencereBasligi baslik)
+    internal static Action<SimpleButton> Bagla(PanelControl menu, SimpleButton daralt, SimpleButton ilk, PencereBasligi baslik)
     {
         var ogeler = menu.Controls.OfType<SimpleButton>().ToArray();
         var genislik = menu.Width;
@@ -38,5 +38,6 @@ internal static class PanelGezintisi
             }
         };
         Sec(ilk);
+        return Sec;
     }
 }
