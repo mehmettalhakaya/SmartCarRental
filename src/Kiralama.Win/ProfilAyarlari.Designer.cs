@@ -22,6 +22,7 @@ partial class ProfilAyarlari
         baslik = new LabelControl();
         dataLayoutControl1 = new PanelControl();
         profilSeridi = new PanelControl();
+        avatar = new LabelControl();
         headerTextLabel = new LabelControl();
         yonlendirme = new LabelControl();
         kullaniciAdiAlani = new TextEdit();
@@ -88,9 +89,18 @@ partial class ProfilAyarlari
         profilSeridi.BorderStyle = BorderStyles.NoBorder;
         profilSeridi.Appearance.BackColor = Color.FromArgb(236, 243, 255);
         profilSeridi.Appearance.Options.UseBackColor = true;
+        profilSeridi.Controls.Add(avatar);
         profilSeridi.Controls.Add(headerTextLabel);
         profilSeridi.Controls.Add(yonlendirme);
         // avatar
+        avatar.AutoSizeMode = LabelAutoSizeMode.None;
+        avatar.Name = "avatar";
+        avatar.Location = new Point(53, 20);
+        avatar.Size = new Size(60, 60);
+        avatar.TabIndex = 4;
+        avatar.Text = "";
+        avatar.ImageOptions.Alignment = ContentAlignment.MiddleCenter;
+        avatar.ImageOptions.Image = (Image)resources.GetObject("avatar.ImageOptions.Image");
         // headerTextLabel
         headerTextLabel.AutoSizeMode = LabelAutoSizeMode.None;
         headerTextLabel.Name = "headerTextLabel";
@@ -320,6 +330,7 @@ partial class ProfilAyarlari
     private LabelControl baslik;
     private PanelControl dataLayoutControl1;
     private PanelControl profilSeridi;
+    private LabelControl avatar;
     private LabelControl headerTextLabel;
     private LabelControl yonlendirme;
     private TextEdit kullaniciAdiAlani;
