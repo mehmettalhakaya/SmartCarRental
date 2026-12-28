@@ -22,6 +22,7 @@ public partial class AnalizPaneli : XtraUserControl
     {
         Disposed += (_, _) => islem?.Cancel();
         VisibleChanged += (_, _) => { if (!Visible) islem?.Cancel(); };
+        pdfKaydet.Click += (_, _) => Kaydet();
         yenile.Click += async (_, _) => await Tekrarla();
         tur.SelectedIndexChanged += (_, _) => Ciz();
         tur.SelectedIndex = 0;
