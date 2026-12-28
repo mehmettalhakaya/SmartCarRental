@@ -20,7 +20,7 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 | Paneller | Ortak profil, yönetici listeleri, kullanıcı ana sayfası, rezervasyonlar, hasar, iki panelde asistan ve yönetici analiz merkezi. | Sunum provası. |
 | Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yönetici ve müşteri API modülleri. | Teslim provası. |
 | İş kuralları | Tarih denetimi, eşzamanlı rezervasyon engeli, fiyat doğrulama, iptal ve hasar kaydı. | Son senaryo kontrolü. |
-| Yapay zekâ | Türkçe TF-IDF sınıflandırıcısı, bağlam seçimi ve yerel token ölçümü. | Panellere entegrasyon, bağımsız doğruluk testi ve yanıt üretimi. |
+| Yapay zekâ | 69 örnekle öğrenen TF-IDF, yerel Qwen, 32 soruda 27 doğru sınıflandırma ve beş grafik. | Demo provası. |
 
 ## Çalıştırma
 
