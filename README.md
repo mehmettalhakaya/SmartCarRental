@@ -4,7 +4,9 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
-## 5. gün sürümü
+## 6. gün sürümü
+
+[Windows kurulumu](docs/Kurulum.md) · [25 teknik soru](docs/Savunma.md) · [İndirip tarayıcıda açılabilen prova kartları](docs/Prova.html)
 
 [Proje raporu](docs/Rapor.md) ve [canlı sunum akışı](docs/Sunum.md) teslim ve prova için hazırdır. Raporda kişisel alanlar boş bırakılmıştır.
 
