@@ -57,4 +57,3 @@ rezervasyonlar ||--o{ rezervasyon_hizmetleri
 ek_hizmetler ||--o{ rezervasyon_hizmetleri
 kazalar ||--o{ hasar_fotograflari
 @enduml
-
