@@ -1,48 +1,66 @@
-# Akıllı Araç Kiralama ve Token Optimizasyon Sistemi
+<div align="center">
 
-C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama projesi. Hedef, aynı site hesabıyla kiralama işlemlerini yürütmek ve Türkçe soruları yanıtlarken dil modeline taşınan metni azaltmak.
+# SmartCarRental
 
-**[Windows x64 için indir](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe)** · [Sürüm notları](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest)
+**Akıllı Araç Kiralama ve Token Optimizasyon Sistemi**
 
-Kurulum dosyasını bir kez çalıştırın. Sonraki açılışlarda Başlat menüsünden **SmartCarRental** uygulamasını seçin ve mtkaya.me hesabınızla giriş yapın.
+[**Windows x64 · Setup indir**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe)　·　[**Kurulumsuz ZIP indir**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip)　·　[**Proje raporu**](docs/SmartCarRental-Rapor.pdf)
 
-[Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
+</div>
 
-[Giriş](docs/Giris.png) · [Kiralama](docs/gorseller/arama.png) · [Araç yönetimi](docs/gorseller/yonetim.png) · [Hesap ayarları](docs/YoneticiProfili.png) · [Token analizi](docs/gorseller/analiz0.png)
+SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmetler dahil ne kadar ödeyeceğinizi gösterir. Kiralama asistanına **“En ucuz araç hangisi?”** diye sorduğunuzda son aramanızdaki gerçek fiyatları karşılaştırır. Yönetici panelinde filoyu düzenleyebilir ve asistanın token tüketimini ölçebilirsiniz.
 
-## 6. gün sürümü
+![Araç seçimi, çocuk koltuğu ekleme, hızlı fiyat yanıtı, yönetici araması ve token grafikleri](docs/gorseller/kullanim.gif)
 
-[Windows kurulumu](docs/Kurulum.md) · [25 teknik soru](docs/Savunma.md) · [İndirip tarayıcıda açılabilen prova kartları](docs/Prova.html)
+*18 saniyelik demo, örnek hesap ve araçlarla çalışan uygulamadan kaydedildi.*
 
-[Proje raporu](docs/Rapor.md) ve [canlı sunum akışı](docs/Sunum.md) teslim ve prova için hazırdır. Raporda kişisel alanlar boş bırakılmıştır.
+## İndir ve çalıştır
 
-[Kiralama asistanı ve token analizi](docs/Model.md) iki paneldeki asistanı, yönetici grafiklerini ve deneyin nasıl tekrarlanacağını anlatır.
+| Windows x64 | Nasıl açılır? |
+| --- | --- |
+| [**Kurulum yardımcısı**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) | `SmartCarRental-Setup.exe` dosyasını çalıştırın. Ardından Başlat menüsünden **SmartCarRental** uygulamasını açın. |
+| [**Taşınabilir ZIP**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip) | Arşivin tamamını bir klasöre çıkarın. Klasördeki **`Kiralama.Win.exe`** dosyasını açın ve DLL dosyalarını yerinde bırakın. |
 
-[Kullanıcı paneli ve kiralama rehberi](docs/Kiralama.md) tarih seçimi, ek hizmet, ücret, iptal ve fotoğraflı hasar işlemlerini gösterir.
+Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest) **Source code** arşivleri geliştiriciler içindir. Kurulum dosyası imzasızdır. SHA-256 değerleri sürüm notlarında yer alır.
 
-[Yönetici paneli ve araç işlemleri](docs/Yonetim.md) mtkaya.me üzerindeki kiralama API’sine bağlanır.
+[mtkaya.me](https://mtkaya.me) hesabınızla giriş yapın veya **Kayıt ol** ile müşteri hesabı açın. Hesap ve kiralama işlemleri internet gerektirir. Yönetici paneli yetkili hesaplarda otomatik açılır.
 
-[Giriş, kayıt, şifre kurtarma ve profil ayarları](docs/Hesaplar.md) mtkaya.me hesabını kullanır. Kayıt ve profil değişiklikleri ortak hesapta gerçekleşir. Gerçek e-posta gönderilebildiği için yalnızca kendi bilgilerinizle deneyin.
+## Uygulamadan görüntüler
 
-| Alan | Hazır | Doğrulama |
-| --- | --- | --- |
-| Hesap | Ortak giriş ve kayıt, şifre kurtarma isteği, iki rolde profil düzenleme ve çıkış. | [Hesap akışları](docs/Hesaplar.md) ve yerel testler. |
-| Paneller | Ortak profil, yönetici listeleri, kullanıcı ana sayfası, rezervasyonlar, hasar, iki panelde asistan ve yönetici analiz merkezi. | [İki panelin örnek verilerle provası](docs/Sunum.md). |
-| Veri | MySQL 8 üzerinde yedi tablo ve altı yabancı anahtar. Yönetici ve müşteri API modülleri. | [ER diyagramı](docs/diyagramlar/er.png). |
-| İş kuralları | Tarih denetimi, eşzamanlı rezervasyon engeli, fiyat doğrulama, iptal ve hasar kaydı. | [Çakışma ve iptal denemeleri](docs/Kiralama.md). |
-| Yapay zekâ | 69 örnekle öğrenen TF-IDF, yerel Qwen, 32 soruda 27 doğru sınıflandırma ve beş grafik. | Gerçek Qwen deneyi ve [PDF çıktısı](docs/gorseller/pdf.png). |
+| [Ortak hesapla giriş](docs/Hesaplar.md) | [Araç ve ek hizmet seçimi](docs/Kiralama.md) |
+| :---: | :---: |
+| [![Giriş formu](docs/Giris.png)](docs/Giris.png) | [![Tarih seçimi ve toplam fiyat](docs/gorseller/arama.png)](docs/gorseller/arama.png) |
+| **[Filo yönetimi](docs/Yonetim.md)** | **[Token analizi](docs/Model.md)** |
+| [![Araç tablosu ve işlem düğmeleri](docs/gorseller/yonetim.png)](docs/gorseller/yonetim.png) | [![Token karşılaştırma grafiği](docs/gorseller/analiz0.png)](docs/gorseller/analiz0.png) |
 
-## Çalıştırma
+- **Müşteri** tarih aralığına göre araç bulur, hizmetleri seçer, rezervasyon yapar ve geçmişini inceler. Uygun kayıtlarda iptal veya [fotoğraflı hasar bildirimi](docs/gorseller/hasar.png) yapabilir.
+- **Yönetici** araç ekler, arar ve düzenler. Rezervasyon geçmişi bulunmayan aracı silebilir. Müşterileri, hizmetleri, rezervasyonları ve kazaları ayrı listelerde görür.
+- **Her iki rol** [profil ayarlarını](docs/YoneticiProfili.png) değiştirebilir ve [kiralama asistanını](docs/gorseller/asistan.png) kullanabilir.
 
-Windows, Visual Studio 2026, .NET masaüstü geliştirme araçları, .NET 10 SDK ve DevExpress WinForms 26.1.5 kullanıldı. Kurulu DevExpress NuGet kaynağının erişilebilir olduğunu ve lisans veya deneme süresini kontrol edin. Lisans dosyaları ve yerel ayarlar repoya eklenmez.
+## Asistan ne kadar token kullanıyor?
 
-1. `Kiralama.slnx` dosyasını Visual Studio'da açın.
-2. `Kiralama.Win` projesini başlangıç projesi seçin. F5 ile çalıştırın.
-3. Tasarım görünümü için `GirisFormu.cs`, `KullaniciFormu.cs` veya `YoneticiFormu.cs` seçiliyken Shift+F7 tuşlarına basın. Her formun tasarımcı ve kaynak dosyaları aynı düğüm altında gruplanır.
-4. Asistan ve grafiklerin tasarımı için `AsistanPaneli.cs` veya `AnalizPaneli.cs` dosyasını seçip Shift+F7 tuşlarına basın.
-5. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifremi unuttum bağlantısıyla yalnızca kimlik alanının kaldığını doğrulayın. Üst çubuk `PencereBasligi.cs`, yönetim listesi `YonetimListesi.cs`, müşteri işlemleri `KiralamaPaneli.cs` içindedir.
+**Hızlı yanıt** 69 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısıyla yedi konudan birini seçer. Dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
 
-Komut satırında proje kökünden şu komutları çalıştırabilirsiniz.
+Aynı yedi soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştırıldı.
+
+| Ölçüm | Tüm rehber | Seçilen bölüm |
+| --- | ---: | ---: |
+| Giriş tokenı | 2.941 | 838 |
+| Çıkış tokenı | 289 | 318 |
+| **Toplam token** | **3.230** | **1.156** |
+| Ortalama süre | 1.522 ms | 1.528 ms |
+
+Giriş tüketimi **%71,51**, toplam tüketim **%64,21** azaldı. Ortalama yanıt süresi kısalmadı. Ayrı bir testte 32 sorunun 27’si doğru konuya yönlendirildi veya konu dışı olarak tanındı.
+
+Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pull qwen3.5:4b` komutunu kullanın. Kayıtlı sonuçları görüntülemek ve PDF almak için model indirmeniz gerekmez.
+
+[Deney yöntemi](docs/Model.md) · [Ölçüm verileri](src/Kiralama.Ai/deney.json) · [Uygulamanın PDF çıktısı](docs/Token-Analizi.pdf)
+
+## Kaynak koddan çalıştırma
+
+1. Windows’ta Visual Studio 2026, **.NET masaüstü geliştirme** iş yükü ve .NET 10 SDK’yı kurun. DevExpress WinForms **26.1.5** paketlerine erişimi ve lisansınızı kontrol edin.
+2. Depoyu klonlayıp `Kiralama.slnx` çözümünü açın. Başlangıç projesini **Kiralama.Win** seçin ve **F5** tuşuna basın.
+3. Tasarım için bir form veya panelin `.cs` dosyasını seçip **Shift+F7** tuşlarına basın. Paket üretimi için [kurulum rehberini](docs/Kurulum.md) izleyin.
 
 ```powershell
 dotnet restore Kiralama.slnx
@@ -51,14 +69,20 @@ dotnet test Kiralama.slnx -c Release --no-build
 dotnet run --project src/Kiralama.Win -c Release --no-build
 ```
 
-Hızlı yanıt Ollama gerektirmez. Qwen ile açıklama veya yeni deney için Ollama'yı açın ve `ollama pull qwen3.5:4b` çalıştırın. Yedi soruluk karşılaştırmada giriş tokenları 2.941'den 838'e, toplam tüketim 3.230'dan 1.156'ya düştü. Ayrıntılar ve sınırlamalar [deney belgesinde](docs/Model.md) bulunuyor.
+| Katman | Sorumluluk |
+| --- | --- |
+| [Kiralama.Win](src/Kiralama.Win) | C# WinForms, DevExpress XtraForm, GridControl ve ChartControl |
+| [Kiralama.Core](src/Kiralama.Core) | Tarih aralığı, ücret hesaplama, doğrulama ve servis arayüzleri |
+| [Kiralama.Data](src/Kiralama.Data) | mtkaya.me için HTTPS istemcisi ve oturum yönetimi |
+| [Kiralama.Ai](src/Kiralama.Ai) | TF-IDF, rehber seçimi, Ollama ve token karşılaştırması |
+| [Site modülleri](site) ve [SQL](database) | Node.js, Express ve MySQL 8 üzerinde kiralama işlemleri |
 
-## Mimari
+Masaüstü istemcisi mevcut siteye bağlanır. Depodaki sunucu modülleri mtkaya.me uygulamasına eklenmek üzere hazırlanmıştır. Yerel site testleri Node.js 24 ile `node --test site/*.test.cjs` komutuyla çalışır.
 
-- `Kiralama.Core` tarih aralığı, rezervasyon, hesap sözleşmesi ve girdi doğrulama kurallarını kapsar.
-- `Kiralama.Data` ortak sitenin HTTPS hesap ve yönetim istemcisini içerir. Oturum belirteci yalnızca bellekte tutulur.
-- `Kiralama.Ai` eğitim ve bilgi metinlerini yerel olarak okur. Sınıf merkezlerini eğitim örneklerinden hesaplar.
-- `Kiralama.Win` üç DevExpress formundan oluşur. Üçü de `XtraForm` sınıfından türetilir. Ortak başlık, profil, kiralama, asistan ve analiz görünümleri `XtraUserControl` kullanır.
-- `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir. Site modülünün testleri için Node.js 24 ile `node --test site/*.test.cjs` çalıştırın.
+## Proje dosyaları
 
-Bu projede kod geliştirme, deney düzeni, testler ve belgeleme için OpenAI Codex desteği kullanıldı. Uygulamada eğitilen konu modeli ve ölçüm için kullanılan hazır Qwen modeli ayrı bileşenlerdir.
+[PDF raporu](docs/SmartCarRental-Rapor.pdf) · [Word raporu](docs/SmartCarRental-Rapor.docx) · [Dönem planı](docs/Plan.md) · [UML ve ER diyagramları](docs/diyagramlar) · [Veritabanı](docs/Veritabani.md) · [Canlı demo](docs/Sunum.md) · [25 teknik soru](docs/Savunma.md) · [Prova kartları](docs/Prova.html)
+
+**Mehmet Talha Kaya** · Fırat Üniversitesi, Yazılım Mühendisliği · YMH219
+
+Kod, görsel, test ve belgeleme çalışmalarında yapay zekâ desteği kullanıldı. Ayrıntılar [raporun 18. sayfasında](docs/SmartCarRental-Rapor.pdf#page=18) yer alır.
