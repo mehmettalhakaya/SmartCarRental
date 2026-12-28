@@ -37,6 +37,7 @@ namespace Kiralama.Win {
             deger3 = new DevExpress.XtraEditors.LabelControl();
             tur = new DevExpress.XtraEditors.ComboBoxEdit();
             ((System.ComponentModel.ISupportInitialize)tur.Properties).BeginInit();
+            detay = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -196,6 +197,18 @@ namespace Kiralama.Win {
             tur.Size = new Size(249, 32);
             tur.TabIndex = 11;
             //
+            //
+            // detay
+            //
+            detay.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            detay.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            detay.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            detay.Appearance.Options.UseFont = true;
+            detay.Location = new Point(295, 192);
+            detay.Name = "detay";
+            detay.Size = new Size(580, 35);
+            detay.TabIndex = 12;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -215,10 +228,12 @@ namespace Kiralama.Win {
             Controls.Add(deger3);
             Controls.Add(tur);
             ((System.ComponentModel.ISupportInitialize)tur.Properties).EndInit();
+            Controls.Add(detay);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl detay;
         private DevExpress.XtraEditors.ComboBoxEdit tur;
         private DevExpress.XtraEditors.LabelControl deger3;
         private DevExpress.XtraEditors.LabelControl etiket3;
