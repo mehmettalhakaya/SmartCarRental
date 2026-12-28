@@ -34,6 +34,7 @@ partial class AnalizPaneli
         etiket2 = new LabelControl();
         deger2 = new LabelControl();
         kart3 = new PanelControl();
+        etiket3 = new LabelControl();
         deger3 = new LabelControl();
         tur = new ComboBoxEdit();
         detay = new LabelControl();
@@ -320,8 +321,26 @@ partial class AnalizPaneli
         kart3.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         kart3.Appearance.Options.UseBorderColor = true;
         kart3.Margin = new Padding(6, 0, 6, 0);
+        kart3.Controls.Add(etiket3);
         kart3.Controls.Add(deger3);
         // etiket3
+        etiket3.AutoSizeMode = LabelAutoSizeMode.None;
+        etiket3.Name = "etiket3";
+        etiket3.Location = new Point(3, 12);
+        etiket3.Size = new Size(203, 30);
+        etiket3.TabIndex = 16;
+        etiket3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        etiket3.Text = "Ortalama yanıt";
+        etiket3.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        etiket3.Appearance.Options.UseForeColor = true;
+        etiket3.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        etiket3.Appearance.Options.UseFont = true;
+        etiket3.Appearance.Options.UseTextOptions = true;
+        etiket3.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        etiket3.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        etiket3.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        etiket3.ImageOptions.Image = (Image)resources.GetObject("etiket3.ImageOptions.Image");
+        etiket3.ImageAlignToText = ImageAlignToText.LeftCenter;
         // deger3
         deger3.AutoSizeMode = LabelAutoSizeMode.None;
         deger3.Name = "deger3";
@@ -471,6 +490,7 @@ partial class AnalizPaneli
     private LabelControl etiket2;
     private LabelControl deger2;
     private PanelControl kart3;
+    private LabelControl etiket3;
     private LabelControl deger3;
     private ComboBoxEdit tur;
     private LabelControl detay;
