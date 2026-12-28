@@ -19,6 +19,7 @@ partial class ProfilAyarlari
     {
         components = new System.ComponentModel.Container();
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProfilAyarlari));
+        baslik = new LabelControl();
         dataLayoutControl1 = new PanelControl();
         profilSeridi = new PanelControl();
         headerTextLabel = new LabelControl();
@@ -42,6 +43,20 @@ partial class ProfilAyarlari
         dataLayoutControl1.SuspendLayout();
         profilSeridi.SuspendLayout();
         // baslik
+        baslik.AutoSizeMode = LabelAutoSizeMode.None;
+        baslik.Name = "baslik";
+        baslik.Location = new Point(28, 10);
+        baslik.Size = new Size(635, 51);
+        baslik.TabIndex = 1;
+        baslik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        baslik.Text = "Hesap ayarları";
+        baslik.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        baslik.Appearance.Options.UseForeColor = true;
+        baslik.Appearance.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+        baslik.Appearance.Options.UseFont = true;
+        baslik.Appearance.Options.UseTextOptions = true;
+        baslik.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        baslik.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // dataLayoutControl1
         dataLayoutControl1.Name = "dataLayoutControl1";
         dataLayoutControl1.Location = new Point(28, 76);
@@ -287,6 +302,7 @@ partial class ProfilAyarlari
         Name = "ProfilAyarlari";
         Appearance.BackColor = Color.FromArgb(243, 247, 253);
         Appearance.Options.UseBackColor = true;
+        Controls.Add(baslik);
         Controls.Add(dataLayoutControl1);
         ((System.ComponentModel.ISupportInitialize)yeniSifreAlani.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)sifreDegistir.Properties).EndInit();
@@ -301,6 +317,7 @@ partial class ProfilAyarlari
     }
     #endregion
 
+    private LabelControl baslik;
     private PanelControl dataLayoutControl1;
     private PanelControl profilSeridi;
     private LabelControl headerTextLabel;
