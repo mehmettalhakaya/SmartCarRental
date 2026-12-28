@@ -108,7 +108,8 @@ public partial class KiralamaPaneli : XtraUserControl
         }
     }
 
-    private KiralamaTalebi? Talep()
+    internal KiralamaAraligi? SonArama => arama;
+    internal KiralamaTalebi? Talep()
     {
         if (gecmis || arama == null || gridView.GetFocusedRow() is not AracSatiri arac) return null;
         var secim = checkedComboBoxEdit1.Properties.Items.Cast<DevExpress.XtraEditors.Controls.CheckedListBoxItem>()
