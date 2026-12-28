@@ -29,6 +29,17 @@ public sealed class KiralamaTestleri
         Assert.StartsWith("GET ", site.Yol);
     }
 
+    [Fact]
+    public async Task AsistanYetkiDisiVeyaGereksizSorguYapmaz()
+    {
+        var site = new Ornek("");
+        using var http = new HttpClient(site);
+        var servis = new SiteHesapServisi(http);
+        await Assert.ThrowsAsync<HesapHatasi>(() => KiralamaOzeti.YoneticiAsync(Kisi, servis, "kayit", default));
+        Assert.Empty(await KiralamaOzeti.KullaniciAsync(Kisi, servis, Aralik, null, "sifre", default));
+        Assert.Null(site.Yol);
+    }
+
     private sealed class Ornek(string icerik, HttpStatusCode kod = HttpStatusCode.OK) : HttpMessageHandler
     {
         public string? Yol { get; private set; }
