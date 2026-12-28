@@ -46,17 +46,17 @@ public partial class YoneticiFormu : XtraForm
             analizPaneli1.Visible = true;
         };
 
-        Task AraclariAc() => Ac(araclarMenusu.Text, token => yonetim.AraclarAsync(oturum, token));
+        Task AraclariAc() => Ac(araclarMenusu.AccessibleName!, token => yonetim.AraclarAsync(oturum, token));
         Shown += async (_, _) => await AraclariAc();
         araclarMenusu.Click += async (_, _) => await AraclariAc();
         musterilerMenusu.Click += async (_, _) =>
-            await Ac(musterilerMenusu.Text, token => yonetim.MusterilerAsync(oturum, token));
+            await Ac(musterilerMenusu.AccessibleName!, token => yonetim.MusterilerAsync(oturum, token));
         hizmetlerMenusu.Click += async (_, _) =>
-            await Ac(hizmetlerMenusu.Text, token => yonetim.HizmetlerAsync(oturum, token));
+            await Ac(hizmetlerMenusu.AccessibleName!, token => yonetim.HizmetlerAsync(oturum, token));
         rezervasyonlarMenusu.Click += async (_, _) =>
-            await Ac(rezervasyonlarMenusu.Text, token => yonetim.RezervasyonlarAsync(oturum, token));
+            await Ac(rezervasyonlarMenusu.AccessibleName!, token => yonetim.RezervasyonlarAsync(oturum, token));
         kazalarMenusu.Click += async (_, _) =>
-            await Ac(kazalarMenusu.Text, token => yonetim.KazalarAsync(oturum, token));
+            await Ac(kazalarMenusu.AccessibleName!, token => yonetim.KazalarAsync(oturum, token));
     }
 
     private Task Ac<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
