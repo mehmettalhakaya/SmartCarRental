@@ -169,6 +169,7 @@ partial class KiralamaPaneli
         dateEdit1.Size = new Size(195, 42);
         dateEdit1.TabIndex = 7;
         dateEdit1.Properties.AutoHeight = false;
+        dateEdit1.Properties.Padding = new Padding(8, 0, 4, 0);
         dateEdit1.Properties.BorderStyle = BorderStyles.Simple;
         dateEdit1.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
         dateEdit1.Properties.Appearance.Options.UseBackColor = true;
@@ -190,6 +191,7 @@ partial class KiralamaPaneli
         dateEdit2.Size = new Size(172, 42);
         dateEdit2.TabIndex = 8;
         dateEdit2.Properties.AutoHeight = false;
+        dateEdit2.Properties.Padding = new Padding(8, 0, 4, 0);
         dateEdit2.Properties.BorderStyle = BorderStyles.Simple;
         dateEdit2.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
         dateEdit2.Properties.Appearance.Options.UseBackColor = true;
@@ -212,6 +214,7 @@ partial class KiralamaPaneli
         checkedComboBoxEdit1.TabIndex = 9;
         checkedComboBoxEdit1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         checkedComboBoxEdit1.Properties.AutoHeight = false;
+        checkedComboBoxEdit1.Properties.Padding = new Padding(8, 0, 4, 0);
         checkedComboBoxEdit1.Properties.BorderStyle = BorderStyles.Simple;
         checkedComboBoxEdit1.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
         checkedComboBoxEdit1.Properties.Appearance.Options.UseBackColor = true;
