@@ -1,5 +1,4 @@
 using DevExpress.XtraEditors;
-using DevExpress.XtraLayout.Utils;
 using Kiralama.Core;
 
 namespace Kiralama.Win;
@@ -8,6 +7,7 @@ public partial class GirisFormu : XtraForm
 {
     private readonly CancellationTokenSource kapanis = new();
     private bool kayit;
+    private bool sifirla;
     private readonly GirisViewModel model;
 
     public GirisFormu()
@@ -16,34 +16,54 @@ public partial class GirisFormu : XtraForm
         model = mvvmContext.IsDesignMode ? new GirisViewModel() : mvvmContext.GetViewModel<GirisViewModel>();
         if (mvvmContext.IsDesignMode) return;
         AcceptButton = sbLogin;
-        closeButton.Click += (_, _) => Close();
+        passwordTextEdit.ButtonClick += (_, _) =>
+        {
+            bool gizli = !passwordTextEdit.Properties.UseSystemPasswordChar;
+            passwordTextEdit.Properties.UseSystemPasswordChar = gizli;
+            passwordTextEdit.Properties.Buttons[0].ToolTip = gizli ? "Şifreyi göster" : "Şifreyi gizle";
+        };
+        akisim.SizeChanged += (_, _) => Ortala();
+        dataLayoutControl1.Resize += (_, _) => Ortala();
         FormClosed += (_, _) => kapanis.Cancel();
         sbLogin.Click += Gonder;
         kayitGecis.Click += (_, _) =>
         {
-            kayit = !kayit;
-            sifremiUnuttum.Checked = false;
+            kayit = !kayit && !sifirla;
+            sifirla = false;
             userNameTextEdit.Text = "";
             epostaAlani.Text = "";
             DurumuUygula();
             userNameTextEdit.Focus();
         };
-        sifremiUnuttum.CheckedChanged += (_, _) => DurumuUygula();
+        sifremiUnuttum.Click += (_, _) =>
+        {
+            sifirla = true;
+            DurumuUygula();
+            userNameTextEdit.Focus();
+        };
         DurumuUygula();
+    }
+
+    private void Ortala()
+    {
+        akisim.Left = (dataLayoutControl1.ClientSize.Width - akisim.Width) / 2;
+        akisim.Top = (dataLayoutControl1.ClientSize.Height - akisim.Height) / 2;
     }
 
     private void DurumuUygula()
     {
-        bool sifirla = !kayit && sifremiUnuttum.Checked;
         passwordTextEdit.Text = sifreTekrari.Text = "";
-        passwordTextEdit.Enabled = !sifirla;
+        passwordTextEdit.Properties.UseSystemPasswordChar = true;
+        passwordTextEdit.Properties.Buttons[0].ToolTip = "Şifreyi göster";
         durum.Text = "";
-        epostaSatiri.Visibility = tekrarSatiri.Visibility =
-            kayit ? LayoutVisibility.Always : LayoutVisibility.Never;
-        sifirlamaSatiri.Visibility = kayit ? LayoutVisibility.Never : LayoutVisibility.Always;
+        epostaSatiri.Visible = tekrarSatiri.Visible = kayit;
+        sifreSatiri.Visible = !sifirla;
+        sifirlamaSatiri.Visible = !kayit && !sifirla;
+        baslik.Text = kayit ? "Kayıt ol" : sifirla ? "Şifremi unuttum" : "Giriş yap";
+        ustCubuk.Goster(baslik.Text);
         lciUserNameTextEdit.Text = kayit ? "Kullanıcı adı" : "Kullanıcı adı veya e-posta";
         sbLogin.Text = kayit ? "Kayıt ol" : sifirla ? "Bağlantı al" : "Giriş yap";
-        kayitGecis.Text = kayit ? "Geri dön" : "Kayıt ol";
+        kayitGecis.Text = kayit || sifirla ? "Girişe dön" : "Kayıt ol";
         yonlendirme.Text = kayit ? "mtkaya.me hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
             : sifirla ? "Şifre yenileme bağlantısını kayıtlı e-postanıza gönderin."
             : "mtkaya.me hesabınızla giriş yapın";
@@ -57,11 +77,12 @@ public partial class GirisFormu : XtraForm
         try
         {
             string kimlik = userNameTextEdit.Text;
-            if (!kayit && sifremiUnuttum.Checked)
+            if (!kayit && sifirla)
             {
                 await model.Hesaplar.SifirlaAsync(kimlik, kapanis.Token);
                 if (IsDisposed) return;
-                sifremiUnuttum.Checked = false;
+                sifirla = false;
+                DurumuUygula();
                 yonlendirme.Text = "Hesap kayıtlıysa bağlantı gönderildi. E-postanızı kontrol edin.";
                 return;
             }
