@@ -33,6 +33,8 @@ namespace Kiralama.Win {
             durdur = new DevExpress.XtraEditors.SimpleButton();
             uyari = new DevExpress.XtraEditors.LabelControl();
             konu = new DevExpress.XtraEditors.LabelControl();
+            cevap = new DevExpress.XtraEditors.MemoEdit();
+            ((System.ComponentModel.ISupportInitialize)cevap.Properties).BeginInit();
             SuspendLayout();
             //
             //
@@ -139,6 +141,19 @@ namespace Kiralama.Win {
             konu.Size = new Size(844, 28);
             konu.TabIndex = 7;
             //
+            //
+            // cevap
+            //
+            cevap.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            cevap.Properties.ReadOnly = true;
+            cevap.Properties.ScrollBars = ScrollBars.Vertical;
+            cevap.Properties.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+            cevap.Properties.Appearance.Options.UseFont = true;
+            cevap.Location = new Point(28, 272);
+            cevap.Name = "cevap";
+            cevap.Size = new Size(844, 235);
+            cevap.TabIndex = 8;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -154,10 +169,13 @@ namespace Kiralama.Win {
             Controls.Add(durdur);
             Controls.Add(uyari);
             Controls.Add(konu);
+            Controls.Add(cevap);
+            ((System.ComponentModel.ISupportInitialize)cevap.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.MemoEdit cevap;
         private DevExpress.XtraEditors.LabelControl konu;
         private DevExpress.XtraEditors.LabelControl uyari;
         private DevExpress.XtraEditors.SimpleButton durdur;
