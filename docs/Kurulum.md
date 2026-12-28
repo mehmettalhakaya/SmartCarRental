@@ -1,31 +1,37 @@
-# SmartCarRental kurulumu
+# Windows x64 üzerinde çalıştırma
 
-## Uygulamayı çalıştırma
+İki paket de uygulamayı ve .NET 10 çalışma zamanını içerir. Yalnızca birini indirin. Hesap ve kiralama işlemleri için internet bağlantısı gerekir.
 
-1. [SmartCarRental-Setup.exe](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) dosyasını indirip Windows x64 üzerinde bir kez çalıştırın. Paket kullanıcı hesabına kurulur. Ek .NET kurulumu gerekmez. Kurulum dosyası dijital olarak imzalanmamıştır.
-2. **Sonraki** ile ilerleyip klasörü kontrol edin. Varsayılan yol `%LOCALAPPDATA%\Programs\SmartCarRental`. Yaklaşık 350 MB boş alan gerekir.
-3. **Kur** ve **Bitti** adımlarını izleyin. Uygulamaya Başlat menüsünden de erişebilirsiniz. mtkaya.me hesabıyla giriş ve güncel veriler internet gerektirir.
-4. Yerel Qwen açıklaması ve yeni deney için Ollama çalışmalı ve `qwen3.5:4b` bilgisayarda kurulu olmalıdır. Gerekirse `ollama pull qwen3.5:4b` ile modeli indirin. Kurulum paketi bu modeli içermez.
-5. **Ayarlar → Uygulamalar → Yüklü uygulamalar → SmartCarRental** yolundan kaldırabilirsiniz.
+## Kurulumsuz ZIP
 
-## Hangi dosya açılır?
+1. [SmartCarRental-Windows-x64.zip](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip) dosyasını indirin. GitHub’ın eklediği **Source code** arşivlerinde çalıştırılabilir uygulama bulunmaz.
+2. ZIP’e sağ tıklayıp **Tümünü ayıkla** seçeneğini kullanın. Yazma izniniz olan boş bir klasör seçin.
+3. Çıkardığınız klasörde **Kiralama.Win.exe** dosyasını açın. DLL dosyalarını ve alt klasörleri birlikte tutun.
+4. Güncellemek için uygulamayı kapatıp yeni sürümü ayrı bir klasöre çıkarın. Kaldırmak için taşınabilir klasörü silebilirsiniz.
 
-Kurulumdan sonra Başlat menüsünde **SmartCarRental** arayın. Varsayılan konuma kurduysanız Win+R ile `%LOCALAPPDATA%\Programs\SmartCarRental\Kiralama.Win.exe` yolunu da çalıştırabilirsiniz.
+## Kurulum yardımcısı
 
-Kod üzerinde çalışırken Visual Studio ile `Kiralama.slnx` dosyasını açın. Çözüm Gezgini içinde `Kiralama.Win` projesine sağ tıklayıp başlangıç projesi olarak ayarlayın ve F5 tuşuna basın. `Olcum` projesi komut satırı deneyleri içindir.
+1. [SmartCarRental-Setup.exe](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) dosyasını çalıştırın. Paket imzasızdır. Dosyanın SHA-256 değerini [sürüm sayfasındaki](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest) değerle karşılaştırabilirsiniz.
+2. **Sonraki** ile ilerleyin. Varsayılan dizin `%LOCALAPPDATA%\Programs\SmartCarRental` olup yaklaşık 350 MB boş alan gerekir.
+3. **Kur** ve **Bitti** adımlarından sonra Başlat menüsünde **SmartCarRental** arayın.
+4. Kaldırmak için Windows **Ayarlar → Uygulamalar → Yüklü uygulamalar** ekranını kullanın.
 
-## Kaynak kodundan üretim
+| Başlangıç | Tamamlama |
+| --- | --- |
+| ![Kurulum ekranı](gorseller/screen6.png) | ![Kurulumun son adımı](gorseller/screen20.png) |
 
-Visual Studio 2026, .NET 10 SDK, DevExpress WinForms 26.1.5, PowerShell 7 ve Türkçe dil dosyasıyla Inno Setup 6.7.3 kullanıldı. Derleyici yolunu kurulu ISCC.exe konumuna göre uyarlayın. Proje kökünden çalıştırın.
+## İlk kullanım
+
+[mtkaya.me](https://mtkaya.me) hesabınızla giriş yapın veya **Kayıt ol** seçeneğini kullanın. Yeni hesap müşteri olarak açılır. Yönetici paneline yalnızca sunucuda yönetici yetkisi bulunan hesaplar erişir.
+
+Hızlı yanıt için ek model gerekmez. **Qwen ile açıkla** ve **Deneyi tekrarla** için Ollama’yı çalıştırın ve `ollama pull qwen3.5:4b` komutuyla modeli indirin. Yönetici **Token analizi → PDF kaydet** ile yeni model çağrısı yapmadan [örnek PDF](Token-Analizi.pdf) üretebilir.
+
+## Kaynak kodundan paket oluşturma
+
+Visual Studio 2026, .NET 10 SDK, DevExpress WinForms 26.1.5, PowerShell 7 ve Türkçe dil dosyasını içeren Inno Setup 6.7.3 kullanıldı. Depo kökünde kurulu derleyicinin yolunu verin.
 
 ```powershell
 pwsh -File ./setup/Paketle.ps1 -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 ```
 
-Betik her derleme için yeni bir yayın klasörü açar. Sonuç `artifacts/SmartCarRental-Setup.exe` altındadır. Çalışma zamanı ve uygulama dosyaları pakette yer alır. Depoda kaynaklar ve kurulum betikleri tutulur.
-
-## Son kontrol
-
-Geçici klasöre kurulan 610 dosyanın SHA-256 değerleri yayın klasöründeki karşılıklarıyla eşleşti. Kurulumdan sonra uygulama işlemi başladı ve kaldırma işlemi tamamlandı. Bu test geliştirme bilgisayarında yapıldı. Başka bir bilgisayarın ağ, sürücü ve güvenlik ayarları farklı olabilir.
-
-Yönetici panelinde **Token analizi → PDF kaydet** düğmesi son tamamlanan deneyi kaydeder. İşlem yeni model çağrısı yapmaz. [Örnek PDF görünümü](gorseller/pdf.png) kişisel kayıt içermez.
+Betik her derlemede ayrı bir yayın klasörü açar. Aynı klasörden `artifacts/SmartCarRental-Setup.exe` ve `artifacts/SmartCarRental-Windows-x64.zip` üretir, iki dosyanın SHA-256 değerini gösterir.
