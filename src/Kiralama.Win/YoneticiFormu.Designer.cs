@@ -27,6 +27,7 @@ namespace Kiralama.Win {
             components = new System.ComponentModel.Container();
             fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
             asistanPaneli1 = new AsistanPaneli();
+            analizPaneli1 = new AnalizPaneli();
             profilAyarlari1 = new ProfilAyarlari();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
@@ -49,6 +50,7 @@ namespace Kiralama.Win {
             //
             fluentDesignFormContainer1.Controls.Add(yonetimListesi1);
             fluentDesignFormContainer1.Controls.Add(asistanPaneli1);
+            fluentDesignFormContainer1.Controls.Add(analizPaneli1);
             fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
             fluentDesignFormContainer1.Location = new Point(173, 31);
@@ -65,6 +67,15 @@ namespace Kiralama.Win {
             asistanPaneli1.Size = new Size(920, 600);
             asistanPaneli1.TabIndex = 3;
             asistanPaneli1.Visible = false;
+            //
+            // analizPaneli1
+            //
+            analizPaneli1.Dock = DockStyle.Fill;
+            analizPaneli1.Location = new Point(0, 0);
+            analizPaneli1.Name = "analizPaneli1";
+            analizPaneli1.Size = new Size(920, 600);
+            analizPaneli1.TabIndex = 4;
+            analizPaneli1.Visible = false;
             //
             // profilAyarlari1
             //
@@ -187,6 +198,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
         private AsistanPaneli asistanPaneli1;
+        private AnalizPaneli analizPaneli1;
         private ProfilAyarlari profilAyarlari1;
         private YonetimListesi yonetimListesi1;
     }
