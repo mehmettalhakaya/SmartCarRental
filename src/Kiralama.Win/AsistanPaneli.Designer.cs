@@ -35,6 +35,7 @@ namespace Kiralama.Win {
             konu = new DevExpress.XtraEditors.LabelControl();
             cevap = new DevExpress.XtraEditors.MemoEdit();
             ((System.ComponentModel.ISupportInitialize)cevap.Properties).BeginInit();
+            sayac = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -154,6 +155,19 @@ namespace Kiralama.Win {
             cevap.Size = new Size(844, 235);
             cevap.TabIndex = 8;
             //
+            //
+            // sayac
+            //
+            sayac.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            sayac.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            sayac.Text = "Hızlı yanıt, dil modeli çağırmaz.";
+            sayac.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            sayac.Appearance.Options.UseFont = true;
+            sayac.Location = new Point(28, 515);
+            sayac.Name = "sayac";
+            sayac.Size = new Size(844, 28);
+            sayac.TabIndex = 9;
+            //
             // AsistanPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -171,10 +185,12 @@ namespace Kiralama.Win {
             Controls.Add(konu);
             Controls.Add(cevap);
             ((System.ComponentModel.ISupportInitialize)cevap.Properties).EndInit();
+            Controls.Add(sayac);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl sayac;
         private DevExpress.XtraEditors.MemoEdit cevap;
         private DevExpress.XtraEditors.LabelControl konu;
         private DevExpress.XtraEditors.LabelControl uyari;
