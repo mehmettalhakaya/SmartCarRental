@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+start
+:Tarihleri seç;
+if (İade alıştan sonra mı?) then (evet)
+ :Müsait araçları listele;
+ :Araç ve ek hizmet seç;
+ :Toplamı göster ve onay al;
+ :Sunucuda aracı kilitle ve fiyatı doğrula;
+ if (Çakışma veya fiyat farkı var mı?) then (evet)
+  :İşlemi geri al ve yeniden ara;
+ else (hayır)
+  :Rezervasyonu ve hizmetleri kaydet;
+ endif
+else (hayır)
+ :Tarih uyarısını göster;
+endif
+stop
+@enduml
+
