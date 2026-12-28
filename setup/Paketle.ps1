@@ -14,3 +14,11 @@ if (!(Test-Path "$publish\Kiralama.Win.exe") -or !(Test-Path "$publish\coreclr.d
 & $compiler "/DPublishDir=$publish" (Join-Path $PSScriptRoot 'SmartCarRental.iss')
 if ($LASTEXITCODE) { throw 'Kurulum paketi hazırlanamadı.' }
 Get-FileHash (Join-Path $root 'artifacts\SmartCarRental-Setup.exe') -Algorithm SHA256
+
+# Kurulum paketine eklenen dizinin tamamını, .NET çalışma zamanı dahil arşivle.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$portable = Join-Path $root 'artifacts\SmartCarRental-Windows-x64.zip'
+$tempZip = $publish + '.zip'
+[System.IO.Compression.ZipFile]::CreateFromDirectory($publish, $tempZip)
+Move-Item -LiteralPath $tempZip -Destination $portable -Force
+Get-FileHash -LiteralPath $portable -Algorithm SHA256
