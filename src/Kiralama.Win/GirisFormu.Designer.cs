@@ -38,6 +38,7 @@ partial class GirisFormu
         sifreEtiketi = new LabelControl();
         passwordTextEdit = new ButtonEdit();
         tekrarSatiri = new XtraUserControl();
+        tekrarEtiketi = new LabelControl();
         sifreTekrari = new TextEdit();
         sifirlamaSatiri = new XtraUserControl();
         sifremiUnuttum = new SimpleButton();
@@ -336,8 +337,22 @@ partial class GirisFormu
         tekrarSatiri.Appearance.BackColor = Color.White;
         tekrarSatiri.Appearance.Options.UseBackColor = true;
         tekrarSatiri.Visible = false;
+        tekrarSatiri.Controls.Add(tekrarEtiketi);
         tekrarSatiri.Controls.Add(sifreTekrari);
         // tekrarEtiketi
+        tekrarEtiketi.AutoSizeMode = LabelAutoSizeMode.None;
+        tekrarEtiketi.Name = "tekrarEtiketi";
+        tekrarEtiketi.Location = new Point(1, 0);
+        tekrarEtiketi.Size = new Size(412, 25);
+        tekrarEtiketi.TabIndex = 20;
+        tekrarEtiketi.Text = "Şifre tekrarı";
+        tekrarEtiketi.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        tekrarEtiketi.Appearance.Options.UseForeColor = true;
+        tekrarEtiketi.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
+        tekrarEtiketi.Appearance.Options.UseFont = true;
+        tekrarEtiketi.Appearance.Options.UseTextOptions = true;
+        tekrarEtiketi.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        tekrarEtiketi.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // sifreTekrari
         sifreTekrari.Name = "sifreTekrari";
         sifreTekrari.Location = new Point(1, 29);
@@ -532,6 +547,7 @@ partial class GirisFormu
     private LabelControl sifreEtiketi;
     private ButtonEdit passwordTextEdit;
     private XtraUserControl tekrarSatiri;
+    private LabelControl tekrarEtiketi;
     private TextEdit sifreTekrari;
     private XtraUserControl sifirlamaSatiri;
     private SimpleButton sifremiUnuttum;
