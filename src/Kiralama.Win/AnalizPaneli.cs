@@ -103,6 +103,7 @@ public partial class AnalizPaneli : XtraUserControl
         using var cts = new CancellationTokenSource();
         islem = cts;
         yenile.Text = "Durdur";
+        pdfKaydet.Enabled = false;
         durum.Text = "Yerel model hazırlanıyor. Karşılaştırma birkaç dakika sürebilir.";
         var ilerleme = new Progress<int>(n =>
         {
