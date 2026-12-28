@@ -33,6 +33,7 @@ namespace Kiralama.Win {
             deger1 = new DevExpress.XtraEditors.LabelControl();
             etiket2 = new DevExpress.XtraEditors.LabelControl();
             deger2 = new DevExpress.XtraEditors.LabelControl();
+            etiket3 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -152,6 +153,18 @@ namespace Kiralama.Win {
             deger2.Size = new Size(211, 38);
             deger2.TabIndex = 8;
             //
+            //
+            // etiket3
+            //
+            etiket3.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            etiket3.Text = "Ortalama yanıt";
+            etiket3.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            etiket3.Appearance.Options.UseFont = true;
+            etiket3.Location = new Point(672, 111);
+            etiket3.Name = "etiket3";
+            etiket3.Size = new Size(205, 20);
+            etiket3.TabIndex = 9;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -167,10 +180,12 @@ namespace Kiralama.Win {
             Controls.Add(deger1);
             Controls.Add(etiket2);
             Controls.Add(deger2);
+            Controls.Add(etiket3);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl etiket3;
         private DevExpress.XtraEditors.LabelControl deger2;
         private DevExpress.XtraEditors.LabelControl etiket2;
         private DevExpress.XtraEditors.LabelControl deger1;
