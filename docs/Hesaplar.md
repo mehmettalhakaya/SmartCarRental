@@ -1,4 +1,4 @@
-# Ortak hesaplar · 2. gün
+# Ortak hesaplar
 
 ## Ekranlar
 
