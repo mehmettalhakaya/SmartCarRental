@@ -6,6 +6,8 @@ C# ve DevExpress WinForms ile geliştirilen bireysel nesne tabanlı programlama 
 
 ## 5. gün sürümü
 
+[Proje raporu](docs/Rapor.md) ve [canlı sunum akışı](docs/Sunum.md) teslim ve prova için hazırdır. Raporda kişisel alanlar boş bırakılmıştır.
+
 [Kiralama asistanı ve token analizi](docs/Model.md) iki paneldeki asistanı, yönetici grafiklerini ve deneyin nasıl tekrarlanacağını anlatır.
 
 [Kullanıcı paneli ve kiralama rehberi](docs/Kiralama.md) tarih seçimi, ek hizmet, ücret, iptal ve fotoğraflı hasar işlemlerini gösterir.
