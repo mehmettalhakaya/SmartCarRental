@@ -1,5 +1,7 @@
 # Canlı sunum ve demo akışı
 
+[25 teknik soruyu](Savunma.md) açın. Prova sırasında bir kişi soruyu okusun, diğeri dosyada ilgili kodu göstererek yanıtlasın. Tek başınıza çalışıyorsanız örnek yanıtı kapalı tutun.
+
 Yaklaşık beş dakika ayırın. Sunumdan önce uygulamayı açın, kendi deneme hesaplarınızı kullanın ve Ollama'da qwen3.5:4b modelinin hazır olduğunu kontrol edin. Ekranda parola veya oturum belirteci göstermeyin. Gerçek veriyi etkileyecek işlemleri yalnızca ayrılmış deneme kayıtlarında yapın.
 
 ## 1. İlk 45 saniye için giriş ve amaç
