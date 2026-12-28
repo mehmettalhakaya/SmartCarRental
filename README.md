@@ -40,7 +40,7 @@ dotnet test Kiralama.slnx -c Release --no-build
 dotnet run --project src/Kiralama.Win -c Release --no-build
 ```
 
-Hızlı yanıt Ollama gerektirmez. Qwen ile açıklama veya yeni deney için Ollama'yı açın ve `ollama pull qwen3.5:4b` çalıştırın. Yedi soruluk karşılaştırmada giriş tokenları 2.941 den 838 e, toplam tüketim 3.230 dan 1.156 ya düştü. Ayrıntılar ve sınırlamalar [deney belgesinde](docs/Model.md) bulunuyor.
+Hızlı yanıt Ollama gerektirmez. Qwen ile açıklama veya yeni deney için Ollama'yı açın ve `ollama pull qwen3.5:4b` çalıştırın. Yedi soruluk karşılaştırmada giriş tokenları 2.941'den 838'e, toplam tüketim 3.230'dan 1.156'ya düştü. Ayrıntılar ve sınırlamalar [deney belgesinde](docs/Model.md) bulunuyor.
 
 ## Mimari
 
