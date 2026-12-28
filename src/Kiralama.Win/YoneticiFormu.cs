@@ -31,6 +31,13 @@ public partial class YoneticiFormu : FluentDesignForm
         yonetimListesi1.Kaydet += (arac, iptal) => yonetim.KaydetAsync(oturum, arac, iptal);
         yonetimListesi1.Sil += (id, iptal) => yonetim.SilAsync(oturum, id, iptal);
 
+        asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.YoneticiAsync(oturum, yonetim, konu, ct), Kapat);
+        asistanMenusu.Click += (_, _) =>
+        {
+            yonetimListesi1.Visible = profilAyarlari1.Visible = analizPaneli1.Visible = false;
+            asistanPaneli1.Visible = true;
+        };
+
         Task AraclariAc() => Ac(araclarMenusu.Text, token => yonetim.AraclarAsync(oturum, token));
         Shown += async (_, _) => await AraclariAc();
         araclarMenusu.Click += async (_, _) => await AraclariAc();
