@@ -41,6 +41,29 @@ public partial class AnalizPaneli : XtraUserControl
         Ciz();
     }
 
+    private void Kaydet()
+    {
+        using var secim = new SaveFileDialog
+        {
+            Filter = "PDF belgesi (*.pdf)|*.pdf",
+            FileName = $"Token-Analizi-{deney.Tarih:yyyyMMdd-HHmm}.pdf",
+            DefaultExt = "pdf", AddExtension = true, OverwritePrompt = true
+        };
+        if (secim.ShowDialog(this) != DialogResult.OK) return;
+        try
+        {
+            using var pdf = new MemoryStream();
+            AnalizRaporu.Yaz(pdf, deney, asistan.Sina());
+            File.WriteAllBytes(secim.FileName, pdf.ToArray());
+            durum.Text = $"PDF kaydedildi. {Path.GetFileName(secim.FileName)}";
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException
+            or System.Runtime.InteropServices.ExternalException or ArgumentException)
+        {
+            durum.Text = "PDF kaydedilemedi. Dosya açıksa kapatın veya başka bir klasör seçin.";
+        }
+    }
+
     private void Ciz()
     {
         int mod = tur.SelectedIndex;
