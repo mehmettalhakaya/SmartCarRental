@@ -32,6 +32,7 @@ partial class ProfilAyarlari
         alanAdi2 = new LabelControl();
         mevcutSifreAlani = new TextEdit();
         sifreDegistir = new CheckEdit();
+        alanAdi3 = new LabelControl();
         yeniSifreAlani = new TextEdit();
         durum = new LabelControl();
         cikisDugmesi = new SimpleButton();
@@ -82,6 +83,7 @@ partial class ProfilAyarlari
         dataLayoutControl1.Controls.Add(alanAdi2);
         dataLayoutControl1.Controls.Add(mevcutSifreAlani);
         dataLayoutControl1.Controls.Add(sifreDegistir);
+        dataLayoutControl1.Controls.Add(alanAdi3);
         dataLayoutControl1.Controls.Add(yeniSifreAlani);
         dataLayoutControl1.Controls.Add(durum);
         dataLayoutControl1.Controls.Add(cikisDugmesi);
@@ -255,6 +257,19 @@ partial class ProfilAyarlari
         sifreDegistir.Properties.Appearance.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular);
         sifreDegistir.Properties.Appearance.Options.UseFont = true;
         // alanAdi3
+        alanAdi3.AutoSizeMode = LabelAutoSizeMode.None;
+        alanAdi3.Name = "alanAdi3";
+        alanAdi3.Location = new Point(54, 362);
+        alanAdi3.Size = new Size(158, 42);
+        alanAdi3.TabIndex = 14;
+        alanAdi3.Text = "Yeni şifre";
+        alanAdi3.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        alanAdi3.Appearance.Options.UseForeColor = true;
+        alanAdi3.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        alanAdi3.Appearance.Options.UseFont = true;
+        alanAdi3.Appearance.Options.UseTextOptions = true;
+        alanAdi3.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        alanAdi3.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // yeniSifreAlani
         yeniSifreAlani.Name = "yeniSifreAlani";
         yeniSifreAlani.Location = new Point(224, 362);
@@ -385,6 +400,7 @@ partial class ProfilAyarlari
     private LabelControl alanAdi2;
     private TextEdit mevcutSifreAlani;
     private CheckEdit sifreDegistir;
+    private LabelControl alanAdi3;
     private TextEdit yeniSifreAlani;
     private LabelControl durum;
     private SimpleButton cikisDugmesi;
