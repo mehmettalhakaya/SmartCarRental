@@ -23,6 +23,7 @@ partial class AsistanPaneli
         ipucu = new LabelControl();
         soruKarti = new PanelControl();
         soru = new TextEdit();
+        uyari = new LabelControl();
         durdur = new SimpleButton();
         acikla = new SimpleButton();
         sor = new SimpleButton();
@@ -84,6 +85,7 @@ partial class AsistanPaneli
         soruKarti.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         soruKarti.Appearance.Options.UseBorderColor = true;
         soruKarti.Controls.Add(soru);
+        soruKarti.Controls.Add(uyari);
         soruKarti.Controls.Add(durdur);
         soruKarti.Controls.Add(acikla);
         soruKarti.Controls.Add(sor);
@@ -113,6 +115,20 @@ partial class AsistanPaneli
         soru.Properties.NullValuePrompt = "Örneğin, en ucuz araç hangisi?";
         soru.AccessibleName = "Sorunuz";
         // uyari
+        uyari.AutoSizeMode = LabelAutoSizeMode.None;
+        uyari.Name = "uyari";
+        uyari.Location = new Point(21, 81);
+        uyari.Size = new Size(342, 44);
+        uyari.TabIndex = 5;
+        uyari.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        uyari.Text = "Sorunuza şifre veya kişisel bilgi yazmayın.";
+        uyari.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        uyari.Appearance.Options.UseForeColor = true;
+        uyari.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+        uyari.Appearance.Options.UseFont = true;
+        uyari.Appearance.Options.UseTextOptions = true;
+        uyari.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        uyari.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // durdur
         durdur.Name = "durdur";
         durdur.Location = new Point(369, 83);
@@ -303,6 +319,7 @@ partial class AsistanPaneli
     private LabelControl ipucu;
     private PanelControl soruKarti;
     private TextEdit soru;
+    private LabelControl uyari;
     private SimpleButton durdur;
     private SimpleButton acikla;
     private SimpleButton sor;
