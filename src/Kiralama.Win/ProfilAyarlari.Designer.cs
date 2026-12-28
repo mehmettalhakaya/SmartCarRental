@@ -25,6 +25,7 @@ partial class ProfilAyarlari
         avatar = new LabelControl();
         headerTextLabel = new LabelControl();
         yonlendirme = new LabelControl();
+        alanAdi0 = new LabelControl();
         kullaniciAdiAlani = new TextEdit();
         epostaAlani = new TextEdit();
         mevcutSifreAlani = new TextEdit();
@@ -72,6 +73,7 @@ partial class ProfilAyarlari
         dataLayoutControl1.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         dataLayoutControl1.Appearance.Options.UseBorderColor = true;
         dataLayoutControl1.Controls.Add(profilSeridi);
+        dataLayoutControl1.Controls.Add(alanAdi0);
         dataLayoutControl1.Controls.Add(kullaniciAdiAlani);
         dataLayoutControl1.Controls.Add(epostaAlani);
         dataLayoutControl1.Controls.Add(mevcutSifreAlani);
@@ -132,6 +134,19 @@ partial class ProfilAyarlari
         yonlendirme.Appearance.TextOptions.VAlignment = VertAlignment.Center;
         yonlendirme.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // alanAdi0
+        alanAdi0.AutoSizeMode = LabelAutoSizeMode.None;
+        alanAdi0.Name = "alanAdi0";
+        alanAdi0.Location = new Point(54, 125);
+        alanAdi0.Size = new Size(158, 42);
+        alanAdi0.TabIndex = 7;
+        alanAdi0.Text = "Kullanıcı adı";
+        alanAdi0.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        alanAdi0.Appearance.Options.UseForeColor = true;
+        alanAdi0.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        alanAdi0.Appearance.Options.UseFont = true;
+        alanAdi0.Appearance.Options.UseTextOptions = true;
+        alanAdi0.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        alanAdi0.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // kullaniciAdiAlani
         kullaniciAdiAlani.Name = "kullaniciAdiAlani";
         kullaniciAdiAlani.Location = new Point(224, 125);
@@ -333,6 +348,7 @@ partial class ProfilAyarlari
     private LabelControl avatar;
     private LabelControl headerTextLabel;
     private LabelControl yonlendirme;
+    private LabelControl alanAdi0;
     private TextEdit kullaniciAdiAlani;
     private TextEdit epostaAlani;
     private TextEdit mevcutSifreAlani;
