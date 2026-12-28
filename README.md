@@ -8,6 +8,8 @@ Kurulum dosyasını bir kez çalıştırın. Sonraki açılışlarda Başlat men
 
 [Altı günlük plan](docs/Plan.md) · [Veritabanı ve ER şeması](docs/Veritabani.md) · [Model ve deney](docs/Model.md)
 
+[Giriş](docs/Giris.png) · [Kiralama](docs/gorseller/arama.png) · [Araç yönetimi](docs/gorseller/yonetim.png) · [Hesap ayarları](docs/YoneticiProfili.png) · [Token analizi](docs/gorseller/analiz0.png)
+
 ## 6. gün sürümü
 
 [Windows kurulumu](docs/Kurulum.md) · [25 teknik soru](docs/Savunma.md) · [İndirip tarayıcıda açılabilen prova kartları](docs/Prova.html)
@@ -38,7 +40,7 @@ Windows, Visual Studio 2026, .NET masaüstü geliştirme araçları, .NET 10 SDK
 2. `Kiralama.Win` projesini başlangıç projesi seçin. F5 ile çalıştırın.
 3. Tasarım görünümü için `GirisFormu.cs`, `KullaniciFormu.cs` veya `YoneticiFormu.cs` seçiliyken Shift+F7 tuşlarına basın. Her formun tasarımcı ve kaynak dosyaları aynı düğüm altında gruplanır.
 4. Asistan ve grafiklerin tasarımı için `AsistanPaneli.cs` veya `AnalizPaneli.cs` dosyasını seçip Shift+F7 tuşlarına basın.
-5. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifre sıfırlamayı seçtiğinizde parola alanının devre dışı kaldığını doğrulayın.
+5. Profil tasarımı için `ProfilAyarlari.cs` dosyasını açın. İlk ekranı çevrimdışı kontrol etmek için alanları boş bırakıp giriş yapmayı deneyin. Şifremi unuttum bağlantısıyla yalnızca kimlik alanının kaldığını doğrulayın. Üst çubuk `PencereBasligi.cs`, yönetim listesi `YonetimListesi.cs`, müşteri işlemleri `KiralamaPaneli.cs` içindedir.
 
 Komut satırında proje kökünden şu komutları çalıştırabilirsiniz.
 
@@ -56,7 +58,7 @@ Hızlı yanıt Ollama gerektirmez. Qwen ile açıklama veya yeni deney için Oll
 - `Kiralama.Core` tarih aralığı, rezervasyon, hesap sözleşmesi ve girdi doğrulama kurallarını kapsar.
 - `Kiralama.Data` ortak sitenin HTTPS hesap ve yönetim istemcisini içerir. Oturum belirteci yalnızca bellekte tutulur.
 - `Kiralama.Ai` eğitim ve bilgi metinlerini yerel olarak okur. Sınıf merkezlerini eğitim örneklerinden hesaplar.
-- `Kiralama.Win` üç DevExpress formundan oluşur. Formlar DevExpress WinForms Form, Fluent Design Form ve LoginView tasarımcı şablonlarına dayanır.
+- `Kiralama.Win` üç DevExpress formundan oluşur. Üçü de `XtraForm` sınıfından türetilir. Ortak başlık, profil, kiralama, asistan ve analiz görünümleri `XtraUserControl` kullanır.
 - `tests/Kiralama.Tests` ağ veya gerçek kullanıcı gerektirmeyen testleri içerir. `tests/sql` ayrı bir veritabanı denemesidir. Site modülünün testleri için Node.js 24 ile `node --test site/*.test.cjs` çalıştırın.
 
 Bu projede kod geliştirme, deney düzeni, testler ve belgeleme için OpenAI Codex desteği kullanıldı. Uygulamada eğitilen konu modeli ve ölçüm için kullanılan hazır Qwen modeli ayrı bileşenlerdir.
