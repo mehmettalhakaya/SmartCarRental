@@ -19,12 +19,12 @@ public partial class YonetimListesi : XtraUserControl
     {
         InitializeComponent();
         Disposed += (_, _) => iptal.Cancel();
-        bbiNew.ItemClick += (_, _) => Duzenle(new AracSatiri());
-        bbiEdit.ItemClick += (_, _) =>
+        ekle.Click += (_, _) => Duzenle(new AracSatiri());
+        duzenle.Click += (_, _) =>
         {
             if (gridView.GetFocusedRow() is AracSatiri arac) Duzenle(arac);
         };
-        bbiDelete.ItemClick += async (_, _) =>
+        sil.Click += async (_, _) =>
         {
             if (mesgul || Sil == null || gridView.GetFocusedRow() is not AracSatiri arac) return;
             if (XtraMessageBox.Show(this, $"{arac.Plaka} plakalı araç silinsin mi?", "Araç sil",
@@ -36,38 +36,49 @@ public partial class YonetimListesi : XtraUserControl
                 if (!IsDisposed) await YenileAsync();
             });
         };
-        bbiRefresh.ItemClick += async (_, _) =>
+        yenileDugmesi.Click += async (_, _) =>
         {
             if (taslak != null) OkumayaDon();
             await CalistirAsync(YenileAsync);
         };
-        bbiKaydet.ItemClick += async (_, _) => await KaydetAsync();
+        kaydet.Click += async (_, _) => await KaydetAsync();
+        aramaAlani.EditValueChanged += (_, _) =>
+        {
+            if (mesgul || taslak != null) return;
+            gridView.ApplyFindFilter(aramaAlani.Text.Trim());
+            durum.Text = $"{gridView.DataRowCount} kayıt";
+            Komutlar();
+        };
         gridView.FocusedRowChanged += (_, _) => Komutlar();
     }
 
     private void Komutlar()
     {
-        bbiNew.Enabled = araclar && !mesgul && taslak == null;
-        bbiEdit.Enabled = bbiDelete.Enabled = bbiNew.Enabled && gridView.GetFocusedRow() is AracSatiri;
-        bbiRefresh.Enabled = !mesgul;
-        bbiKaydet.Enabled = !mesgul && taslak != null;
-        bbiRefresh.Caption = taslak == null ? "Yenile" : "Vazgeç";
+        aramaAlani.Enabled = !mesgul && taslak == null;
+        ekle.Enabled = araclar && !mesgul && taslak == null;
+        duzenle.Enabled = sil.Enabled = ekle.Enabled && gridView.GetFocusedRow() is AracSatiri;
+        yenileDugmesi.Enabled = !mesgul;
+        kaydet.Enabled = !mesgul && taslak != null;
+        yenileDugmesi.Text = taslak == null ? "Yenile" : "Vazgeç";
     }
 
     internal async Task ListeleAsync<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
     {
         if (mesgul) return;
-        ribbonPage1.Text = baslik;
+        sayfaBasligi.Text = baslik;
         araclar = typeof(T) == typeof(AracSatiri);
-        bbiNew.Visibility = bbiEdit.Visibility = bbiDelete.Visibility = araclar
-            ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
-        ribbonPageGroup2.Visible = araclar;
+        ekle.Visible = duzenle.Visible = sil.Visible = araclar;
+        kaydet.Visible = araclar;
+        yenileDugmesi.Left = araclar ? sil.Right + ekle.Left : ekle.Left;
+        aramaAlani.Text = "";
+        aramaAlani.Properties.NullValuePrompt = araclar
+            ? "Araç, plaka, marka veya model ara…" : "Listede ara…";
         yenile = async () =>
         {
             var liste = await getir(iptal.Token);
             if (IsDisposed) return;
             Goster(liste);
-            bsiRecordsCount.Caption = liste.Length == 0 ? "Henüz kayıt yok." : $"{liste.Length} kayıt";
+            durum.Text = liste.Length == 0 ? "Henüz kayıt yok." : $"{liste.Length} kayıt";
         };
         await CalistirAsync(YenileAsync);
     }
@@ -75,15 +86,17 @@ public partial class YonetimListesi : XtraUserControl
     private async Task YenileAsync()
     {
         if (yenile == null) return;
+        aramaAlani.Text = "";
         gridControl.DataSource = null;
         gridView.Columns.Clear();
-        bsiRecordsCount.Caption = "Yükleniyor…";
+        durum.Text = "Yükleniyor…";
         await yenile();
     }
 
     private void Goster<T>(T[] liste)
     {
         gridControl.BeginUpdate();
+        gridView.ApplyFindFilter("");
         try
         {
             gridView.ActiveFilter.Clear();
@@ -115,7 +128,7 @@ public partial class YonetimListesi : XtraUserControl
         gridControl.Enabled = false;
         try { await islem(); }
         catch (OturumGecersiz hata) { if (!IsDisposed) OturumuKapat?.Invoke(hata.Message); }
-        catch (HesapHatasi hata) { if (!IsDisposed) bsiRecordsCount.Caption = hata.Message; }
+        catch (HesapHatasi hata) { if (!IsDisposed) durum.Text = hata.Message; }
         catch (OperationCanceledException) when (iptal.IsCancellationRequested) { }
         finally
         {
@@ -133,12 +146,13 @@ public partial class YonetimListesi : XtraUserControl
     {
         if (!araclar || mesgul || taslak != null) return;
         GezisIzni?.Invoke(false);
+        aramaAlani.Text = "";
         taslak = arac with { };
         Goster(new[] { taslak });
         gridView.OptionsBehavior.ReadOnly = false;
         gridView.OptionsBehavior.Editable = true;
         gridView.OptionsCustomization.AllowFilter = false;
-        bsiRecordsCount.Caption = "Hücreleri doldurup Kaydet’e basın. İptal etmek için Vazgeç’i seçin.";
+        durum.Text = "Hücreleri doldurup Kaydet’e basın. İptal etmek için Vazgeç’i seçin.";
         Komutlar();
         gridControl.Focus();
         gridView.FocusedColumn = gridView.Columns[nameof(arac.Plaka)];
@@ -159,7 +173,7 @@ public partial class YonetimListesi : XtraUserControl
         if (mesgul || taslak == null || Kaydet == null) return;
         if (!gridView.PostEditor() || !gridView.UpdateCurrentRow())
         {
-            bsiRecordsCount.Caption = "Hücredeki değeri kontrol edin.";
+            durum.Text = "Hücredeki değeri kontrol edin.";
             return;
         }
         await CalistirAsync(async () =>
@@ -170,7 +184,7 @@ public partial class YonetimListesi : XtraUserControl
             await YenileAsync();
             if (IsDisposed) return;
             gridView.FocusedRowHandle = gridView.LocateByValue(nameof(AracSatiri.Id), id);
-            bsiRecordsCount.Caption = $"Araç kaydedildi.   •   {gridView.DataRowCount} kayıt";
+            durum.Text = $"Araç kaydedildi.   •   {gridView.DataRowCount} kayıt";
         });
     }
 }
