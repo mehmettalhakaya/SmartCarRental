@@ -144,4 +144,5 @@
   <data name="hesapMenusu.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAABT0lEQVR4nMWVsWoCURBFVxAs9ScEOwOGQIQFsTGFIPgZsU7yCf5CLG1iNNHOwk9JLZgiSSGpUoQTBq4wrLvrJuySCws7d+5c982b9wyC/wIw5hjjPIy3wDuw0GPv29+aXABNFzf0hRPHTcQ1HNe02iTTOvClohfgHtgpHjrdUNxOGtOi2nqc8UqCJ+BN76/AHVByupI4yyGt1RhWUdNQibXiMnAGVBSfA9d6WuIq0pQVr+UReuONyH7kB2vAY8xUGFeNaPvKbTw5Ar6BD6Dr+LlrTw+4ApYHc6frqtY8RtF2DIBPYK9l2vINzzH7cTBvS7tX7SBpMqYqqKmfhl6MrqPcrbSGaaxpYcYct6KVoRWXqa1I2byZDJb6yo6b94eTm5cyblVn7jHLOm7hiQPSVj9vbPmZD4gS+R9pFRRzCRV2bQYJyOWiTzAu5q/pr/gB1p6MPGjcl/sAAAAASUVORK5CYII=</value>
   </data>
+  <data name="$this.Icon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>Gorseller\MTK-Sedan.ico;System.Drawing.Icon, System.Drawing.Common</value></data>
 </root>
