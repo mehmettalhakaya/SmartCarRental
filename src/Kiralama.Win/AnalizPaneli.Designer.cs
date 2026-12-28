@@ -1,300 +1,420 @@
-namespace Kiralama.Win {
-    partial class AnalizPaneli {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.Utils;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if(disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+namespace Kiralama.Win;
 
-        #region Windows Form Designer generated code
+partial class AnalizPaneli
+{
+    private System.ComponentModel.IContainer components;
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            baslik = new DevExpress.XtraEditors.LabelControl();
-            yenile = new DevExpress.XtraEditors.SimpleButton();
-            pdfKaydet = new DevExpress.XtraEditors.SimpleButton();
-            kaynak = new DevExpress.XtraEditors.LabelControl();
-            etiket0 = new DevExpress.XtraEditors.LabelControl();
-            deger0 = new DevExpress.XtraEditors.LabelControl();
-            etiket1 = new DevExpress.XtraEditors.LabelControl();
-            deger1 = new DevExpress.XtraEditors.LabelControl();
-            etiket2 = new DevExpress.XtraEditors.LabelControl();
-            deger2 = new DevExpress.XtraEditors.LabelControl();
-            etiket3 = new DevExpress.XtraEditors.LabelControl();
-            deger3 = new DevExpress.XtraEditors.LabelControl();
-            tur = new DevExpress.XtraEditors.ComboBoxEdit();
-            ((System.ComponentModel.ISupportInitialize)tur.Properties).BeginInit();
-            detay = new DevExpress.XtraEditors.LabelControl();
-            grafik = new DevExpress.XtraCharts.ChartControl();
-            ((System.ComponentModel.ISupportInitialize)grafik).BeginInit();
-            durum = new DevExpress.XtraEditors.LabelControl();
-            SuspendLayout();
-            //
-            //
-            // baslik
-            //
-            baslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            baslik.Text = "Yapay zekâ ve token analizi";
-            baslik.Appearance.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
-            baslik.Appearance.Options.UseFont = true;
-            baslik.Location = new Point(28, 21);
-            baslik.Name = "baslik";
-            baslik.Size = new Size(505, 40);
-            baslik.TabIndex = 0;
-            //
-            //
-            // yenile
-            // pdfKaydet
-            //
-            yenile.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
-            yenile.Appearance.Options.UseBackColor = true;
-            yenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pdfKaydet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            yenile.Text = "Deneyi tekrarla";
-            pdfKaydet.Text = "PDF kaydet";
-            yenile.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            pdfKaydet.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            yenile.Appearance.Options.UseFont = true;
-            pdfKaydet.Appearance.Options.UseFont = true;
-            yenile.Location = new Point(690, 25);
-            pdfKaydet.Location = new Point(539, 25);
-            yenile.Name = "yenile";
-            pdfKaydet.Name = "pdfKaydet";
-            yenile.Size = new Size(180, 36);
-            pdfKaydet.Size = new Size(137, 36);
-            yenile.TabIndex = 1;
-            pdfKaydet.TabIndex = 16;
-            //
-            //
-            // kaynak
-            //
-            kaynak.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            kaynak.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kaynak.Text = "Ölçüm hazırlanıyor…";
-            kaynak.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            kaynak.Appearance.Options.UseFont = true;
-            kaynak.Location = new Point(30, 65);
-            kaynak.Name = "kaynak";
-            kaynak.Size = new Size(842, 24);
-            kaynak.TabIndex = 2;
-            //
-            //
-            // etiket0
-            //
-            etiket0.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            etiket0.Text = "Giriş tokenı";
-            etiket0.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            etiket0.Appearance.Options.UseFont = true;
-            etiket0.Location = new Point(30, 111);
-            etiket0.Name = "etiket0";
-            etiket0.Size = new Size(205, 20);
-            etiket0.TabIndex = 3;
-            //
-            //
-            // deger0
-            //
-            deger0.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            deger0.Text = "—";
-            deger0.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            deger0.Appearance.Options.UseFont = true;
-            deger0.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
-            deger0.Appearance.Options.UseForeColor = true;
-            deger0.Location = new Point(28, 133);
-            deger0.Name = "deger0";
-            deger0.Size = new Size(211, 38);
-            deger0.TabIndex = 4;
-            //
-            //
-            // etiket1
-            //
-            etiket1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            etiket1.Text = "Giriş tasarrufu";
-            etiket1.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            etiket1.Appearance.Options.UseFont = true;
-            etiket1.Location = new Point(244, 111);
-            etiket1.Name = "etiket1";
-            etiket1.Size = new Size(205, 20);
-            etiket1.TabIndex = 5;
-            //
-            //
-            // deger1
-            //
-            deger1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            deger1.Text = "—";
-            deger1.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            deger1.Appearance.Options.UseFont = true;
-            deger1.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
-            deger1.Appearance.Options.UseForeColor = true;
-            deger1.Location = new Point(242, 133);
-            deger1.Name = "deger1";
-            deger1.Size = new Size(211, 38);
-            deger1.TabIndex = 6;
-            //
-            //
-            // etiket2
-            //
-            etiket2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            etiket2.Text = "Konu doğruluğu";
-            etiket2.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            etiket2.Appearance.Options.UseFont = true;
-            etiket2.Location = new Point(458, 111);
-            etiket2.Name = "etiket2";
-            etiket2.Size = new Size(205, 20);
-            etiket2.TabIndex = 7;
-            //
-            //
-            // deger2
-            //
-            deger2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            deger2.Text = "—";
-            deger2.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            deger2.Appearance.Options.UseFont = true;
-            deger2.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
-            deger2.Appearance.Options.UseForeColor = true;
-            deger2.Location = new Point(456, 133);
-            deger2.Name = "deger2";
-            deger2.Size = new Size(211, 38);
-            deger2.TabIndex = 8;
-            //
-            //
-            // etiket3
-            //
-            etiket3.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            etiket3.Text = "Ortalama yanıt";
-            etiket3.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            etiket3.Appearance.Options.UseFont = true;
-            etiket3.Location = new Point(672, 111);
-            etiket3.Name = "etiket3";
-            etiket3.Size = new Size(205, 20);
-            etiket3.TabIndex = 9;
-            //
-            //
-            // deger3
-            //
-            deger3.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            deger3.Text = "—";
-            deger3.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            deger3.Appearance.Options.UseFont = true;
-            deger3.Appearance.ForeColor = Color.FromArgb(25, 99, 174);
-            deger3.Appearance.Options.UseForeColor = true;
-            deger3.Location = new Point(670, 133);
-            deger3.Name = "deger3";
-            deger3.Size = new Size(211, 38);
-            deger3.TabIndex = 10;
-            //
-            //
-            // tur
-            //
-            tur.Properties.AutoHeight = false;
-            tur.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-            tur.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            tur.Properties.Items.AddRange(new object[] { "Giriş tokenı", "Çıkış tokenı", "Yanıt süresi (ms)", "Giriş tasarrufu (%)", "Konu doğruluğu (%)" });
-            tur.Properties.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            tur.Properties.Appearance.Options.UseFont = true;
-            tur.Location = new Point(28, 194);
-            tur.Name = "tur";
-            tur.Size = new Size(249, 32);
-            tur.TabIndex = 11;
-            //
-            //
-            // detay
-            //
-            detay.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            detay.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            detay.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            detay.Appearance.Options.UseFont = true;
-            detay.Location = new Point(295, 192);
-            detay.Name = "detay";
-            detay.Size = new Size(580, 35);
-            detay.TabIndex = 12;
-            //
-            //
-            // grafik
-            //
-            grafik.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            grafik.Legend.AlignmentHorizontal = DevExpress.XtraCharts.LegendAlignmentHorizontal.Center;
-            grafik.Legend.AlignmentVertical = DevExpress.XtraCharts.LegendAlignmentVertical.BottomOutside;
-            grafik.Legend.Border.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            grafik.Legend.Direction = DevExpress.XtraCharts.LegendDirection.LeftToRight;
-            grafik.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            grafik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
-            grafik.SeriesDataMember = "Seri";
-            grafik.SeriesTemplate.ArgumentDataMember = "Ad";
-            grafik.SeriesTemplate.ValueDataMembersSerializable = "Deger";
-            grafik.Location = new Point(27, 239);
-            grafik.Name = "grafik";
-            grafik.Size = new Size(845, 279);
-            grafik.TabIndex = 13;
-            //
-            //
-            // durum
-            //
-            durum.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            durum.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            durum.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-            durum.Appearance.Options.UseFont = true;
-            durum.Location = new Point(28, 530);
-            durum.Name = "durum";
-            durum.Size = new Size(850, 40);
-            durum.TabIndex = 14;
-            //
-            // AnalizPaneli
-            //
-            AutoScaleDimensions = new SizeF(6F, 13F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Name = "AnalizPaneli";
-            Size = new Size(900, 590);
-            Controls.Add(baslik);
-            Controls.Add(yenile);
-            Controls.Add(pdfKaydet);
-            Controls.Add(kaynak);
-            Controls.Add(etiket0);
-            Controls.Add(deger0);
-            Controls.Add(etiket1);
-            Controls.Add(deger1);
-            Controls.Add(etiket2);
-            Controls.Add(deger2);
-            Controls.Add(etiket3);
-            Controls.Add(deger3);
-            Controls.Add(tur);
-            ((System.ComponentModel.ISupportInitialize)tur.Properties).EndInit();
-            Controls.Add(detay);
-            Controls.Add(grafik);
-            ((System.ComponentModel.ISupportInitialize)grafik).EndInit();
-            Controls.Add(durum);
-            ResumeLayout(false);
-            PerformLayout();
-        }
-        #endregion
-        private DevExpress.XtraEditors.LabelControl durum;
-        private DevExpress.XtraCharts.ChartControl grafik;
-        private DevExpress.XtraEditors.LabelControl detay;
-        private DevExpress.XtraEditors.ComboBoxEdit tur;
-        private DevExpress.XtraEditors.LabelControl deger3;
-        private DevExpress.XtraEditors.LabelControl etiket3;
-        private DevExpress.XtraEditors.LabelControl deger2;
-        private DevExpress.XtraEditors.LabelControl etiket2;
-        private DevExpress.XtraEditors.LabelControl deger1;
-        private DevExpress.XtraEditors.LabelControl etiket1;
-        private DevExpress.XtraEditors.LabelControl deger0;
-        private DevExpress.XtraEditors.LabelControl etiket0;
-        private DevExpress.XtraEditors.LabelControl kaynak;
-        private DevExpress.XtraEditors.SimpleButton yenile;
-        private DevExpress.XtraEditors.SimpleButton pdfKaydet;
-        private DevExpress.XtraEditors.LabelControl baslik;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnalizPaneli));
+        baslik = new LabelControl();
+        pdfKaydet = new SimpleButton();
+        yenile = new SimpleButton();
+        kaynak = new LabelControl();
+        kartlar = new TableLayoutPanel();
+        kart0 = new PanelControl();
+        deger0 = new LabelControl();
+        kart1 = new PanelControl();
+        deger1 = new LabelControl();
+        kart2 = new PanelControl();
+        deger2 = new LabelControl();
+        kart3 = new PanelControl();
+        deger3 = new LabelControl();
+        tur = new ComboBoxEdit();
+        detay = new LabelControl();
+        grafikKarti = new PanelControl();
+        grafik = new DevExpress.XtraCharts.ChartControl();
+        durum = new LabelControl();
+        ((System.ComponentModel.ISupportInitialize)kart0).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)kart1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)kart2).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)kart3).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)tur.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)grafikKarti).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)grafik).BeginInit();
+        SuspendLayout();
+        kartlar.SuspendLayout();
+        kart0.SuspendLayout();
+        kart1.SuspendLayout();
+        kart2.SuspendLayout();
+        kart3.SuspendLayout();
+        grafikKarti.SuspendLayout();
+        // baslik
+        baslik.AutoSizeMode = LabelAutoSizeMode.None;
+        baslik.Name = "baslik";
+        baslik.Location = new Point(24, 7);
+        baslik.Size = new Size(503, 50);
+        baslik.TabIndex = 1;
+        baslik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        baslik.Text = "Yapay zekâ ve token analizi";
+        baslik.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        baslik.Appearance.Options.UseForeColor = true;
+        baslik.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+        baslik.Appearance.Options.UseFont = true;
+        baslik.Appearance.Options.UseTextOptions = true;
+        baslik.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        baslik.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // pdfKaydet
+        pdfKaydet.Name = "pdfKaydet";
+        pdfKaydet.Location = new Point(548, 14);
+        pdfKaydet.Size = new Size(148, 42);
+        pdfKaydet.TabIndex = 2;
+        pdfKaydet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        pdfKaydet.Text = "PDF kaydet";
+        pdfKaydet.ButtonStyle = BorderStyles.NoBorder;
+        pdfKaydet.AllowFocus = true;
+        pdfKaydet.ShowFocusRectangle = DefaultBoolean.False;
+        pdfKaydet.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        pdfKaydet.Appearance.Options.UseBackColor = true;
+        pdfKaydet.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        pdfKaydet.Appearance.Options.UseForeColor = true;
+        pdfKaydet.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        pdfKaydet.Appearance.Options.UseFont = true;
+        pdfKaydet.AppearanceHovered.BackColor = Color.FromArgb(222, 236, 255);
+        pdfKaydet.AppearanceHovered.Options.UseBackColor = true;
+        pdfKaydet.AppearanceHovered.ForeColor = Color.FromArgb(16, 28, 48);
+        pdfKaydet.AppearanceHovered.Options.UseForeColor = true;
+        pdfKaydet.AppearancePressed.BackColor = Color.FromArgb(205, 223, 246);
+        pdfKaydet.AppearancePressed.Options.UseBackColor = true;
+        pdfKaydet.AppearancePressed.ForeColor = Color.FromArgb(16, 28, 48);
+        pdfKaydet.AppearancePressed.Options.UseForeColor = true;
+        pdfKaydet.ImageOptions.Image = (Image)resources.GetObject("pdfKaydet.ImageOptions.Image");
+        pdfKaydet.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        pdfKaydet.ImageOptions.ImageToTextIndent = 10;
+        // yenile
+        yenile.Name = "yenile";
+        yenile.Location = new Point(707, 14);
+        yenile.Size = new Size(189, 42);
+        yenile.TabIndex = 3;
+        yenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        yenile.Text = "Deneyi tekrarla";
+        yenile.ButtonStyle = BorderStyles.NoBorder;
+        yenile.AllowFocus = true;
+        yenile.ShowFocusRectangle = DefaultBoolean.False;
+        yenile.Appearance.BackColor = Color.FromArgb(7, 95, 229);
+        yenile.Appearance.Options.UseBackColor = true;
+        yenile.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        yenile.Appearance.Options.UseForeColor = true;
+        yenile.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        yenile.Appearance.Options.UseFont = true;
+        yenile.AppearanceHovered.BackColor = Color.FromArgb(0, 82, 212);
+        yenile.AppearanceHovered.Options.UseBackColor = true;
+        yenile.AppearanceHovered.ForeColor = Color.FromArgb(255, 255, 255);
+        yenile.AppearanceHovered.Options.UseForeColor = true;
+        yenile.AppearancePressed.BackColor = Color.FromArgb(4, 71, 170);
+        yenile.AppearancePressed.Options.UseBackColor = true;
+        yenile.AppearancePressed.ForeColor = Color.FromArgb(255, 255, 255);
+        yenile.AppearancePressed.Options.UseForeColor = true;
+        yenile.ImageOptions.Image = (Image)resources.GetObject("yenile.ImageOptions.Image");
+        yenile.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        yenile.ImageOptions.ImageToTextIndent = 10;
+        // kaynak
+        kaynak.AutoSizeMode = LabelAutoSizeMode.None;
+        kaynak.Name = "kaynak";
+        kaynak.Location = new Point(26, 55);
+        kaynak.Size = new Size(862, 29);
+        kaynak.TabIndex = 4;
+        kaynak.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        kaynak.Text = "Ölçüm hazırlanıyor…";
+        kaynak.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        kaynak.Appearance.Options.UseForeColor = true;
+        kaynak.Appearance.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        kaynak.Appearance.Options.UseFont = true;
+        kaynak.Appearance.Options.UseTextOptions = true;
+        kaynak.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        kaynak.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // kartlar
+        kartlar.Name = "kartlar";
+        kartlar.Location = new Point(18, 95);
+        kartlar.Size = new Size(884, 105);
+        kartlar.TabIndex = 5;
+        kartlar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        kartlar.Margin = new Padding(0);
+        kartlar.ColumnCount = 4;
+        kartlar.RowCount = 1;
+        kartlar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        kartlar.Controls.Add(kart0, 0, 0);
+        kartlar.Controls.Add(kart1, 1, 0);
+        kartlar.Controls.Add(kart2, 2, 0);
+        kartlar.Controls.Add(kart3, 3, 0);
+        // kart0
+        kart0.Name = "kart0";
+        kart0.Location = new Point(6, 0);
+        kart0.Size = new Size(209, 105);
+        kart0.TabIndex = 6;
+        kart0.Dock = DockStyle.Fill;
+        kart0.BorderStyle = BorderStyles.Simple;
+        kart0.LookAndFeel.UseDefaultLookAndFeel = false;
+        kart0.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        kart0.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        kart0.Appearance.Options.UseBackColor = true;
+        kart0.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        kart0.Appearance.Options.UseBorderColor = true;
+        kart0.Margin = new Padding(6, 0, 6, 0);
+        kart0.Controls.Add(deger0);
+        // etiket0
+        // deger0
+        deger0.AutoSizeMode = LabelAutoSizeMode.None;
+        deger0.Name = "deger0";
+        deger0.Location = new Point(2, 43);
+        deger0.Size = new Size(205, 47);
+        deger0.TabIndex = 8;
+        deger0.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        deger0.Text = "—";
+        deger0.Appearance.ForeColor = Color.FromArgb(7, 95, 229);
+        deger0.Appearance.Options.UseForeColor = true;
+        deger0.Appearance.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        deger0.Appearance.Options.UseFont = true;
+        deger0.Appearance.Options.UseTextOptions = true;
+        deger0.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        deger0.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        deger0.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        // kart1
+        kart1.Name = "kart1";
+        kart1.Location = new Point(6, 0);
+        kart1.Size = new Size(209, 105);
+        kart1.TabIndex = 9;
+        kart1.Dock = DockStyle.Fill;
+        kart1.BorderStyle = BorderStyles.Simple;
+        kart1.LookAndFeel.UseDefaultLookAndFeel = false;
+        kart1.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        kart1.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        kart1.Appearance.Options.UseBackColor = true;
+        kart1.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        kart1.Appearance.Options.UseBorderColor = true;
+        kart1.Margin = new Padding(6, 0, 6, 0);
+        kart1.Controls.Add(deger1);
+        // etiket1
+        // deger1
+        deger1.AutoSizeMode = LabelAutoSizeMode.None;
+        deger1.Name = "deger1";
+        deger1.Location = new Point(2, 43);
+        deger1.Size = new Size(205, 47);
+        deger1.TabIndex = 11;
+        deger1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        deger1.Text = "—";
+        deger1.Appearance.ForeColor = Color.FromArgb(7, 95, 229);
+        deger1.Appearance.Options.UseForeColor = true;
+        deger1.Appearance.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        deger1.Appearance.Options.UseFont = true;
+        deger1.Appearance.Options.UseTextOptions = true;
+        deger1.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        deger1.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        deger1.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        // kart2
+        kart2.Name = "kart2";
+        kart2.Location = new Point(6, 0);
+        kart2.Size = new Size(209, 105);
+        kart2.TabIndex = 12;
+        kart2.Dock = DockStyle.Fill;
+        kart2.BorderStyle = BorderStyles.Simple;
+        kart2.LookAndFeel.UseDefaultLookAndFeel = false;
+        kart2.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        kart2.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        kart2.Appearance.Options.UseBackColor = true;
+        kart2.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        kart2.Appearance.Options.UseBorderColor = true;
+        kart2.Margin = new Padding(6, 0, 6, 0);
+        kart2.Controls.Add(deger2);
+        // etiket2
+        // deger2
+        deger2.AutoSizeMode = LabelAutoSizeMode.None;
+        deger2.Name = "deger2";
+        deger2.Location = new Point(2, 43);
+        deger2.Size = new Size(205, 47);
+        deger2.TabIndex = 14;
+        deger2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        deger2.Text = "—";
+        deger2.Appearance.ForeColor = Color.FromArgb(7, 95, 229);
+        deger2.Appearance.Options.UseForeColor = true;
+        deger2.Appearance.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        deger2.Appearance.Options.UseFont = true;
+        deger2.Appearance.Options.UseTextOptions = true;
+        deger2.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        deger2.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        deger2.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        // kart3
+        kart3.Name = "kart3";
+        kart3.Location = new Point(6, 0);
+        kart3.Size = new Size(209, 105);
+        kart3.TabIndex = 15;
+        kart3.Dock = DockStyle.Fill;
+        kart3.BorderStyle = BorderStyles.Simple;
+        kart3.LookAndFeel.UseDefaultLookAndFeel = false;
+        kart3.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        kart3.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        kart3.Appearance.Options.UseBackColor = true;
+        kart3.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        kart3.Appearance.Options.UseBorderColor = true;
+        kart3.Margin = new Padding(6, 0, 6, 0);
+        kart3.Controls.Add(deger3);
+        // etiket3
+        // deger3
+        deger3.AutoSizeMode = LabelAutoSizeMode.None;
+        deger3.Name = "deger3";
+        deger3.Location = new Point(2, 43);
+        deger3.Size = new Size(205, 47);
+        deger3.TabIndex = 17;
+        deger3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        deger3.Text = "—";
+        deger3.Appearance.ForeColor = Color.FromArgb(7, 95, 229);
+        deger3.Appearance.Options.UseForeColor = true;
+        deger3.Appearance.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        deger3.Appearance.Options.UseFont = true;
+        deger3.Appearance.Options.UseTextOptions = true;
+        deger3.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        deger3.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        deger3.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        // tur
+        tur.Name = "tur";
+        tur.Location = new Point(24, 219);
+        tur.Size = new Size(288, 39);
+        tur.TabIndex = 18;
+        tur.Properties.AutoHeight = false;
+        tur.Properties.BorderStyle = BorderStyles.Simple;
+        tur.Properties.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        tur.Properties.Appearance.Options.UseBackColor = true;
+        tur.Properties.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        tur.Properties.Appearance.Options.UseForeColor = true;
+        tur.Properties.Appearance.BorderColor = Color.FromArgb(178, 197, 227);
+        tur.Properties.Appearance.Options.UseBorderColor = true;
+        tur.Properties.Appearance.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
+        tur.Properties.Appearance.Options.UseFont = true;
+        tur.Properties.AppearanceFocused.BorderColor = Color.FromArgb(7, 95, 229);
+        tur.Properties.AppearanceFocused.Options.UseBorderColor = true;
+        tur.Properties.AppearanceDisabled.BackColor = Color.FromArgb(234, 240, 248);
+        tur.Properties.AppearanceDisabled.Options.UseBackColor = true;
+        tur.Properties.Buttons.AddRange(new EditorButton[] { new EditorButton(ButtonPredefines.Combo) });
+        tur.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
+        tur.Properties.Items.AddRange(new object[] { "Giriş tokenı", "Çıkış tokenı", "Yanıt süresi (ms)", "Giriş tasarrufu (%)", "Konu doğruluğu (%)" });
+        tur.Properties.Padding = new Padding(8, 0, 0, 0);
+        tur.AccessibleName = "Analiz ölçütü";
+        // detay
+        detay.AutoSizeMode = LabelAutoSizeMode.None;
+        detay.Name = "detay";
+        detay.Location = new Point(332, 216);
+        detay.Size = new Size(562, 45);
+        detay.TabIndex = 19;
+        detay.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        detay.Text = "Her soruda aynı model ve aynı talimat kullanıldı.";
+        detay.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        detay.Appearance.Options.UseForeColor = true;
+        detay.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+        detay.Appearance.Options.UseFont = true;
+        detay.Appearance.Options.UseTextOptions = true;
+        detay.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        detay.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // grafikKarti
+        grafikKarti.Name = "grafikKarti";
+        grafikKarti.Location = new Point(24, 275);
+        grafikKarti.Size = new Size(872, 307);
+        grafikKarti.TabIndex = 20;
+        grafikKarti.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        grafikKarti.BorderStyle = BorderStyles.Simple;
+        grafikKarti.LookAndFeel.UseDefaultLookAndFeel = false;
+        grafikKarti.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        grafikKarti.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+        grafikKarti.Appearance.Options.UseBackColor = true;
+        grafikKarti.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
+        grafikKarti.Appearance.Options.UseBorderColor = true;
+        grafikKarti.Controls.Add(grafik);
+        // grafik
+        grafik.Name = "grafik";
+        grafik.Location = new Point(8, 7);
+        grafik.Size = new Size(856, 293);
+        grafik.TabIndex = 21;
+        grafik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        grafik.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
+        grafik.Legend.AlignmentHorizontal = DevExpress.XtraCharts.LegendAlignmentHorizontal.Center;
+        grafik.Legend.AlignmentVertical = DevExpress.XtraCharts.LegendAlignmentVertical.BottomOutside;
+        grafik.Legend.Border.Visibility = DevExpress.Utils.DefaultBoolean.False;
+        grafik.Legend.Direction = DevExpress.XtraCharts.LegendDirection.LeftToRight;
+        grafik.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
+        grafik.SeriesDataMember = "Seri";
+        grafik.SeriesTemplate.ArgumentDataMember = "Ad";
+        grafik.SeriesTemplate.ValueDataMembersSerializable = "Deger";
+        grafik.Legend.Font = new Font("Segoe UI Semibold", 10F);
+        grafik.Legend.TextColor = Color.FromArgb(16, 28, 48);
+        // durum
+        durum.AutoSizeMode = LabelAutoSizeMode.None;
+        durum.Name = "durum";
+        durum.Location = new Point(26, 585);
+        durum.Size = new Size(868, 52);
+        durum.TabIndex = 22;
+        durum.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        durum.Text = "";
+        durum.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        durum.Appearance.Options.UseForeColor = true;
+        durum.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+        durum.Appearance.Options.UseFont = true;
+        durum.Appearance.Options.UseTextOptions = true;
+        durum.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        durum.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        // AnalizPaneli
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Size = new Size(920, 644);
+        Name = "AnalizPaneli";
+        Appearance.BackColor = Color.FromArgb(243, 247, 253);
+        Appearance.Options.UseBackColor = true;
+        Controls.Add(baslik);
+        Controls.Add(pdfKaydet);
+        Controls.Add(yenile);
+        Controls.Add(kaynak);
+        Controls.Add(kartlar);
+        Controls.Add(tur);
+        Controls.Add(detay);
+        Controls.Add(grafikKarti);
+        Controls.Add(durum);
+        ((System.ComponentModel.ISupportInitialize)grafik).EndInit();
+        ((System.ComponentModel.ISupportInitialize)grafikKarti).EndInit();
+        ((System.ComponentModel.ISupportInitialize)tur.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)kart3).EndInit();
+        ((System.ComponentModel.ISupportInitialize)kart2).EndInit();
+        ((System.ComponentModel.ISupportInitialize)kart1).EndInit();
+        ((System.ComponentModel.ISupportInitialize)kart0).EndInit();
+        grafikKarti.ResumeLayout(false);
+        kart3.ResumeLayout(false);
+        kart2.ResumeLayout(false);
+        kart1.ResumeLayout(false);
+        kart0.ResumeLayout(false);
+        kartlar.ResumeLayout(false);
+        ResumeLayout(false);
+    }
+    #endregion
+
+    private LabelControl baslik;
+    private SimpleButton pdfKaydet;
+    private SimpleButton yenile;
+    private LabelControl kaynak;
+    private TableLayoutPanel kartlar;
+    private PanelControl kart0;
+    private LabelControl deger0;
+    private PanelControl kart1;
+    private LabelControl deger1;
+    private PanelControl kart2;
+    private LabelControl deger2;
+    private PanelControl kart3;
+    private LabelControl deger3;
+    private ComboBoxEdit tur;
+    private LabelControl detay;
+    private PanelControl grafikKarti;
+    private DevExpress.XtraCharts.ChartControl grafik;
+    private LabelControl durum;
 }

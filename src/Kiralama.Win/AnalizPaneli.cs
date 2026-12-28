@@ -35,7 +35,8 @@ public partial class AnalizPaneli : XtraUserControl
         kaynak.Text = $"{kaynakAdi}   ·   {deney.Tarih.LocalDateTime:dd.MM.yyyy HH:mm}   ·   {Ollama.Model}   ·   7 soru, 14 yanıt";
         deger0.Text = $"{deney.Once:N0} → {deney.Sonra:N0}";
         deger1.Text = $"{deney.Tasarruf:P2}";
-        deger2.Text = $"{test.Dogru}/{test.Toplam}  ({test.Oran:P1})";
+        deger2.Text = $"{test.Oran:P1}";
+        deger2.ToolTip = $"{test.Toplam} sorudan {test.Dogru} doğru tahmin";
         deger3.Text = $"{deney.OrtalamaMs:N0} ms";
         durum.Text = "Ortalama süre seçili kaynakla üretilen yedi yanıtı kapsar. Doğruluk, 32 ayrı sorunun konu tahminini ölçer.";
         Ciz();
