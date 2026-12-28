@@ -27,6 +27,7 @@ partial class ProfilAyarlari
         yonlendirme = new LabelControl();
         alanAdi0 = new LabelControl();
         kullaniciAdiAlani = new TextEdit();
+        alanAdi1 = new LabelControl();
         epostaAlani = new TextEdit();
         mevcutSifreAlani = new TextEdit();
         sifreDegistir = new CheckEdit();
@@ -75,6 +76,7 @@ partial class ProfilAyarlari
         dataLayoutControl1.Controls.Add(profilSeridi);
         dataLayoutControl1.Controls.Add(alanAdi0);
         dataLayoutControl1.Controls.Add(kullaniciAdiAlani);
+        dataLayoutControl1.Controls.Add(alanAdi1);
         dataLayoutControl1.Controls.Add(epostaAlani);
         dataLayoutControl1.Controls.Add(mevcutSifreAlani);
         dataLayoutControl1.Controls.Add(sifreDegistir);
@@ -169,6 +171,19 @@ partial class ProfilAyarlari
         kullaniciAdiAlani.Properties.AppearanceDisabled.Options.UseBackColor = true;
         kullaniciAdiAlani.Properties.Padding = new Padding(10, 0, 10, 0);
         // alanAdi1
+        alanAdi1.AutoSizeMode = LabelAutoSizeMode.None;
+        alanAdi1.Name = "alanAdi1";
+        alanAdi1.Location = new Point(54, 186);
+        alanAdi1.Size = new Size(158, 42);
+        alanAdi1.TabIndex = 9;
+        alanAdi1.Text = "E-posta";
+        alanAdi1.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        alanAdi1.Appearance.Options.UseForeColor = true;
+        alanAdi1.Appearance.Font = new Font("Segoe UI Semibold", 11.5F, FontStyle.Regular);
+        alanAdi1.Appearance.Options.UseFont = true;
+        alanAdi1.Appearance.Options.UseTextOptions = true;
+        alanAdi1.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        alanAdi1.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // epostaAlani
         epostaAlani.Name = "epostaAlani";
         epostaAlani.Location = new Point(224, 186);
@@ -350,6 +365,7 @@ partial class ProfilAyarlari
     private LabelControl yonlendirme;
     private LabelControl alanAdi0;
     private TextEdit kullaniciAdiAlani;
+    private LabelControl alanAdi1;
     private TextEdit epostaAlani;
     private TextEdit mevcutSifreAlani;
     private CheckEdit sifreDegistir;
