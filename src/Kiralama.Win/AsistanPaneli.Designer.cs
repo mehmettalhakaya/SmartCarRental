@@ -24,7 +24,23 @@ namespace Kiralama.Win {
         /// </summary>
         private void InitializeComponent()
         {
+            soru = new DevExpress.XtraEditors.TextEdit();
+            ((System.ComponentModel.ISupportInitialize)soru.Properties).BeginInit();
             SuspendLayout();
+            //
+            //
+            // soru
+            //
+            soru.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            soru.Properties.AutoHeight = false;
+            soru.Properties.MaxLength = 300;
+            soru.Properties.NullValuePrompt = "Örneğin, en ucuz araç hangisi?";
+            soru.Properties.Appearance.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
+            soru.Properties.Appearance.Options.UseFont = true;
+            soru.Location = new Point(28, 112);
+            soru.Name = "soru";
+            soru.Size = new Size(844, 42);
+            soru.TabIndex = 0;
             //
             // AsistanPaneli
             //
@@ -32,9 +48,12 @@ namespace Kiralama.Win {
             AutoScaleMode = AutoScaleMode.Font;
             Name = "AsistanPaneli";
             Size = new Size(900, 590);
+            Controls.Add(soru);
+            ((System.ComponentModel.ISupportInitialize)soru.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.TextEdit soru;
     }
 }
