@@ -157,14 +157,34 @@ public partial class KiralamaPaneli : IslemPaneli
         XtraMessageBox.Show(this, mesaj, baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
             MessageBoxDefaultButton.Button2) == DialogResult.Yes;
 
+    private async Task<string> CakismaUyarisiAsync(KiralamaTalebi talep)
+    {
+        try
+        {
+            var kayitlar = await servis.GecmisAsync(oturum, Iptal);
+            return talep.CakisanKiralamaVar(kayitlar)
+                ? "Seçtiğiniz tarihler başka bir kiralamanızla çakışıyor. Yine de devam edebilirsiniz.\n\n"
+                : "";
+        }
+        catch (HesapHatasi)
+        {
+            return "Diğer rezervasyonlarınız alınamadı. Tarihleri karşılaştıramadık.\n\n";
+        }
+    }
+
     private async Task Kirala()
     {
         if (Talep() is not { } talep || gridView.GetFocusedRow() is not AracSatiri arac) return;
-        var bilgi = $"{arac.Marka} {arac.Model} • {arac.Plaka}\n{talep.Alis:dd.MM.yyyy} – {talep.Iade:dd.MM.yyyy}\n" +
-            $"Ek hizmetler dahil toplam {talep.Toplam:N2} ₺\nRezervasyonu onaylıyor musunuz?";
-        if (!Onay(bilgi, "Rezervasyon yap")) return;
         await CalistirAsync(async () =>
         {
+            durum.Text = "Rezervasyonlarınız kontrol ediliyor…";
+            var uyari = await CakismaUyarisiAsync(talep);
+            Iptal.ThrowIfCancellationRequested();
+            var bilgi = $"{arac.Marka} {arac.Model} • {arac.Plaka}\n{talep.Alis:dd.MM.yyyy} – {talep.Iade:dd.MM.yyyy}\n" +
+                $"Ek hizmetler dahil toplam {talep.Toplam:N2} ₺\n\n{uyari}Rezervasyonu onaylıyor musunuz?";
+            if (!Onay(bilgi, "Rezervasyon yap")) return;
+
+            durum.Text = "Rezervasyon oluşturuluyor…";
             var id = await servis.KiralaAsync(oturum, talep, Iptal);
             Iptal.ThrowIfCancellationRequested();
             gecmis = true;

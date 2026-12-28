@@ -7,7 +7,8 @@
 1. Normal kullanıcıyla giriş yapın. Ana sayfa, Türkiye saatine göre bugünden yarına müsait araçları gösterir.
 2. Alış ve iade tarihlerini seçip **Araç bul** düğmesine basın. Tarihler değiştiğinde önceki sonuçlar temizlenir. İade günü ücretlendirilmez ve yeni bir kiralamanın başlangıcı olabilir.
 3. Araç satırını seçin. Ek hizmetler listesinden birden çok hizmet seçebilirsiniz. Her hizmet bir kez ücretlendirilir. Alt çubukta gün sayısı ve toplam görünür.
-4. **Rezervasyon yap** düğmesine basıp plakayı, tarihleri ve ücreti doğrulayın. Fiyat değişmişse veya başka bir müşteri önce davranmışsa yeniden arama gerekir.
+4. **Rezervasyon yap** düğmesine basıp plakayı, tarihleri ve ücreti doğrulayın. Aktif veya yaklaşan başka bir kiralamanızla tarihler çakışıyorsa onay penceresinde uyarı görürsünüz. Geçmişinize erişilemiyorsa pencere tarihlerin karşılaştırılamadığını belirtir. Her iki durumda da seçim sizindir.
+5. **Evet** derseniz sunucu seçilen aracın müsaitliğini ve fiyatı yeniden kontrol eder. Araç dolmuşsa veya fiyat değişmişse yeniden arama gerekir. **Hayır** derseniz rezervasyon isteği gönderilmez.
 
 Örneğin günlük 1.350 TL olan bir aracı bir gün kiralayıp 250 TL'lik çocuk koltuğu seçtiğinizde toplam 1.600 TL olur.
 

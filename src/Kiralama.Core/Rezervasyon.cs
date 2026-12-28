@@ -5,7 +5,6 @@ public sealed class Rezervasyon
     public long AracId { get; }
     public KiralamaAraligi Aralik { get; }
     public decimal Toplam { get; }
-    public bool IptalEdildi { get; private set; }
 
     public Rezervasyon(long aracId, KiralamaAraligi aralik, decimal gunlukBedel,
         IReadOnlyDictionary<long, decimal> hizmetler)
@@ -21,9 +20,4 @@ public sealed class Rezervasyon
         Aralik = aralik;
         Toplam = aralik.GunSayisi * gunlukBedel + hizmetler.Values.Sum();
     }
-
-    public bool Engeller(long aracId, KiralamaAraligi aralik) =>
-        !IptalEdildi && AracId == aracId && Aralik.Cakisir(aralik);
-
-    public void IptalEt() => IptalEdildi = true;
 }

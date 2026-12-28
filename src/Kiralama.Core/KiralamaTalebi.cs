@@ -10,7 +10,14 @@ public sealed record KiralamaTalebi(long AracId, DateOnly Alis, DateOnly Iade, l
     {
         var hizmetler = ekler.ToDictionary(h => h.Id, h => h.Bedel);
         var kayit = new Rezervasyon(arac.Id, aralik, arac.GunlukBedel, hizmetler);
-        return new(arac.Id, aralik.Alis, aralik.Iade, hizmetler.Keys.ToArray(), kayit.Toplam);
+        return new(kayit.AracId, kayit.Aralik.Alis, kayit.Aralik.Iade, hizmetler.Keys.ToArray(), kayit.Toplam);
+    }
+
+    public bool CakisanKiralamaVar(IEnumerable<Kiralamam> kayitlar)
+    {
+        var istenen = new KiralamaAraligi(Alis, Iade);
+        return kayitlar.Any(k => (k.Durum is "Aktif" or "Yaklaşan") &&
+            istenen.Cakisir(new KiralamaAraligi(k.Alis, k.Iade)));
     }
 }
 

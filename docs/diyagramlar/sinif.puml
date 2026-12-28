@@ -20,15 +20,18 @@ class KullaniciFormu
 class KiralamaPaneli
 interface IKiralamaServisi {
  + AraAsync()
+ + GecmisAsync()
  + KiralaAsync()
 }
 class SiteHesapServisi
 class KiralamaTalebi {
- + Hazirla()
+ + {static} Hazirla()
+ + CakisanKiralamaVar(kayitlar)
 }
 class Rezervasyon {
+ + AracId
+ + Aralik
  + Toplam
- + IptalEt()
 }
 class KiralamaAraligi {
  + GunSayisi
@@ -41,6 +44,7 @@ KullaniciFormu *-right- KiralamaPaneli
 KiralamaPaneli --> IKiralamaServisi
 SiteHesapServisi ..|> IKiralamaServisi
 KiralamaPaneli --> KiralamaTalebi
-KiralamaTalebi ..> Rezervasyon : hesaplar
+KiralamaTalebi ..> Rezervasyon : oluşturur
+KiralamaTalebi ..> KiralamaAraligi : tarihleri karşılaştırır
 Rezervasyon --> "1" KiralamaAraligi
 @enduml

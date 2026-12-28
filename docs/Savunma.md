@@ -16,7 +16,7 @@ Giriş ekranı oturumu doğrular. Kullanıcı ve yönetici ekranları yetkiye g�
 <details>
 <summary>2. Kapsüllemeyi nerede kullandın?</summary>
 
-Rezervasyon.Toplam dışarıdan atanamaz. İptal durumunun yazıcısı sınıfa özeldir. KiralamaAraligi oluşturulurken iade tarihi alıştan sonra değilse geçersiz nesne oluşturulmaz.
+Rezervasyon kurucusu araç kimliğini ve ücretleri doğrular. AracId, Aralik ve Toplam yalnızca okunur. Arayüz hesaplanan tutarı sonradan değiştiremez.
 
 [Rezervasyon.cs](../src/Kiralama.Core/Rezervasyon.cs)
 
@@ -81,7 +81,7 @@ Liste anlık görüntüdür. Sunucu aynı araca ait satırı işlem içinde FOR 
 <details>
 <summary>9. İade günü yeni kiralama neden mümkün?</summary>
 
-Aralık [alış, iade) biçimindedir. İki kayıt ancak ilk alış ikinci iadeden, ikinci alış ilk iadeden önceyse kesişir. 10–12 ile 12–14 kesişmez. 10–12 ile 11–14 kesişir.
+Alış günü dahildir, iade günü hariçtir. 10–12 ile 12–14 kesişmez. 10–12 ile 11–14 kesişir. Cakisir, müşterinin aktif veya yaklaşan kiralamasıyla kesişme varsa onay ekranında uyarı verilmesini sağlar. Müşteri devam edebilir. Sunucu aynı aracın çifte kiralanmasını ayrıca engeller.
 
 [KiralamaAraligi.cs](../src/Kiralama.Core/KiralamaAraligi.cs)
 
