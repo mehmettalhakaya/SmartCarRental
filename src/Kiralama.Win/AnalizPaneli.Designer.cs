@@ -26,6 +26,7 @@ namespace Kiralama.Win {
         {
             baslik = new DevExpress.XtraEditors.LabelControl();
             yenile = new DevExpress.XtraEditors.SimpleButton();
+            pdfKaydet = new DevExpress.XtraEditors.SimpleButton();
             kaynak = new DevExpress.XtraEditors.LabelControl();
             etiket0 = new DevExpress.XtraEditors.LabelControl();
             deger0 = new DevExpress.XtraEditors.LabelControl();
@@ -52,22 +53,31 @@ namespace Kiralama.Win {
             baslik.Appearance.Options.UseFont = true;
             baslik.Location = new Point(28, 21);
             baslik.Name = "baslik";
-            baslik.Size = new Size(540, 40);
+            baslik.Size = new Size(505, 40);
             baslik.TabIndex = 0;
             //
             //
             // yenile
+            // pdfKaydet
             //
             yenile.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
             yenile.Appearance.Options.UseBackColor = true;
             yenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pdfKaydet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             yenile.Text = "Deneyi tekrarla";
+            pdfKaydet.Text = "PDF kaydet";
             yenile.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            pdfKaydet.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             yenile.Appearance.Options.UseFont = true;
+            pdfKaydet.Appearance.Options.UseFont = true;
             yenile.Location = new Point(690, 25);
+            pdfKaydet.Location = new Point(539, 25);
             yenile.Name = "yenile";
+            pdfKaydet.Name = "pdfKaydet";
             yenile.Size = new Size(180, 36);
+            pdfKaydet.Size = new Size(137, 36);
             yenile.TabIndex = 1;
+            pdfKaydet.TabIndex = 16;
             //
             //
             // kaynak
@@ -250,6 +260,7 @@ namespace Kiralama.Win {
             Size = new Size(900, 590);
             Controls.Add(baslik);
             Controls.Add(yenile);
+            Controls.Add(pdfKaydet);
             Controls.Add(kaynak);
             Controls.Add(etiket0);
             Controls.Add(deger0);
@@ -283,6 +294,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraEditors.LabelControl etiket0;
         private DevExpress.XtraEditors.LabelControl kaynak;
         private DevExpress.XtraEditors.SimpleButton yenile;
+        private DevExpress.XtraEditors.SimpleButton pdfKaydet;
         private DevExpress.XtraEditors.LabelControl baslik;
     }
 }
