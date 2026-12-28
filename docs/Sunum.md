@@ -22,4 +22,6 @@ Ana sayfada iki gün seçip araç arayın. Bir ek hizmeti işaretleyin. Günlük
 
 Token analizi ekranında kayıtlı deney tarihini işaret edin. İki çubuğun aynı soruya gönderilen yedi kaynak ile tek kaynak olduğunu açıklayın. Girişten sonra çıkış ve tasarruf grafiklerini açın. Yedi soruda giriş %71,51, toplam %64,21 azaldı. Ortalama süre kısalmadı. 27/32 sonucu konu seçimini ölçüyor. “Otobüs biletinin fiyatı ne kadar?” sorusunun yanlış yönlendirilmesini bir hata örneği olarak açıklayın.
 
+**PDF kaydet** ile son tamamlanan ölçümü yeni bir dosyaya alın. Yedi satırdaki giriş ve çıkış değerlerini denetleyin. Çalışan bir deney sırasında düğme devre dışı kalır.
+
 Zaman varsa Deneyi tekrarla düğmesiyle 14 yerel çağrıyı başlatın. Ağ veya model sorunu olursa kayıtlı sonucu canlı ölçüm olarak sunmayın. Kapanışta proje için eğitilen TF-IDF sınıflandırıcısını, hazır Qwen ağırlıklarını ve geliştirmede alınan Codex yardımını ayırın.
