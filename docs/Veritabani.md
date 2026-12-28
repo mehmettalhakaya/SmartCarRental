@@ -18,11 +18,11 @@ Yeni bir geliştirme veritabanında `database` dizinindeki SQL dosyalarını num
 
 `tests/sql/Crud.sql` yalnızca yeni test verileriyle bir işlem açar. Üç günlük kiralamanın ek hizmet dahil bedeli 3.250,00 TL, silinen satır sayısı 1, geri alma sonrasındaki örnek kayıt sayısı 0 olmalıdır. Otomatik artan kimlikler geri alınmayabilir. Fotoğraf alanı için kullanılan birkaç bayt yalnızca sütun ilişkisini sınar. Gerçek dosya biçimi doğrulaması sonraki aşamadadır.
 
-## Kararlar ve kalan işler
+## Kiralama kuralları
 
 - Kiralama aralığı alış günü dahil, iade günü hariç kabul edildi. Ek hizmet başına bir defa ücret alınır. Ücretler rezervasyon anındaki değerlerle saklanır.
-- İptal kaydı korur ve aracı o tarihlerde serbest bırakır. Bu kural şimdilik C# sınıfında doğrulanıyor.
-- Fotoğraf başına başlangıç sınırı 5 MiB. API sunucusu dosyayı açarak JPEG veya PNG olarak doğrulamalı ve ilgili kiralamanın yetkisini kontrol etmeli.
-- API, uygulamadan gelen role, fiyata veya müşteri kimliğine güvenmemeli. Oturumdaki hesabı doğrulayıp izinleri ve fiyatı sunucuda belirlemeli.
-- Aynı araca eşzamanlı iki istek için API bir işlem başlatmalı. İlgili araç satırını `SELECT ... FOR UPDATE` ile kilitlemeli. Ardından aynı araçta `iptal_zamani IS NULL AND baslangic < yeni_bitis AND bitis > yeni_baslangic` koşulunu güncel veride kontrol etmeli. Boşsa rezervasyonu ve ek hizmetleri birlikte yazıp işlemi tamamlamalı. Bu adım henüz canlı API’ye eklenmedi.
-- Ortak hesap hizmetinde giriş, kayıt, şifre sıfırlama, profil okuma ve hesap sahibine özel güncelleme çalışıyor. [Hesap işlemleri](Hesaplar.md) kimlik ve yetki denetimlerini açıklar. Sonraki kiralama API’si her işlemde gerekli yetkiyi ayrıca doğrulamalı.
+- İptal kaydı korur ve aracı o tarihlerde serbest bırakır. Uygulama ve sunucu iptal koşullarını denetler.
+- Fotoğraf başına başlangıç sınırı 5 MiB. API sunucusu dosyayı açarak JPEG veya PNG olarak doğrular ve ilgili kiralamanın sahibini kontrol eder.
+- API, uygulamadan gelen role, fiyata veya müşteri kimliğine güvenmez. Oturumdaki hesabı doğrulayıp izinleri ve fiyatı sunucuda belirler.
+- Aynı araca eşzamanlı iki istek için API bir işlem başlatır. İlgili araç satırını `SELECT ... FOR UPDATE` ile kilitler. Ardından aynı araçta `iptal_zamani IS NULL AND baslangic < yeni_bitis AND bitis > yeni_baslangic` koşulunu güncel veride kontrol eder. Boşsa rezervasyonu ve ek hizmetleri birlikte yazıp işlemi tamamlar. İki eşzamanlı istekle canlıda doğrulandı.
+- Ortak hesap hizmetinde giriş, kayıt, şifre sıfırlama, profil okuma ve hesap sahibine özel güncelleme çalışıyor. [Hesap işlemleri](Hesaplar.md) kimlik ve yetki denetimlerini açıklar. [Kiralama API’si](Kiralama.md) her işlemde yetkiyi ayrıca doğrular.
