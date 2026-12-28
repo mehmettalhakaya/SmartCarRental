@@ -25,6 +25,7 @@ partial class AnalizPaneli
         kaynak = new LabelControl();
         kartlar = new TableLayoutPanel();
         kart0 = new PanelControl();
+        etiket0 = new LabelControl();
         deger0 = new LabelControl();
         kart1 = new PanelControl();
         deger1 = new LabelControl();
@@ -167,8 +168,26 @@ partial class AnalizPaneli
         kart0.Appearance.BorderColor = Color.FromArgb(212, 224, 241);
         kart0.Appearance.Options.UseBorderColor = true;
         kart0.Margin = new Padding(6, 0, 6, 0);
+        kart0.Controls.Add(etiket0);
         kart0.Controls.Add(deger0);
         // etiket0
+        etiket0.AutoSizeMode = LabelAutoSizeMode.None;
+        etiket0.Name = "etiket0";
+        etiket0.Location = new Point(3, 12);
+        etiket0.Size = new Size(203, 30);
+        etiket0.TabIndex = 7;
+        etiket0.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        etiket0.Text = "Giriş tokenı";
+        etiket0.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        etiket0.Appearance.Options.UseForeColor = true;
+        etiket0.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        etiket0.Appearance.Options.UseFont = true;
+        etiket0.Appearance.Options.UseTextOptions = true;
+        etiket0.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        etiket0.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        etiket0.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        etiket0.ImageOptions.Image = (Image)resources.GetObject("etiket0.ImageOptions.Image");
+        etiket0.ImageAlignToText = ImageAlignToText.LeftCenter;
         // deger0
         deger0.AutoSizeMode = LabelAutoSizeMode.None;
         deger0.Name = "deger0";
@@ -405,6 +424,7 @@ partial class AnalizPaneli
     private LabelControl kaynak;
     private TableLayoutPanel kartlar;
     private PanelControl kart0;
+    private LabelControl etiket0;
     private LabelControl deger0;
     private PanelControl kart1;
     private LabelControl deger1;
