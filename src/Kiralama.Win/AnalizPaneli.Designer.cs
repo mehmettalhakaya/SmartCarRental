@@ -27,6 +27,7 @@ namespace Kiralama.Win {
             baslik = new DevExpress.XtraEditors.LabelControl();
             yenile = new DevExpress.XtraEditors.SimpleButton();
             kaynak = new DevExpress.XtraEditors.LabelControl();
+            etiket0 = new DevExpress.XtraEditors.LabelControl();
             SuspendLayout();
             //
             //
@@ -68,6 +69,18 @@ namespace Kiralama.Win {
             kaynak.Size = new Size(842, 24);
             kaynak.TabIndex = 2;
             //
+            //
+            // etiket0
+            //
+            etiket0.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            etiket0.Text = "Giriş tokenı";
+            etiket0.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            etiket0.Appearance.Options.UseFont = true;
+            etiket0.Location = new Point(30, 111);
+            etiket0.Name = "etiket0";
+            etiket0.Size = new Size(205, 20);
+            etiket0.TabIndex = 3;
+            //
             // AnalizPaneli
             //
             AutoScaleDimensions = new SizeF(6F, 13F);
@@ -77,10 +90,12 @@ namespace Kiralama.Win {
             Controls.Add(baslik);
             Controls.Add(yenile);
             Controls.Add(kaynak);
+            Controls.Add(etiket0);
             ResumeLayout(false);
             PerformLayout();
         }
         #endregion
+        private DevExpress.XtraEditors.LabelControl etiket0;
         private DevExpress.XtraEditors.LabelControl kaynak;
         private DevExpress.XtraEditors.SimpleButton yenile;
         private DevExpress.XtraEditors.LabelControl baslik;
