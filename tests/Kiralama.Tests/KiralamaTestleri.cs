@@ -12,6 +12,23 @@ public sealed class KiralamaTestleri
     private static readonly KiralamaAraligi Aralik = new(Tarih, Tarih.AddDays(3));
     private static readonly AracSatiri Arac = new() { Id = 7, GunlukBedel = 100.25m };
 
+    [Fact]
+    public async Task AsistanSecimiGuncelFiyatlaTekrarHesaplar()
+    {
+        var site = new Ornek("""
+            {"araclar":[{"id":1,"marka":"Fiat","plaka":"06SCR102","model":"Egea","gunlukBedel":"123.45"}],
+             "hizmetler":[{"id":2,"ad":"Ek sürücü","bedel":"56.78"}]}
+            """);
+        using var http = new HttpClient(site);
+        var eski = new KiralamaTalebi(1, Aralik.Alis, Aralik.Iade, [2], 1m);
+        var ozet = await KiralamaOzeti.KullaniciAsync(Kisi, new SiteHesapServisi(http), Aralik, eski, "ucret", default);
+        Assert.Contains($"{427.13m:N2} TL", ozet);
+        Assert.Contains($"{370.35m:N2} TL", ozet);
+        Assert.DoesNotContain("06SCR102", ozet);
+        Assert.DoesNotContain(Kisi.ErisimBelirteci, ozet);
+        Assert.StartsWith("GET ", site.Yol);
+    }
+
     private sealed class Ornek(string icerik, HttpStatusCode kod = HttpStatusCode.OK) : HttpMessageHandler
     {
         public string? Yol { get; private set; }
