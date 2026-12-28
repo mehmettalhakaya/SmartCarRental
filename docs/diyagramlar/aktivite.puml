@@ -22,4 +22,3 @@ else (hayır)
 endif
 stop
 @enduml
-
