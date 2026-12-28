@@ -19,6 +19,7 @@ partial class AsistanPaneli
     {
         components = new System.ComponentModel.Container();
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AsistanPaneli));
+        baslik = new LabelControl();
         soruKarti = new PanelControl();
         soru = new TextEdit();
         durdur = new SimpleButton();
@@ -39,6 +40,20 @@ partial class AsistanPaneli
         yanitKarti.SuspendLayout();
         olcumSeridi.SuspendLayout();
         // baslik
+        baslik.AutoSizeMode = LabelAutoSizeMode.None;
+        baslik.Name = "baslik";
+        baslik.Location = new Point(28, 10);
+        baslik.Size = new Size(635, 51);
+        baslik.TabIndex = 1;
+        baslik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        baslik.Text = "Kiralama asistanı";
+        baslik.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        baslik.Appearance.Options.UseForeColor = true;
+        baslik.Appearance.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+        baslik.Appearance.Options.UseFont = true;
+        baslik.Appearance.Options.UseTextOptions = true;
+        baslik.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        baslik.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // ipucu
         // soruKarti
         soruKarti.Name = "soruKarti";
@@ -253,6 +268,7 @@ partial class AsistanPaneli
         Name = "AsistanPaneli";
         Appearance.BackColor = Color.FromArgb(243, 247, 253);
         Appearance.Options.UseBackColor = true;
+        Controls.Add(baslik);
         Controls.Add(soruKarti);
         Controls.Add(yanitKarti);
         ((System.ComponentModel.ISupportInitialize)olcumSeridi).EndInit();
@@ -267,6 +283,7 @@ partial class AsistanPaneli
     }
     #endregion
 
+    private LabelControl baslik;
     private PanelControl soruKarti;
     private TextEdit soru;
     private SimpleButton durdur;
