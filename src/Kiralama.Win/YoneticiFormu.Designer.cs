@@ -26,6 +26,7 @@ namespace Kiralama.Win {
         {
             components = new System.ComponentModel.Container();
             fluentDesignFormContainer1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
+            asistanPaneli1 = new AsistanPaneli();
             profilAyarlari1 = new ProfilAyarlari();
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             araclarMenusu = new DevExpress.XtraBars.Navigation.AccordionControlElement();
@@ -46,6 +47,7 @@ namespace Kiralama.Win {
             // fluentDesignFormContainer1
             //
             fluentDesignFormContainer1.Controls.Add(yonetimListesi1);
+            fluentDesignFormContainer1.Controls.Add(asistanPaneli1);
             fluentDesignFormContainer1.Controls.Add(profilAyarlari1);
             fluentDesignFormContainer1.Dock = DockStyle.Fill;
             fluentDesignFormContainer1.Location = new Point(173, 31);
@@ -53,6 +55,15 @@ namespace Kiralama.Win {
             fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
             fluentDesignFormContainer1.Size = new Size(920, 600);
             fluentDesignFormContainer1.TabIndex = 0;
+            //
+            // asistanPaneli1
+            //
+            asistanPaneli1.Dock = DockStyle.Fill;
+            asistanPaneli1.Location = new Point(0, 0);
+            asistanPaneli1.Name = "asistanPaneli1";
+            asistanPaneli1.Size = new Size(920, 600);
+            asistanPaneli1.TabIndex = 3;
+            asistanPaneli1.Visible = false;
             //
             // profilAyarlari1
             //
@@ -167,6 +178,7 @@ namespace Kiralama.Win {
         private DevExpress.XtraBars.Navigation.AccordionControlElement kazalarMenusu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
+        private AsistanPaneli asistanPaneli1;
         private ProfilAyarlari profilAyarlari1;
         private YonetimListesi yonetimListesi1;
     }
