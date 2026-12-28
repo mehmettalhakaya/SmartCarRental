@@ -502,6 +502,7 @@ partial class GirisFormu
         Appearance.BackColor = Color.FromArgb(255, 255, 255);
         Appearance.Options.UseBackColor = true;
         FormBorderStyle = FormBorderStyle.None;
+        Icon = (Icon)resources.GetObject("$this.Icon");
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MTK · Akıllı Araç Kiralama";
         MinimumSize = new Size(960, 624);

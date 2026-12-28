@@ -139,4 +139,5 @@
   <data name="sbLogin.ImageOptions.Image" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAqklEQVR4nM2VsQ2DMBBFrShVOqqIDMFEmYIKaiagjKgpXWSRdEg0WYAFENWLkFxYSBjb8ol86bq7V5z/fSt1loALkHnULRTc4qcZeISAtRnsgNdOfUxPEQO+OnqaGHAPLOuuU4M7M1SmBufA6IJHgVcBd2Aww7VKBT6C74KBN/D1qMny7fM8sI82q6gkHq/6b7sheCC91ElrqRDSUrHZWt51KTjoZb6mWP0A3P6OR/p8Cu4AAAAASUVORK5CYII=</value>
   </data>
+  <data name="$this.Icon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>Gorseller\MTK-Sedan.ico;System.Drawing.Icon, System.Drawing.Common</value></data>
 </root>
