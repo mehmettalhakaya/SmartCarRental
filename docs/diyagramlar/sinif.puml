@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+hide circle
+hide empty members
+class KullaniciFormu
+class KiralamaPaneli
+interface IKiralamaServisi {
+ + AraAsync()
+ + KiralaAsync()
+}
+class SiteHesapServisi
+class KiralamaTalebi {
+ + Hazirla()
+}
+class Rezervasyon {
+ + Toplam
+ + IptalEt()
+}
+class KiralamaAraligi {
+ + GunSayisi
+ + Cakisir()
+}
+KullaniciFormu *-right- KiralamaPaneli
+KiralamaPaneli --> IKiralamaServisi
+SiteHesapServisi ..|> IKiralamaServisi
+KiralamaPaneli --> KiralamaTalebi
+KiralamaTalebi ..> Rezervasyon : hesaplar
+Rezervasyon --> "1" KiralamaAraligi
+@enduml
+
