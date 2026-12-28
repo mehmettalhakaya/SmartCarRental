@@ -32,7 +32,13 @@ public sealed class Ollama : IDilModeli
                 $"İşlem yapma, bağlantı verme. Bilgi yoksa 'Bilmiyorum' de.\nKaynak: {bilgi}\nSoru: {soru}",
             options = new { temperature = 0, num_predict = 112, num_ctx = 2048 }
         };
-        using var yanit = await Yerel.PostAsJsonAsync("http://127.0.0.1:11434/api/generate", istek, iptal);
+        using var mesaj = new HttpRequestMessage(HttpMethod.Post, "http://127.0.0.1:11434/api/generate")
+        {
+            Content = JsonContent.Create(istek)
+        };
+        // Durdurulan üretimin bağlantısını bir sonraki deneyde kullanma.
+        mesaj.Headers.ConnectionClose = true;
+        using var yanit = await Yerel.SendAsync(mesaj, iptal).ConfigureAwait(false);
         yanit.EnsureSuccessStatusCode();
         var sonuc = await yanit.Content.ReadFromJsonAsync<Uretim>(iptal);
         if (sonuc is not { Giris: > 0, Cikis: > 0 } || string.IsNullOrWhiteSpace(sonuc.Metin))
