@@ -22,6 +22,7 @@ partial class GirisFormu
         bolmeler = new TableLayoutPanel();
         kapak = new Panel();
         otomobil = new LabelControl();
+        uygulama = new LabelControl();
         dataLayoutControl1 = new PanelControl();
         akisim = new FlowLayoutPanel();
         baslikSatiri = new XtraUserControl();
@@ -90,6 +91,7 @@ partial class GirisFormu
         kapak.BackgroundImageLayout = ImageLayout.Stretch;
         kapak.BackgroundImage = (Image)resources.GetObject("kapak.BackgroundImage");
         kapak.Controls.Add(otomobil);
+        kapak.Controls.Add(uygulama);
         // otomobil
         otomobil.AutoSizeMode = LabelAutoSizeMode.None;
         otomobil.Name = "otomobil";
@@ -101,6 +103,21 @@ partial class GirisFormu
         otomobil.ImageOptions.Alignment = ContentAlignment.MiddleCenter;
         otomobil.ImageOptions.Image = (Image)resources.GetObject("otomobil.ImageOptions.Image");
         // uygulama
+        uygulama.AutoSizeMode = LabelAutoSizeMode.None;
+        uygulama.Name = "uygulama";
+        uygulama.Location = new Point(8, 91);
+        uygulama.Size = new Size(504, 49);
+        uygulama.TabIndex = 4;
+        uygulama.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        uygulama.Text = "Akıllı Araç Kiralama";
+        uygulama.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+        uygulama.Appearance.Options.UseForeColor = true;
+        uygulama.Appearance.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+        uygulama.Appearance.Options.UseFont = true;
+        uygulama.Appearance.Options.UseTextOptions = true;
+        uygulama.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        uygulama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        uygulama.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
         // dataLayoutControl1
         dataLayoutControl1.Name = "dataLayoutControl1";
         dataLayoutControl1.Location = new Point(520, 0);
@@ -469,6 +486,7 @@ partial class GirisFormu
     private TableLayoutPanel bolmeler;
     private Panel kapak;
     private LabelControl otomobil;
+    private LabelControl uygulama;
     private PanelControl dataLayoutControl1;
     private FlowLayoutPanel akisim;
     private XtraUserControl baslikSatiri;
