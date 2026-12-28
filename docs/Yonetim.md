@@ -12,12 +12,21 @@ Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki men
 4. **Sil** ile seçilen plakayı onaylayın. İptal edilmiş olsa bile rezervasyon geçmişi bulunan araç silinemez.
 5. Bağlantı kesilirse kaydı tekrar göndermeden önce listeyi yenileyin. İşlem sonuçları ve uyarılar alt çubuktadır.
 
+## Ek hizmet işlemleri
+
+1. **Ek hizmetler → Hizmet ekle** ile yeni satır açın. Adı ve ücreti girip **Kaydet** düğmesine basın. Ücretsiz hizmet için ücreti sıfır bırakabilirsiniz.
+2. Bir satırı seçip **Düzenle** düğmesine basın. Ad veya ücret değişikliğini **Kaydet** ile onaylayın. **Vazgeç** sunucudaki listeyi yeniden yükler.
+3. **Sil** düğmesine bastığınızda hizmet adını kontrol edin. Rezervasyonda kullanılmış bir hizmeti silmeye çalışırsanız kayıt korunur ve alt çubukta nedeni görünür.
+
+Hizmet adı benzersiz olmalıdır. Baştaki ve sondaki boşluklar temizlendikten sonra ad 1–100 karakter olmalıdır. Kontrol karakterleri kabul edilmez. Ücret 0 ile 9.999.999.999,99 TL arasında olabilir ve en fazla iki ondalık basamak içerebilir.
+
+Fiyat değişikliği sonraki kiralamalara uygulanır. Mevcut rezervasyonların toplamı, kayıt sırasında `rezervasyon_hizmetleri.bedel` alanına yazılan tutarla hesaplanır.
+
 ## Diğer listeler
 
 | Liste | Kapsam |
 | --- | --- |
 | Müşteriler | Ortak sitedeki kullanıcı rolüne sahip tüm hesaplar, e-posta, aktiflik ve iptal edilenler dahil rezervasyon sayısı. Yönetici hesapları hariçtir. |
-| Ek hizmetler | Hizmet adı ve güncel ücret. |
 | Rezervasyonlar | Müşteri, plaka, alış ve dönüş tarihi, durum ve toplam ücret. Dönüş günü ücretlendirilmez. Kayıt anındaki günlük ücret ve ek hizmet bedelleri kullanılır. |
 | Kazalar | Rezervasyon, müşteri, plaka, açıklama, Türkiye saati ve fotoğraf sayısı. Listeye fotoğraf içeriği indirilmez. |
 
@@ -32,12 +41,17 @@ Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimList
 | Yöntem | Yol |
 | --- | --- |
 | GET | `/api/rental/admin/vehicles`, `/customers`, `/services`, `/reservations`, `/accidents` aynı yönetim önekiyle |
-| POST | `/api/rental/admin/vehicles` |
-| PUT, DELETE | `/api/rental/admin/vehicles/:id` |
+| POST | `/api/rental/admin/vehicles`, `/api/rental/admin/services` |
+| PUT, DELETE | `/api/rental/admin/vehicles/:id`, `/api/rental/admin/services/:id` |
+
+### Yayımlama sırası
+
+Önce mevcut Express uygulamasındaki [yönetim modülünü](../site/smartcar-admin.cjs) güncelleyip uygulamayı yeniden başlatın. Ardından yeni masaüstü sürümünü dağıtın. Modül zaten bağlıysa bağlantı betiğini tekrar çalıştırmayın. Mevcut MySQL şeması yeterlidir.
 
 ## Doğrulama
 
 - Proje kökünde `dotnet test Kiralama.slnx -c Release` ve `node --test site/*.test.cjs` komutlarıyla çevrimdışı testler çalışır.
+- [Yerel MySQL testi](Kiralama.md) hizmet ekleme, güncelleme, silme ve fiyat geçmişini de sınar. Geçici MySQL 8.4 örneğinde hizmet bedeli 250 TL’den 260 TL’ye çıkarıldığında mevcut rezervasyonun toplamı 4.700 TL kaldı. Yeni hizmet işlemleri canlı sunucuda denenmedi.
 - Canlıda beş liste oturumsuz isteğe 401, geçici normal kullanıcıya 403 döndürdü. Geçici hesap kaldırıldı.
 - Yönetim modülü gerçek MySQL bağlantısıyla işlem içinde sınandı. Ekleme, mükerrer plaka, güncelleme, okuma, silme ve olmayan kaydı silme denendi. Testler kalıcı kiralama verisi bırakmadı.
 - İlişkili testte üç gün × 750,50 TL + 199,25 TL = 2.450,75 TL sonucu alındı. Bir fotoğraf sayıldı ve yabancı anahtar araç silmeyi engelledi.

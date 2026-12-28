@@ -2,13 +2,20 @@ using System.ComponentModel;
 
 namespace Kiralama.Core;
 
-public sealed record AracSatiri
+public interface IDuzenlenebilir
+{
+    long Id { get; }
+    string SilmeSorusu { get; }
+}
+
+public sealed record AracSatiri : IDuzenlenebilir
 {
     [Browsable(false)] public long Id { get; init; }
     public string Plaka { get; set; } = "";
     public string Marka { get; set; } = "";
     public string Model { get; set; } = "";
     [DisplayName("Günlük ücret (₺)")] public decimal GunlukBedel { get; set; }
+    string IDuzenlenebilir.SilmeSorusu => $"{Plaka} plakalı araç silinsin mi?";
 
     public AracSatiri Dogrula()
     {
@@ -30,8 +37,29 @@ public sealed record MusteriSatiri([property: DisplayName("Hesap no")] int Id,
     [property: DisplayName("E-posta")] string Eposta, string Durum,
     [property: DisplayName("Rezervasyon sayısı")] int RezervasyonSayisi);
 
-public sealed record HizmetSatiri([property: Browsable(false)] long Id,
-    [property: DisplayName("Ek hizmet")] string Ad, [property: DisplayName("Ücret (₺)")] decimal Bedel);
+public sealed record HizmetSatiri : IDuzenlenebilir
+{
+    [Browsable(false)] public long Id { get; init; }
+    [DisplayName("Ek hizmet")] public string Ad { get; set; } = "";
+    [DisplayName("Ücret (₺)")] public decimal Bedel { get; set; }
+    string IDuzenlenebilir.SilmeSorusu => $"“{Ad}” adlı ek hizmet silinsin mi?";
+
+    public HizmetSatiri() { }
+
+    public HizmetSatiri(long id, string ad, decimal bedel) =>
+        (Id, Ad, Bedel) = (id, ad, bedel);
+
+    public HizmetSatiri Dogrula()
+    {
+        string giris = Ad ?? "";
+        string ad = giris.Trim();
+        if (ad.Length == 0 || ad.EnumerateRunes().Count() > 100 || giris.Any(char.IsControl))
+            throw new HesapHatasi("Hizmet adı 1–100 karakter olmalı ve kontrol karakteri içermemeli.");
+        if (Bedel is < 0 or > 9999999999.99m || decimal.Round(Bedel, 2) != Bedel)
+            throw new HesapHatasi("Hizmet ücreti 0 ile 9.999.999.999,99 TL arasında ve en fazla iki ondalık basamaklı olmalı.");
+        return this with { Ad = ad };
+    }
+}
 
 public sealed record RezervasyonSatiri([property: DisplayName("No")] long Id,
     [property: DisplayName("Müşteri")] string Musteri, string Plaka,
@@ -59,4 +87,6 @@ public interface IYonetimServisi
     Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal);
     Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal);
     Task SilAsync(Oturum oturum, long id, CancellationToken iptal);
+    Task<long> HizmetKaydetAsync(Oturum oturum, HizmetSatiri hizmet, CancellationToken iptal);
+    Task HizmetSilAsync(Oturum oturum, long id, CancellationToken iptal);
 }

@@ -21,8 +21,8 @@ function setup(execute = () => { throw Error('Beklenmeyen sorgu'); }) {
   return routes;
 }
 
-async function send(routes, method, body, id) {
-  const path = '/api/rental/admin/vehicles' + (id === undefined ? '' : '/:id');
+async function send(routes, method, body, id, resource = 'vehicles') {
+  const path = '/api/rental/admin/' + resource + (id === undefined ? '' : '/:id');
   const res = {
     statusCode: 200,
     status(code) { this.statusCode = code; return this; },
@@ -35,11 +35,68 @@ async function send(routes, method, body, id) {
 
 const car = { plaka: ' 34 abc 56 ', marka: ' Marka ', model: 'Model', gunlukBedel: 15.25 };
 
-test('Beş liste ve üç değişiklik için önce oturum, sonra yönetici denetlenir', () => {
+test('Beş liste ve altı değişiklik için önce oturum, sonra yönetici denetlenir', () => {
   const routes = setup();
-  assert.equal(routes.size, 8);
+  assert.equal(routes.size, 11);
   for (const name of ['vehicles', 'customers', 'reservations', 'accidents', 'services'])
     assert.ok(routes.has('get /api/rental/admin/' + name));
+});
+
+const service = { ad: '  Ek sürücü  ', bedel: 0 };
+const requestService = (routes, method, body, id) => send(routes, method, body, id, 'services');
+
+test('Ücretsiz hizmet eklenir, adı ve ücreti güncellenir, kullanılmadığında silinir', async () => {
+  const calls = [];
+  const routes = setup((sql, values) => {
+    calls.push([sql, values]);
+    return [{ insertId: 12, affectedRows: 1 }];
+  });
+  const added = await requestService(routes, 'post', service);
+  assert.equal(added.statusCode, 201);
+  assert.deepEqual(added.body, { id: 12 });
+  const name = 'Ç'.repeat(100);
+  const edited = await requestService(routes, 'put', { ad: name, bedel: 9999999999.99 }, '12');
+  assert.equal(edited.statusCode, 200);
+  assert.deepEqual(edited.body, { id: 12 });
+  const deleted = await requestService(routes, 'delete', null, '12');
+  assert.equal(deleted.statusCode, 200);
+  assert.deepEqual(deleted.body, { id: 12 });
+  assert.match(calls[0][0], /^INSERT INTO arac_kiralama\.ek_hizmetler .+VALUES \(\?, \?\)$/);
+  assert.match(calls[1][0], /^UPDATE arac_kiralama\.ek_hizmetler SET ad=\?, bedel=\? WHERE id=\?$/);
+  assert.match(calls[2][0], /^DELETE FROM arac_kiralama\.ek_hizmetler WHERE id=\?$/);
+  assert.deepEqual(calls.map(c => c[1]), [['Ek sürücü', '0.00'], [name, '9999999999.99', 12], [12]]);
+});
+
+test('Geçersiz hizmet adı, bedeli ve kimliği SQL çalıştırmaz', async () => {
+  let count = 0;
+  const routes = setup(() => { count++; });
+  const invalid = [
+    null, {}, ...['', '  ', 3, null, 'x'.repeat(101), 'x\ny', '\tAd', 'Ad\u007f'].map(ad => ({ ...service, ad })),
+    ...[-1, 0.001, 1e10, '10', null, NaN, Infinity].map(bedel => ({ ...service, bedel }))
+  ];
+  for (const body of invalid) {
+    assert.equal((await requestService(routes, 'post', body)).statusCode, 400);
+    assert.equal((await requestService(routes, 'put', body, '1')).statusCode, 400);
+  }
+  for (const id of ['0', '-1', '1.5', '01', '9007199254740993']) {
+    assert.equal((await requestService(routes, 'put', service, id)).statusCode, 400);
+    assert.equal((await requestService(routes, 'delete', null, id)).statusCode, 400);
+  }
+  assert.equal(count, 0);
+});
+
+test('Mükerrer ad ve rezervasyonda kullanılan ek hizmet farklı 409 yanıtları verir', async () => {
+  for (const method of ['post', 'put', 'delete']) {
+    const used = method === 'delete';
+    const code = used ? 'ER_ROW_IS_REFERENCED_2' : 'ER_DUP_ENTRY';
+    const routes = setup(() => { throw Object.assign(Error('internal'), { code }); });
+    const res = await requestService(routes, method, service, method === 'post' ? undefined : '5');
+    assert.equal(res.statusCode, 409);
+    assert.deepEqual(res.body, { code: used ? 'linked' : 'duplicate' });
+  }
+  const empty = setup(() => [{ affectedRows: 0 }]);
+  for (const method of ['put', 'delete'])
+    assert.equal((await requestService(empty, method, service, '5')).statusCode, 404);
 });
 
 test('Express bağlantısı yalnızca beklenen sürüme ve bir kez uygulanır', () => {

@@ -29,8 +29,18 @@ public partial class YoneticiFormu : XtraForm
         profilAyarlari1.OturumuKapat += Kapat;
         yonetimListesi1.OturumuKapat += Kapat;
         yonetimListesi1.GezisIzni += izin => yanMenu.Enabled = izin;
-        yonetimListesi1.Kaydet += (arac, iptal) => yonetim.KaydetAsync(oturum, arac, iptal);
-        yonetimListesi1.Sil += (id, iptal) => yonetim.SilAsync(oturum, id, iptal);
+        yonetimListesi1.Kaydet += (satir, iptal) => satir switch
+        {
+            AracSatiri arac => yonetim.KaydetAsync(oturum, arac, iptal),
+            HizmetSatiri hizmet => yonetim.HizmetKaydetAsync(oturum, hizmet, iptal),
+            _ => throw new HesapHatasi("Bu kayıt düzenlenemez.")
+        };
+        yonetimListesi1.Sil += (satir, iptal) => satir switch
+        {
+            AracSatiri => yonetim.SilAsync(oturum, satir.Id, iptal),
+            HizmetSatiri => yonetim.HizmetSilAsync(oturum, satir.Id, iptal),
+            _ => throw new HesapHatasi("Bu kayıt silinemez.")
+        };
 
         asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.YoneticiAsync(oturum, yonetim, konu, ct), Kapat);
         asistanMenusu.Click += (_, _) =>

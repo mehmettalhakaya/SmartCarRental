@@ -34,7 +34,7 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 | [![Araç tablosu ve işlem düğmeleri](docs/gorseller/yonetim.png)](docs/gorseller/yonetim.png) | [![Token karşılaştırma grafiği](docs/gorseller/analiz0.png)](docs/gorseller/analiz0.png) |
 
 - **Müşteri** tarih aralığına göre araç bulur, hizmetleri seçer, rezervasyon yapar ve geçmişini inceler. Uygun kayıtlarda iptal veya [fotoğraflı hasar bildirimi](docs/gorseller/hasar.png) yapabilir.
-- **Yönetici** araç ekler, arar ve düzenler. Rezervasyon geçmişi bulunmayan aracı silebilir. Müşterileri, hizmetleri, rezervasyonları ve kazaları ayrı listelerde görür.
+- **Yönetici** araç ekler, arar ve düzenler. Rezervasyon geçmişi bulunmayan aracı silebilir. Müşterileri, hizmetleri, rezervasyonları ve kazaları ayrı listelerde görür. Kaynak sürümde [ek hizmetleri de yönetebilir](docs/Yonetim.md#ek-hizmet-işlemleri). Bu özellik güncel yönetim API’sini gerektirir ve v1.1.2 paketlerinde bulunmaz.
 - **Her iki rol** [profil ayarlarını](docs/YoneticiProfili.png) değiştirebilir ve [kiralama asistanını](docs/gorseller/asistan.png) kullanabilir.
 
 ## Asistan ne kadar token kullanıyor?

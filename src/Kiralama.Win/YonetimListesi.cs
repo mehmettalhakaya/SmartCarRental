@@ -6,29 +6,29 @@ namespace Kiralama.Win;
 public partial class YonetimListesi : IslemPaneli
 {
     private Func<Task>? yenile;
-    private bool araclar;
-    private AracSatiri? taslak;
-    internal event Func<AracSatiri, CancellationToken, Task<long>>? Kaydet;
-    internal event Func<long, CancellationToken, Task>? Sil;
+    private string? kayitTuru;
+    private IDuzenlenebilir? taslak;
+    internal event Func<IDuzenlenebilir, CancellationToken, Task<long>>? Kaydet;
+    internal event Func<IDuzenlenebilir, CancellationToken, Task>? Sil;
     internal event Action<bool>? GezisIzni;
 
     public YonetimListesi()
     {
         InitializeComponent();
-        ekle.Click += (_, _) => Duzenle(new AracSatiri());
+        ekle.Click += (_, _) => Duzenle(null);
         duzenle.Click += (_, _) =>
         {
-            if (gridView.GetFocusedRow() is AracSatiri arac) Duzenle(arac);
+            if (gridView.GetFocusedRow() is IDuzenlenebilir satir) Duzenle(satir);
         };
         sil.Click += async (_, _) =>
         {
-            if (Mesgul || Sil == null || gridView.GetFocusedRow() is not AracSatiri arac) return;
-            if (XtraMessageBox.Show(this, $"{arac.Plaka} plakalı araç silinsin mi?", "Araç sil",
+            if (Mesgul || taslak != null || Sil == null || gridView.GetFocusedRow() is not IDuzenlenebilir satir) return;
+            if (XtraMessageBox.Show(this, satir.SilmeSorusu, $"{kayitTuru} sil",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
                 != DialogResult.Yes) return;
             await CalistirAsync(async () =>
             {
-                await Sil(arac.Id, Iptal);
+                await Sil(satir, Iptal);
                 if (!IsDisposed) await YenileAsync();
             });
         };
@@ -51,8 +51,8 @@ public partial class YonetimListesi : IslemPaneli
     private void Komutlar()
     {
         aramaAlani.Enabled = !Mesgul && taslak == null;
-        ekle.Enabled = araclar && !Mesgul && taslak == null;
-        duzenle.Enabled = sil.Enabled = ekle.Enabled && gridView.GetFocusedRow() is AracSatiri;
+        ekle.Enabled = gridControl.DataSource is IDuzenlenebilir[] && !Mesgul && taslak == null;
+        duzenle.Enabled = sil.Enabled = ekle.Enabled && gridView.GetFocusedRow() is IDuzenlenebilir;
         yenileDugmesi.Enabled = !Mesgul;
         kaydet.Enabled = !Mesgul && taslak != null;
         yenileDugmesi.Text = taslak == null ? "Yenile" : "Vazgeç";
@@ -60,15 +60,17 @@ public partial class YonetimListesi : IslemPaneli
 
     internal async Task ListeleAsync<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
     {
-        if (Mesgul) return;
+        if (Mesgul || taslak != null) return;
         sayfaBasligi.Text = baslik;
-        araclar = typeof(T) == typeof(AracSatiri);
-        ekle.Visible = duzenle.Visible = sil.Visible = araclar;
-        kaydet.Visible = araclar;
-        yenileDugmesi.Left = araclar ? sil.Right + ekle.Left : ekle.Left;
+        bool araclar = typeof(T) == typeof(AracSatiri);
+        bool hizmetler = typeof(T) == typeof(HizmetSatiri);
+        kayitTuru = araclar ? "Araç" : hizmetler ? "Hizmet" : null;
+        ekle.Text = $"{kayitTuru} ekle";
+        ekle.Visible = duzenle.Visible = sil.Visible = kaydet.Visible = kayitTuru != null;
+        yenileDugmesi.Left = kayitTuru != null ? sil.Right + ekle.Left : ekle.Left;
         aramaAlani.Text = "";
         aramaAlani.Properties.NullValuePrompt = araclar
-            ? "Araç, plaka, marka veya model ara…" : "Listede ara…";
+            ? "Araç, plaka, marka veya model ara…" : hizmetler ? "Hizmet ara…" : "Listede ara…";
         yenile = async () =>
         {
             var liste = await getir(Iptal);
@@ -124,21 +126,30 @@ public partial class YonetimListesi : IslemPaneli
 
     protected override void HataGoster(string mesaj) => durum.Text = mesaj;
 
-    private void Duzenle(AracSatiri arac)
+    private void Duzenle(IDuzenlenebilir? satir)
     {
-        if (!araclar || Mesgul || taslak != null) return;
+        if (gridControl.DataSource is not IDuzenlenebilir[] || Mesgul || taslak != null) return;
         GezisIzni?.Invoke(false);
         aramaAlani.Text = "";
-        taslak = arac with { };
-        Goster(new[] { taslak });
+        // Grid sütunlarını somut satır türünden üretir. Düzenleme asıl kaydı değiştirmez.
+        if (gridControl.DataSource is HizmetSatiri[])
+            TaslagiGoster(satir is HizmetSatiri hizmet ? hizmet with { } : new HizmetSatiri());
+        else
+            TaslagiGoster(satir is AracSatiri arac ? arac with { } : new AracSatiri());
         gridView.OptionsBehavior.ReadOnly = false;
         gridView.OptionsBehavior.Editable = true;
         gridView.OptionsCustomization.AllowFilter = false;
         durum.Text = "Hücreleri doldurup Kaydet’e basın. İptal etmek için Vazgeç’i seçin.";
         Komutlar();
         gridControl.Focus();
-        gridView.FocusedColumn = gridView.Columns[nameof(arac.Plaka)];
+        gridView.FocusedColumn = gridView.VisibleColumns[0];
         gridView.ShowEditor();
+    }
+
+    private void TaslagiGoster<T>(T satir) where T : IDuzenlenebilir
+    {
+        taslak = satir;
+        Goster(new[] { satir });
     }
 
     private void OkumayaDon()
@@ -165,8 +176,8 @@ public partial class YonetimListesi : IslemPaneli
             OkumayaDon();
             await YenileAsync();
             if (IsDisposed) return;
-            gridView.FocusedRowHandle = gridView.LocateByValue(nameof(AracSatiri.Id), id);
-            durum.Text = $"Araç kaydedildi.   •   {gridView.DataRowCount} kayıt";
+            gridView.FocusedRowHandle = gridView.LocateByValue(nameof(IDuzenlenebilir.Id), id);
+            durum.Text = $"{kayitTuru} kaydedildi.   •   {gridView.DataRowCount} kayıt";
         });
     }
 }

@@ -23,9 +23,15 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
             if (cevap.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 throw new OturumGecersiz();
             if (!cevap.IsSuccessStatusCode)
+            {
+                bool hizmet = yol == "services" || yol.StartsWith("services/", StringComparison.Ordinal);
                 throw new HesapHatasi(cevap.StatusCode switch
                 {
+                    HttpStatusCode.BadRequest when hizmet => "Ek hizmet adını ve ücretini kontrol edin.",
                     HttpStatusCode.BadRequest => "Araç bilgilerini kontrol edin.",
+                    HttpStatusCode.Conflict when hizmet && metot == HttpMethod.Delete =>
+                        "Rezervasyonda kullanılan ek hizmet silinemez.",
+                    HttpStatusCode.Conflict when hizmet => "Bu hizmet adı zaten kayıtlı.",
                     HttpStatusCode.Conflict when metot == HttpMethod.Delete =>
                         "Rezervasyonu bulunan araç silinemez.",
                     HttpStatusCode.Conflict => "Bu plaka zaten kayıtlı.",
@@ -33,6 +39,7 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
                     HttpStatusCode.TooManyRequests => "Bir süre bekleyip yeniden deneyin.",
                     _ => "Yönetim hizmetine erişilemiyor."
                 });
+            }
             return await cevap.Content.ReadFromJsonAsync<T>(iptal)
                 ?? throw new HesapHatasi("Site boş yanıt verdi.");
         }
@@ -59,21 +66,38 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
     public Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal) =>
         YonetimAsync<KazaSatiri[]>(oturum, HttpMethod.Get, "accidents", iptal);
 
-    public async Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal)
+    public Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal)
     {
         var a = arac.Dogrula();
-        ArgumentOutOfRangeException.ThrowIfNegative(a.Id);
-        var sonuc = await YonetimAsync<IslemSonucu>(oturum, a.Id == 0 ? HttpMethod.Post : HttpMethod.Put,
-            a.Id == 0 ? "vehicles" : $"vehicles/{a.Id}", iptal, new { a.Plaka, a.Marka, a.Model, a.GunlukBedel });
-        if (sonuc.Id <= 0 || (a.Id != 0 && a.Id != sonuc.Id))
-            throw new HesapHatasi("Araç kaydı doğrulanamadı. Listeyi yenileyin.");
+        return SatirKaydetAsync(oturum, "vehicles", a.Id, new { a.Plaka, a.Marka, a.Model, a.GunlukBedel }, iptal);
+    }
+
+    public Task<long> HizmetKaydetAsync(Oturum oturum, HizmetSatiri hizmet, CancellationToken iptal)
+    {
+        var h = hizmet.Dogrula();
+        return SatirKaydetAsync(oturum, "services", h.Id, new { h.Ad, h.Bedel }, iptal);
+    }
+
+    private async Task<long> SatirKaydetAsync(Oturum oturum, string yol, long id, object veri, CancellationToken iptal)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(id);
+        var sonuc = await YonetimAsync<IslemSonucu>(oturum, id == 0 ? HttpMethod.Post : HttpMethod.Put,
+            id == 0 ? yol : $"{yol}/{id}", iptal, veri);
+        if (sonuc.Id <= 0 || (id != 0 && id != sonuc.Id))
+            throw new HesapHatasi("Kayıt doğrulanamadı. Listeyi yenileyin.");
         return sonuc.Id;
     }
 
-    public async Task SilAsync(Oturum oturum, long id, CancellationToken iptal)
+    public Task SilAsync(Oturum oturum, long id, CancellationToken iptal) =>
+        SatirSilAsync(oturum, "vehicles", id, iptal);
+
+    public Task HizmetSilAsync(Oturum oturum, long id, CancellationToken iptal) =>
+        SatirSilAsync(oturum, "services", id, iptal);
+
+    private async Task SatirSilAsync(Oturum oturum, string yol, long id, CancellationToken iptal)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
-        var sonuc = await YonetimAsync<IslemSonucu>(oturum, HttpMethod.Delete, $"vehicles/{id}", iptal);
+        var sonuc = await YonetimAsync<IslemSonucu>(oturum, HttpMethod.Delete, $"{yol}/{id}", iptal);
         if (sonuc.Id != id) throw new HesapHatasi("Silme doğrulanamadı. Listeyi yenileyin.");
     }
 }

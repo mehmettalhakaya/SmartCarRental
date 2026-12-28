@@ -37,7 +37,96 @@ public sealed class YonetimTestleri
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.AraclarAsync(normal, default));
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.KaydetAsync(normal, Arac, default));
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.SilAsync(normal, 1, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetlerAsync(normal, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetKaydetAsync(normal, new(0, "Koltuk", 0), default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetSilAsync(normal, 1, default));
         Assert.Null(sunucu.Yol);
+    }
+
+    [Fact]
+    public async Task HizmetListesiDuzenlenebilirVeKuruslariKorur()
+    {
+        var sunucu = new Sunucu("""[{"id":5,"ad":"Koltuk","bedel":"100.25"}]""");
+        using var http = new HttpClient(sunucu);
+        var satir = Assert.Single(await new SiteHesapServisi(http).HizmetlerAsync(Admin, default));
+        Assert.Equal("GET /api/rental/admin/services", sunucu.Yol);
+        Assert.Equal(5, satir.Id);
+        Assert.Equal(100.25m, satir.Bedel);
+        var taslak = satir with { };
+        taslak.Ad = "Ek sürücü";
+        taslak.Bedel = 120m;
+        Assert.Equal("Koltuk", satir.Ad);
+        Assert.Contains("Ek sürücü", ((IDuzenlenebilir)taslak).SilmeSorusu);
+    }
+
+    [Fact]
+    public async Task HizmetKaydiEklemeGuncellemeVeSilmeYollariniKullanir()
+    {
+        var sunucu = new Sunucu("""{"id":17}""");
+        using var http = new HttpClient(sunucu);
+        var servis = new SiteHesapServisi(http);
+        var hizmet = new HizmetSatiri { Ad = "  Çocuk koltuğu  ", Bedel = 0 };
+        Assert.Equal(17, await servis.HizmetKaydetAsync(Admin, hizmet, default));
+        Assert.Equal("POST /api/rental/admin/services", sunucu.Yol);
+        var veri = JsonSerializer.Deserialize<JsonElement>(sunucu.Govde!);
+        Assert.Equal("Çocuk koltuğu", veri.GetProperty("ad").GetString());
+        Assert.Equal(0m, veri.GetProperty("bedel").GetDecimal());
+        Assert.False(veri.TryGetProperty("id", out _));
+        var guncel = hizmet with { Id = 17, Ad = new string('Ü', 100), Bedel = 9999999999.99m };
+        Assert.Equal(17, await servis.HizmetKaydetAsync(Admin, guncel, default));
+        Assert.Equal("PUT /api/rental/admin/services/17", sunucu.Yol);
+        veri = JsonSerializer.Deserialize<JsonElement>(sunucu.Govde!);
+        Assert.Equal(guncel.Ad, veri.GetProperty("ad").GetString());
+        Assert.Equal(guncel.Bedel, veri.GetProperty("bedel").GetDecimal());
+        await servis.HizmetSilAsync(Admin, 17, default);
+        Assert.Equal("DELETE /api/rental/admin/services/17", sunucu.Yol);
+        Assert.Null(sunucu.Govde);
+    }
+
+    [Fact]
+    public async Task GecersizHizmetAgIstegiYapmaz()
+    {
+        var sunucu = new Sunucu("{}");
+        using var http = new HttpClient(sunucu);
+        var servis = new SiteHesapServisi(http);
+        foreach (string ad in new[] { "", "  ", new string('a', 101), "A\nB", "\tAd", "Ad\u007f" })
+            await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetKaydetAsync(Admin, new(0, ad, 5), default));
+        foreach (decimal bedel in new[] { -1m, 0.001m, 10000000000m })
+            await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetKaydetAsync(Admin, new(5, "Koltuk", bedel), default));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => servis.HizmetSilAsync(Admin, 0, default));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
+            servis.HizmetKaydetAsync(Admin, new(-1, "Koltuk", 5), default));
+        Assert.Null(sunucu.Yol);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadRequest, "hizmet adını")]
+    [InlineData(HttpStatusCode.Conflict, "hizmet adı zaten kayıtlı")]
+    [InlineData(HttpStatusCode.NotFound, "bulunamadı")]
+    public async Task HizmetHatasiAracaAitMesajGostermez(HttpStatusCode kod, string mesaj)
+    {
+        using var http = new HttpClient(new Sunucu("{}", kod));
+        var servis = new SiteHesapServisi(http);
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() =>
+            servis.HizmetKaydetAsync(Admin, new(8, "Koltuk", 5), default));
+        Assert.Contains(mesaj, hata.Message);
+    }
+
+    [Fact]
+    public async Task KullanilanHizmetSilinemez()
+    {
+        using var http = new HttpClient(new Sunucu("{}", HttpStatusCode.Conflict));
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).HizmetSilAsync(Admin, 7, default));
+        Assert.Contains("Rezervasyonda kullanılan ek hizmet silinemez", hata.Message);
+    }
+
+    [Fact]
+    public async Task HizmetYanitindaFarkliKimlikReddedilir()
+    {
+        using var http = new HttpClient(new Sunucu("""{"id":2}"""));
+        var servis = new SiteHesapServisi(http);
+        await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetKaydetAsync(Admin, new(7, "Koltuk", 0), default));
+        await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetSilAsync(Admin, 7, default));
     }
 
     [Theory]

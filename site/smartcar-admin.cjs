@@ -61,6 +61,16 @@ function vehicle(body) {
   return [plate, brand, model, rate.toFixed(2)];
 }
 
+function service(body) {
+  const name = body?.ad;
+  const price = body?.bedel;
+  if (typeof name !== 'string' || /[\u0000-\u001f\u007f-\u009f]/.test(name)) return null;
+  const trimmed = name.trim();
+  if (!trimmed || [...trimmed].length > 100 || typeof price !== 'number' ||
+      !/^\d{1,10}(\.\d{1,2})?$/.test(String(price))) return null;
+  return [trimmed, price.toFixed(2)];
+}
+
 module.exports = function register(app, pool, authenticateToken, requireAdmin) {
   const guards = [authenticateToken, requireAdmin];
   for (const [name, sql] of Object.entries(queries)) {
@@ -99,4 +109,21 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
 
   app.delete(root + 'vehicles/:id', ...guards, byId((_, id) =>
     pool.execute('DELETE FROM arac_kiralama.araclar WHERE id=?', [id])));
+
+  app.post(root + 'services', ...guards, handle(async (req, res) => {
+    const values = service(req.body);
+    if (!values) return res.status(400).json({ code: 'invalid' });
+    const [row] = await pool.execute(
+      'INSERT INTO arac_kiralama.ek_hizmetler (ad, bedel) VALUES (?, ?)', values);
+    res.status(201).json({ id: row.insertId });
+  }));
+
+  app.put(root + 'services/:id', ...guards, byId((req, id) => {
+    const values = service(req.body);
+    return values && pool.execute(
+      'UPDATE arac_kiralama.ek_hizmetler SET ad=?, bedel=? WHERE id=?', [...values, id]);
+  }));
+
+  app.delete(root + 'services/:id', ...guards, byId((_, id) =>
+    pool.execute('DELETE FROM arac_kiralama.ek_hizmetler WHERE id=?', [id])));
 };
