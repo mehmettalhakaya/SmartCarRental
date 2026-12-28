@@ -20,6 +20,7 @@ partial class AsistanPaneli
         components = new System.ComponentModel.Container();
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AsistanPaneli));
         baslik = new LabelControl();
+        ipucu = new LabelControl();
         soruKarti = new PanelControl();
         soru = new TextEdit();
         durdur = new SimpleButton();
@@ -55,6 +56,20 @@ partial class AsistanPaneli
         baslik.Appearance.TextOptions.VAlignment = VertAlignment.Center;
         baslik.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // ipucu
+        ipucu.AutoSizeMode = LabelAutoSizeMode.None;
+        ipucu.Name = "ipucu";
+        ipucu.Location = new Point(30, 60);
+        ipucu.Size = new Size(862, 32);
+        ipucu.TabIndex = 2;
+        ipucu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        ipucu.Text = "Müsaitlik, fiyat, ek hizmet, iptal, hasar, geçmiş veya şifre hakkında bir soru sorun.";
+        ipucu.Appearance.ForeColor = Color.FromArgb(70, 89, 121);
+        ipucu.Appearance.Options.UseForeColor = true;
+        ipucu.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+        ipucu.Appearance.Options.UseFont = true;
+        ipucu.Appearance.Options.UseTextOptions = true;
+        ipucu.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+        ipucu.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         // soruKarti
         soruKarti.Name = "soruKarti";
         soruKarti.Location = new Point(27, 110);
@@ -269,6 +284,7 @@ partial class AsistanPaneli
         Appearance.BackColor = Color.FromArgb(243, 247, 253);
         Appearance.Options.UseBackColor = true;
         Controls.Add(baslik);
+        Controls.Add(ipucu);
         Controls.Add(soruKarti);
         Controls.Add(yanitKarti);
         ((System.ComponentModel.ISupportInitialize)olcumSeridi).EndInit();
@@ -284,6 +300,7 @@ partial class AsistanPaneli
     #endregion
 
     private LabelControl baslik;
+    private LabelControl ipucu;
     private PanelControl soruKarti;
     private TextEdit soru;
     private SimpleButton durdur;
