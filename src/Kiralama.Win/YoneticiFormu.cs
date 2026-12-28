@@ -61,6 +61,7 @@ public partial class YoneticiFormu : FluentDesignForm
     private Task Ac<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
     {
         profilAyarlari1.Visible = false;
+        asistanPaneli1.Visible = analizPaneli1.Visible = false;
         yonetimListesi1.Visible = true;
         return yonetimListesi1.ListeleAsync(baslik, getir);
     }
