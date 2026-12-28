@@ -16,6 +16,26 @@ public class AsistanTestleri
         }
     }
 
+    [Fact]
+    public async Task CevrimdisiIkenKaynakKalirSayacUydurulmaz()
+    {
+        var yanit = await new KiralamaAsistani(new Model(new HttpRequestException()))
+            .SorAsync("Kaza yaptım", true, default);
+        Assert.Contains("JPEG", yanit.Kaynak);
+        Assert.Null(yanit.Aciklama);
+        Assert.Null(yanit.Giris);
+        Assert.Null(yanit.Cikis);
+    }
+
+    [Fact]
+    public async Task DurdurmaHatayaDonusmez()
+    {
+        var dil = new Model();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            new KiralamaAsistani(dil).SorAsync("Kaza yaptım", true, new CancellationToken(true)));
+        Assert.Empty(dil.Istekler);
+    }
+
     [Theory]
     [InlineData("En ucuz araç hangisi?", false, "ucret")]
     [InlineData("Rezervasyonlarım nerede?", false, "kayit")]
