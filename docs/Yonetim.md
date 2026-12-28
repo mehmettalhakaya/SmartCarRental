@@ -1,6 +1,6 @@
 # 3. gün • Yönetici paneli
 
-Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki menüde beş liste ve hesap ayarları bulunur. Görsellerdeki kayıtlar yerel test verileridir. Uygulama ilk çalıştırmada veritabanına örnek veri yazmaz.
+Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki menüde beş liste, kiralama asistanı, token analizi ve hesap ayarları bulunur. Yönetim düğmesine tıklayarak menüyü daraltıp genişletebilirsiniz. Sağ üstteki arama alanı açık listedeki kayıtları süzer. Aramayı temizlemek için metni silin. Görsellerdeki kayıtlar yerel test verileridir. Uygulama ilk çalıştırmada veritabanına örnek veri yazmaz.
 
 ![Örnek araç listesi](gorseller/araclar.png)
 
@@ -25,7 +25,7 @@ Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki men
 
 ## Tasarım ve bağlantı
 
-Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimListesi.cs` tasarımında DevExpress RibbonControl, GridControl ve durum çubuğu düzenlenir. Sütunlar seçilen listenin veri modelinden gelir. Profil düzeni `ProfilAyarlari.cs` içindedir. İki kullanıcı denetimi mevcut formda çalışır.
+Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimListesi.cs` tasarımında DevExpress SimpleButton düğmeleri, arama alanı, GridControl ve durum satırı düzenlenir. Sütunlar seçilen listenin veri modelinden gelir. Profil düzeni `ProfilAyarlari.cs` içindedir. İki kullanıcı denetimi mevcut formda çalışır.
 
 `IYonetimServisi` sözleşmesini `SiteHesapServisi` uygular. İstekler siteye HTTPS üzerinden oturum belirteci ile gider. Veritabanı bağlantısı sunucudadır. `site/integrate-admin.cjs` mevcut Express kaynağında yönetim modülünü bağlar. `site/smartcar-admin.cjs` her istek için önce site oturumunu, ardından yönetici yetkisini kontrol eder.
 
