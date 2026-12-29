@@ -103,10 +103,26 @@ async function main() {
     assert.equal((await request(other.uid,target,Buffer.from('abc'))).status,400);
     assert.equal((await request(winner.uid,target,report(new Date()))).status,404);
     assert.equal((await request(other.uid,target,report(new Date(Date.now()-86400000)))).status,400);
-    assert.equal((await request(other.uid,target,report(new Date()))).status,201);
+    const damage = await request(other.uid,target,report(new Date()));
+    assert.equal(damage.status,201);
     assert.equal((await request(other.uid,'bookings/'+current.data.id+'/cancel',{})).status,409);
     const [[saved]] = await pool.query('SELECT icerik FROM hasar_fotograflari');
     assert.equal((await sharp(saved.icerik).metadata()).format,'jpeg');
+    const second = await sharp(png).negate().jpeg().toBuffer();
+    await pool.execute('INSERT INTO hasar_fotograflari(kaza_id,tur,icerik) VALUES (?,?,?)',
+      [damage.data.id, 'image/jpeg', second]);
+    const photos = 'http://127.0.0.1:' + server.address().port + '/api/rental/admin/accidents/';
+    const photo = (id, uid = 100) => fetch(photos + id + '/photo', {headers: {'X-Test-User': String(uid)}});
+    assert.equal((await photo(damage.data.id, other.uid)).status, 403);
+    assert.equal((await photo('01')).status, 400);
+    assert.equal((await photo(damage.data.id + 1)).status, 404);
+    const result = await photo(damage.data.id);
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get('content-type'), 'image/jpeg');
+    assert.equal(result.headers.get('cache-control'), 'no-store');
+    assert.equal(result.headers.get('x-content-type-options'), 'nosniff');
+    assert.deepEqual(Buffer.from(await result.arrayBuffer()), saved.icerik);
+    console.log('OK first photo, JPEG headers, 200, 403, 400, 404');
     console.log('OK price, ownership, adjacent, cancellation, damage, JPEG');
   } finally { server.close(); await pool.end(); }
 }

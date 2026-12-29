@@ -29,6 +29,7 @@ public partial class YoneticiFormu : XtraForm
         profilAyarlari1.OturumuKapat += Kapat;
         yonetimListesi1.OturumuKapat += Kapat;
         yonetimListesi1.GezisIzni += izin => yanMenu.Enabled = izin;
+        yonetimListesi1.FotografGetir += (id, iptal) => yonetim.FotografAsync(oturum, id, iptal);
         yonetimListesi1.Kaydet += (satir, iptal) => satir switch
         {
             AracSatiri arac => yonetim.KaydetAsync(oturum, arac, iptal),

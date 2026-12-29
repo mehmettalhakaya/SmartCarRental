@@ -26,6 +26,7 @@ partial class YonetimListesi
         duzenle = new SimpleButton();
         sil = new SimpleButton();
         yenileDugmesi = new SimpleButton();
+        fotografGoster = new SimpleButton();
         kaydet = new SimpleButton();
         liste = new PanelControl();
         gridControl = new DevExpress.XtraGrid.GridControl();
@@ -94,6 +95,7 @@ partial class YonetimListesi
         komutlar.Controls.Add(duzenle);
         komutlar.Controls.Add(sil);
         komutlar.Controls.Add(yenileDugmesi);
+        komutlar.Controls.Add(fotografGoster);
         komutlar.Controls.Add(kaydet);
         // ekle
         ekle.Name = "ekle";
@@ -199,6 +201,27 @@ partial class YonetimListesi
         yenileDugmesi.ImageOptions.Image = (Image)resources.GetObject("yenileDugmesi.ImageOptions.Image");
         yenileDugmesi.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
         yenileDugmesi.ImageOptions.ImageToTextIndent = 10;
+        //
+        // fotografGoster
+        //
+        fotografGoster.Name = "fotografGoster";
+        fotografGoster.Location = new Point(150, 10);
+        fotografGoster.Size = new Size(180, 42);
+        fotografGoster.TabIndex = 9;
+        fotografGoster.Text = "Fotoğrafı göster";
+        fotografGoster.Enabled = false;
+        fotografGoster.Visible = false;
+        fotografGoster.ButtonStyle = BorderStyles.NoBorder;
+        fotografGoster.Appearance.BackColor = Color.White;
+        fotografGoster.Appearance.Options.UseBackColor = true;
+        fotografGoster.Appearance.ForeColor = Color.FromArgb(16, 28, 48);
+        fotografGoster.Appearance.Options.UseForeColor = true;
+        fotografGoster.Appearance.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Regular);
+        fotografGoster.Appearance.Options.UseFont = true;
+        fotografGoster.AppearanceHovered.BackColor = Color.FromArgb(222, 236, 255);
+        fotografGoster.AppearanceHovered.Options.UseBackColor = true;
+        fotografGoster.AppearancePressed.BackColor = Color.FromArgb(205, 223, 246);
+        fotografGoster.AppearancePressed.Options.UseBackColor = true;
         // kaydet
         kaydet.Name = "kaydet";
         kaydet.Location = new Point(547, 10);
@@ -361,6 +384,7 @@ partial class YonetimListesi
     private SimpleButton duzenle;
     private SimpleButton sil;
     private SimpleButton yenileDugmesi;
+    private SimpleButton fotografGoster;
     private SimpleButton kaydet;
     private PanelControl liste;
     private DevExpress.XtraGrid.GridControl gridControl;

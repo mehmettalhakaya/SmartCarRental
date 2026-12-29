@@ -32,15 +32,22 @@ Fiyat değişikliği sonraki kiralamalara uygulanır. Mevcut rezervasyonların t
 
 ![Örnek rezervasyon listesi](gorseller/rezervasyonlar.png)
 
+## Hasar fotoğrafı
+
+**Kazalar** listesinden fotoğrafı bulunan bir kaydı seçip **Fotoğrafı göster** düğmesine basın. Pencere başlığındaki plaka ve kaza numarası seçtiğiniz kaydı gösterir. Fotoğraf yoksa veya liste boşsa düğme devre dışı kalır.
+
+Uygulama yalnızca düğmeye bastığınızda seçilen kazanın ilk fotoğrafını indirir. Sunucu yönetici yetkisini yeniden kontrol eder ve JPEG yanıtını `Cache-Control: no-store` ile gönderir. Masaüstü uygulaması indirmeyi 5 MiB ile sınırlar ve fotoğrafı diske kaydetmeden DevExpress `PictureEdit` içinde açar.
+
 ## Tasarım ve bağlantı
 
-Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimListesi.cs` tasarımında DevExpress SimpleButton düğmeleri, arama alanı, GridControl ve durum satırı düzenlenir. Sütunlar seçilen listenin veri modelinden gelir. Profil düzeni `ProfilAyarlari.cs` içindedir. İki kullanıcı denetimi mevcut formda çalışır.
+Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimListesi.cs` tasarımında DevExpress SimpleButton düğmeleri, arama alanı, GridControl ve durum satırı düzenlenir. Sütunlar seçilen listenin veri modelinden gelir. Profil düzeni `ProfilAyarlari.cs` içindedir. `HasarFotografi.cs` kullanıcı denetimi bir `XtraDialog` penceresinde açılır.
 
 `IYonetimServisi` sözleşmesini `SiteHesapServisi` uygular. İstekler siteye HTTPS üzerinden oturum belirteci ile gider. Veritabanı bağlantısı sunucudadır. `site/integrate-admin.cjs` mevcut Express kaynağında yönetim modülünü bağlar. `site/smartcar-admin.cjs` her istek için önce site oturumunu, ardından yönetici yetkisini kontrol eder.
 
 | Yöntem | Yol |
 | --- | --- |
 | GET | `/api/rental/admin/vehicles`, `/customers`, `/services`, `/reservations`, `/accidents` aynı yönetim önekiyle |
+| GET | `/api/rental/admin/accidents/:id/photo` yolunda `:id` kaza numarasıdır. |
 | POST | `/api/rental/admin/vehicles`, `/api/rental/admin/services` |
 | PUT, DELETE | `/api/rental/admin/vehicles/:id`, `/api/rental/admin/services/:id` |
 
@@ -51,6 +58,7 @@ Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimList
 ## Doğrulama
 
 - Proje kökünde `dotnet test Kiralama.slnx -c Release` ve `node --test site/*.test.cjs` komutlarıyla çevrimdışı testler çalışır.
+- Geçici MySQL 8.4 örneğinde aynı kazaya iki fotoğraf eklendi. Yönetici ilk JPEG’i aldı (200). Bildirimi yapan normal kullanıcıya erişim reddedildi (403). Geçersiz kaza numarası 400, bulunmayan fotoğraf 404 döndürdü. Yerel arayüzde örnek JPEG açıldı. Canlı sunucuda fotoğraf görüntüleme denenmedi.
 - [Yerel MySQL testi](Kiralama.md) hizmet ekleme, güncelleme, silme ve fiyat geçmişini de sınar. Geçici MySQL 8.4 örneğinde hizmet bedeli 250 TL’den 260 TL’ye çıkarıldığında mevcut rezervasyonun toplamı 4.700 TL kaldı. Yeni hizmet işlemleri canlı sunucuda denenmedi.
 - Canlıda beş liste oturumsuz isteğe 401, geçici normal kullanıcıya 403 döndürdü. Geçici hesap kaldırıldı.
 - Yönetim modülü gerçek MySQL bağlantısıyla işlem içinde sınandı. Ekleme, mükerrer plaka, güncelleme, okuma, silme ve olmayan kaydı silme denendi. Testler kalıcı kiralama verisi bırakmadı.

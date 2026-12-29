@@ -10,6 +10,7 @@ public partial class YonetimListesi : IslemPaneli
     private IDuzenlenebilir? taslak;
     internal event Func<IDuzenlenebilir, CancellationToken, Task<long>>? Kaydet;
     internal event Func<IDuzenlenebilir, CancellationToken, Task>? Sil;
+    internal event Func<long, CancellationToken, Task<byte[]>>? FotografGetir;
     internal event Action<bool>? GezisIzni;
 
     public YonetimListesi()
@@ -38,6 +39,7 @@ public partial class YonetimListesi : IslemPaneli
             await CalistirAsync(YenileAsync);
         };
         kaydet.Click += async (_, _) => await KaydetAsync();
+        fotografGoster.Click += async (_, _) => await CalistirAsync(FotografGosterAsync);
         aramaAlani.EditValueChanged += (_, _) =>
         {
             if (Mesgul || taslak != null) return;
@@ -46,6 +48,7 @@ public partial class YonetimListesi : IslemPaneli
             Komutlar();
         };
         gridView.FocusedRowChanged += (_, _) => Komutlar();
+        gridView.ColumnFilterChanged += (_, _) => Komutlar();
     }
 
     private void Komutlar()
@@ -55,7 +58,19 @@ public partial class YonetimListesi : IslemPaneli
         duzenle.Enabled = sil.Enabled = ekle.Enabled && gridView.GetFocusedRow() is IDuzenlenebilir;
         yenileDugmesi.Enabled = !Mesgul;
         kaydet.Enabled = !Mesgul && taslak != null;
+        fotografGoster.Enabled = !Mesgul && gridView.GetFocusedRow() is KazaSatiri { FotografSayisi: > 0 };
         yenileDugmesi.Text = taslak == null ? "Yenile" : "Vazgeç";
+    }
+
+    private async Task FotografGosterAsync()
+    {
+        if (FotografGetir == null || gridView.GetFocusedRow() is not KazaSatiri { FotografSayisi: > 0 } kaza)
+            return;
+        durum.Text = "Fotoğraf yükleniyor…";
+        var veri = await FotografGetir(kaza.Id, Iptal);
+        Iptal.ThrowIfCancellationRequested();
+        durum.Text = $"{gridView.DataRowCount} kayıt";
+        HasarFotografi.Goster(this, veri, $"Hasar fotoğrafı • {kaza.Plaka} • Kaza no {kaza.Id}");
     }
 
     internal async Task ListeleAsync<T>(string baslik, Func<CancellationToken, Task<T[]>> getir)
@@ -67,6 +82,7 @@ public partial class YonetimListesi : IslemPaneli
         kayitTuru = araclar ? "Araç" : hizmetler ? "Hizmet" : null;
         ekle.Text = $"{kayitTuru} ekle";
         ekle.Visible = duzenle.Visible = sil.Visible = kaydet.Visible = kayitTuru != null;
+        fotografGoster.Visible = typeof(T) == typeof(KazaSatiri);
         yenileDugmesi.Left = kayitTuru != null ? sil.Right + ekle.Left : ekle.Left;
         aramaAlani.Text = "";
         aramaAlani.Properties.NullValuePrompt = araclar

@@ -24,7 +24,7 @@ Bu ekran yalnızca oturum açan müşterinin kayıtlarını getirir. Güncel dur
 
 Aktif veya tamamlanmış bir kiralamayı seçin. **Hasar bildir** ile olayın Türkiye saatini ve açıklamasını girin. Olay zamanı kiralama aralığında olmalı ve gelecekte olmamalıdır. **Fotoğraf seç ve gönder** ile JPEG veya PNG seçip gönderimi onaylayın. Vazgeçmek için **Vazgeç** düğmesini kullanın.
 
-Her bildirim tek fotoğraf alır. Uygulama 5 MiB, sunucu ayrıca 25 megapiksel sınırı uygular. Sunucu görüntüyü açar, yönünü düzeltir, uzun kenarını en çok 2.048 piksele indirir ve konum bilgisi taşımayan JPEG olarak saklar. Kaza ve fotoğraf aynı veritabanı işleminde kaydedilir. Yönetici listesinde fotoğraf sayısı görünür.
+Her bildirim tek fotoğraf alır. Uygulama 5 MiB, sunucu ayrıca 25 megapiksel sınırı uygular. Sunucu görüntüyü açar, yönünü düzeltir, uzun kenarını en çok 2.048 piksele indirir ve konum bilgisi taşımayan JPEG olarak saklar. Kaza ve fotoğraf aynı veritabanı işleminde kaydedilir. Yönetici listesinde fotoğraf sayısı görünür. Yönetici, [Kazalar listesinden fotoğrafı açabilir](Yonetim.md#hasar-fotoğrafı).
 
 ![Hasar bildirimi](gorseller/hasar.png)
 

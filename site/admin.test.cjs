@@ -7,14 +7,15 @@ const integrate = require('./integrate-admin.cjs');
 function setup(execute = () => { throw Error('Beklenmeyen sorgu'); }) {
   const routes = new Map();
   const app = {};
-  const session = () => {};
-  const admin = () => {};
+  const session = (req, res, next) => next();
+  const admin = (req, res, next) => req.role === 'admin' ? next() : res.status(403).json({ code: 'forbidden' });
   for (const method of ['get', 'post', 'put', 'delete']) {
     app[method] = (url, ...handlers) => {
       assert.equal(handlers[0], session);
       assert.equal(handlers[1], admin);
       assert.equal(handlers.length, 3);
-      routes.set(method + ' ' + url, handlers[2]);
+      routes.set(method + ' ' + url, (req, res) =>
+        handlers[0](req, res, () => handlers[1](req, res, () => handlers[2](req, res))));
     };
   }
   register(app, { execute }, session, admin);
@@ -29,17 +30,60 @@ async function send(routes, method, body, id, resource = 'vehicles') {
     set(name, value) { assert.equal(name, 'Cache-Control'); assert.equal(value, 'no-store'); },
     json(value) { this.body = value; }
   };
-  await routes.get(method + ' ' + path)({ body, params: { id } }, res);
+  await routes.get(method + ' ' + path)({ role: 'admin', body, params: { id } }, res);
   return res;
 }
 
 const car = { plaka: ' 34 abc 56 ', marka: ' Marka ', model: 'Model', gunlukBedel: 15.25 };
 
-test('Beş liste ve altı değişiklik için önce oturum, sonra yönetici denetlenir', () => {
+test('Beş liste, bir fotoğraf ve altı değişiklik için önce oturum, sonra yönetici denetlenir', () => {
   const routes = setup();
-  assert.equal(routes.size, 11);
+  assert.equal(routes.size, 12);
+  assert.ok(routes.has('get /api/rental/admin/accidents/:id/photo'));
   for (const name of ['vehicles', 'customers', 'reservations', 'accidents', 'services'])
     assert.ok(routes.has('get /api/rental/admin/' + name));
+});
+
+async function photo(routes, id, role = 'admin') {
+  const res = {
+    statusCode: 200, headers: {},
+    status(code) { this.statusCode = code; return this; },
+    set(name, value) { this.headers[name] = value; },
+    json(value) { this.body = value; },
+    send(value) { this.body = value; }
+  };
+  await routes.get('get /api/rental/admin/accidents/:id/photo')({ role, params: { id } }, res);
+  return res;
+}
+
+test('Yöneticiye kazanın ilk fotoğrafı JPEG olarak ve önbelleğe kapalı döner', async () => {
+  const bytes = Buffer.from([255, 216, 255, 217]);
+  const routes = setup((sql, values) => {
+    assert.match(sql, /WHERE kaza_id=\? ORDER BY id ASC LIMIT 1$/);
+    assert.deepEqual(values, [7]);
+    return [[{ icerik: bytes }]];
+  });
+  const res = await photo(routes, '7');
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, bytes);
+  assert.equal(res.headers['Content-Type'], 'image/jpeg');
+  assert.equal(res.headers['Cache-Control'], 'no-store');
+  assert.equal(res.headers['X-Content-Type-Options'], 'nosniff');
+});
+
+test('Fotoğraf yoksa 404 döner', async () => {
+  const res = await photo(setup(() => [[]]), '7');
+  assert.equal(res.statusCode, 404);
+  assert.deepEqual(res.body, { code: 'missing' });
+});
+
+test('Normal kullanıcı ve geçersiz kaza kimliği için fotoğraf sorgulanmaz', async () => {
+  let count = 0;
+  const routes = setup(() => { count++; });
+  assert.equal((await photo(routes, '7', 'user')).statusCode, 403);
+  for (const id of ['0', '-1', '01', '1.5', '7x', '9007199254740993'])
+    assert.equal((await photo(routes, id)).statusCode, 400);
+  assert.equal(count, 0);
 });
 
 const service = { ad: '  Ek sürücü  ', bedel: 0 };

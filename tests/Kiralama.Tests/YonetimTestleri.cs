@@ -15,6 +15,7 @@ public sealed class YonetimTestleri
     {
         public string? Yol { get; private set; }
         public string? Govde { get; private set; }
+        public HttpContent? Icerik { get; init; }
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req, CancellationToken token)
         {
@@ -23,7 +24,7 @@ public sealed class YonetimTestleri
             Assert.Equal("Bearer test", req.Headers.Authorization?.ToString());
             Yol = $"{req.Method} {req.RequestUri.AbsolutePath}";
             Govde = req.Content == null ? null : await req.Content.ReadAsStringAsync(token);
-            return new HttpResponseMessage(kod) { Content = new StringContent(yanit) };
+            return new HttpResponseMessage(kod) { Content = Icerik ?? new StringContent(yanit) };
         }
     }
 
@@ -40,7 +41,80 @@ public sealed class YonetimTestleri
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetlerAsync(normal, default));
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetKaydetAsync(normal, new(0, "Koltuk", 0), default));
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.HizmetSilAsync(normal, 1, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => servis.FotografAsync(normal, 1, default));
         Assert.Null(sunucu.Yol);
+    }
+
+    private sealed class UzunluguBilinmeyenAkis(byte[] veri) : MemoryStream(veri)
+    {
+        public override bool CanSeek => false;
+    }
+
+    private static Sunucu FotografSunucusu(byte[] veri, bool uzunlukBiliniyor = true)
+    {
+        HttpContent icerik = uzunlukBiliniyor
+            ? new ByteArrayContent(veri) : new StreamContent(new UzunluguBilinmeyenAkis(veri));
+        icerik.Headers.ContentType = new("image/jpeg");
+        return new Sunucu("") { Icerik = icerik };
+    }
+
+    [Fact]
+    public async Task FotografBesMiBSinirindaBaytOlarakOkunur()
+    {
+        byte[] veri = new byte[5 * 1024 * 1024];
+        veri[0] = 0xff;
+        veri[1] = 0xd8;
+        veri[2] = 0xff;
+        var sunucu = FotografSunucusu(veri);
+        using var http = new HttpClient(sunucu);
+        var sonuc = await new SiteHesapServisi(http).FotografAsync(Admin, 17, default);
+        Assert.Equal("GET /api/rental/admin/accidents/17/photo", sunucu.Yol);
+        Assert.Equal(veri, sonuc);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task FotografBesMiBiAsarsaIndirmeReddedilir(bool uzunlukBiliniyor)
+    {
+        var sunucu = FotografSunucusu(new byte[5 * 1024 * 1024 + 1], uzunlukBiliniyor);
+        Assert.Equal(uzunlukBiliniyor, sunucu.Icerik!.Headers.ContentLength.HasValue);
+        using var http = new HttpClient(sunucu);
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() =>
+            new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+        Assert.Contains("5 MiB", hata.Message);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.Forbidden)]
+    [InlineData(HttpStatusCode.Unauthorized)]
+    public async Task FotografYetkisiReddedilirseOturumKapanir(HttpStatusCode kod)
+    {
+        using var http = new HttpClient(new Sunucu("", kod));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+    }
+
+    [Fact]
+    public async Task EksikFotografVeGecersizKimlikAyirtEdilir()
+    {
+        var sunucu = new Sunucu("", HttpStatusCode.NotFound);
+        using var http = new HttpClient(sunucu);
+        var servis = new SiteHesapServisi(http);
+        foreach (var id in new long[] { -1, 0 })
+            await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => servis.FotografAsync(Admin, id, default));
+        Assert.Null(sunucu.Yol);
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => servis.FotografAsync(Admin, 1, default));
+        Assert.Contains("Fotoğraf bulunamadı", hata.Message);
+    }
+
+    [Fact]
+    public async Task FotografYerineMetinVeyaBozukBaslikKabulEdilmez()
+    {
+        foreach (var sunucu in new[] { new Sunucu("metin"), FotografSunucusu([]), FotografSunucusu([1, 2, 3]) })
+        {
+            using var http = new HttpClient(sunucu);
+            await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+        }
     }
 
     [Fact]

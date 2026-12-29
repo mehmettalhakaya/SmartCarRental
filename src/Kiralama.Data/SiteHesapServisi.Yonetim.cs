@@ -10,12 +10,18 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
 {
     private sealed record IslemSonucu(long Id);
 
+    private static HttpRequestMessage YonetimIstegi(Oturum oturum, HttpMethod metot, string yol)
+    {
+        if (oturum.Rol != Rol.Yonetici) throw new OturumGecersiz();
+        var istek = new HttpRequestMessage(metot, "https://mtkaya.me/api/rental/admin/" + yol);
+        istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
+        return istek;
+    }
+
     private async Task<T> YonetimAsync<T>(Oturum oturum, HttpMethod metot, string yol,
         CancellationToken iptal, object? veri = null)
     {
-        if (oturum.Rol != Rol.Yonetici) throw new OturumGecersiz();
-        using var istek = new HttpRequestMessage(metot, "https://mtkaya.me/api/rental/admin/" + yol);
-        istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
+        using var istek = YonetimIstegi(oturum, metot, yol);
         if (veri != null) istek.Content = JsonContent.Create(veri);
         try
         {
@@ -65,6 +71,44 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
 
     public Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal) =>
         YonetimAsync<KazaSatiri[]>(oturum, HttpMethod.Get, "accidents", iptal);
+
+    public async Task<byte[]> FotografAsync(Oturum oturum, long kazaId, CancellationToken iptal)
+    {
+        const int sinir = 5 * 1024 * 1024;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kazaId);
+        using var istek = YonetimIstegi(oturum, HttpMethod.Get, $"accidents/{kazaId}/photo");
+        using var sure = CancellationTokenSource.CreateLinkedTokenSource(iptal);
+        sure.CancelAfter(istemci.Timeout);
+        try
+        {
+            using var cevap = await istemci.SendAsync(istek, HttpCompletionOption.ResponseHeadersRead, sure.Token);
+            if (cevap.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                throw new OturumGecersiz();
+            if (cevap.StatusCode == HttpStatusCode.NotFound)
+                throw new HesapHatasi("Fotoğraf bulunamadı. Listeyi yenileyin.");
+            if (cevap.StatusCode != HttpStatusCode.OK)
+                throw new HesapHatasi("Hasar fotoğrafı alınamadı.");
+            var icerik = cevap.Content;
+            if (!string.Equals(icerik.Headers.ContentType?.MediaType, "image/jpeg", StringComparison.OrdinalIgnoreCase))
+                throw new HesapHatasi("Site JPEG fotoğraf göndermedi.");
+
+            // Boyut başlığı olmasa da indirme sırasında sınırı uygula.
+            await icerik.LoadIntoBufferAsync(sinir, sure.Token);
+            var veri = await icerik.ReadAsByteArrayAsync(sure.Token);
+            if (veri is not [0xff, 0xd8, 0xff, ..])
+                throw new HesapHatasi("Fotoğraf verisi geçersiz.");
+            return veri;
+        }
+        catch (HttpRequestException hata) when (hata.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded)
+        {
+            throw new HesapHatasi("Fotoğraf 5 MiB sınırını aşıyor.");
+        }
+        catch (HttpRequestException) { throw new HesapHatasi("Fotoğraf indirilemedi."); }
+        catch (OperationCanceledException) when (!iptal.IsCancellationRequested)
+        {
+            throw new HesapHatasi("Fotoğraf indirme süresi doldu.");
+        }
+    }
 
     public Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal)
     {

@@ -48,6 +48,11 @@ function handle(action) {
   };
 }
 
+function readId(value) {
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id > 0 && String(id) === value ? id : null;
+}
+
 function vehicle(body) {
   const clean = v => typeof v === 'string' ? v.trim() : '';
   const plate = clean(body?.plaka).toUpperCase().replace(/ /g, '');
@@ -80,6 +85,17 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
     }));
   }
 
+  app.get(root + 'accidents/:id/photo', ...guards, handle(async (req, res) => {
+    const id = readId(req.params.id);
+    if (!id) return res.status(400).json({ code: 'invalid' });
+    const [[photo]] = await pool.execute(
+      'SELECT icerik FROM arac_kiralama.hasar_fotograflari WHERE kaza_id=? ORDER BY id ASC LIMIT 1', [id]);
+    if (!photo) return res.status(404).json({ code: 'missing' });
+    res.set('Content-Type', 'image/jpeg');
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.send(photo.icerik);
+  }));
+
   app.post(root + 'vehicles', ...guards, handle(async (req, res) => {
     const values = vehicle(req.body);
     if (!values) return res.status(400).json({ code: 'invalid' });
@@ -90,9 +106,8 @@ module.exports = function register(app, pool, authenticateToken, requireAdmin) {
 
   function byId(action) {
     return handle(async (req, res) => {
-      const id = Number(req.params.id);
-      if (!Number.isSafeInteger(id) || id <= 0 || String(id) !== req.params.id)
-        return res.status(400).json({ code: 'invalid' });
+      const id = readId(req.params.id);
+      if (!id) return res.status(400).json({ code: 'invalid' });
       const result = await action(req, id);
       if (!result) return res.status(400).json({ code: 'invalid' });
       if (!result[0].affectedRows) return res.status(404).json({ code: 'missing' });

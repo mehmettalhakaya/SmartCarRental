@@ -85,6 +85,7 @@ public interface IYonetimServisi
     Task<HizmetSatiri[]> HizmetlerAsync(Oturum oturum, CancellationToken iptal);
     Task<RezervasyonSatiri[]> RezervasyonlarAsync(Oturum oturum, CancellationToken iptal);
     Task<KazaSatiri[]> KazalarAsync(Oturum oturum, CancellationToken iptal);
+    Task<byte[]> FotografAsync(Oturum oturum, long kazaId, CancellationToken iptal);
     Task<long> KaydetAsync(Oturum oturum, AracSatiri arac, CancellationToken iptal);
     Task SilAsync(Oturum oturum, long id, CancellationToken iptal);
     Task<long> HizmetKaydetAsync(Oturum oturum, HizmetSatiri hizmet, CancellationToken iptal);
