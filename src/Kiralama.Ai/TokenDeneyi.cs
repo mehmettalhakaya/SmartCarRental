@@ -13,6 +13,11 @@ public sealed record Deney(DateTimeOffset Tarih, Olcum[] Satirlar)
         return System.Text.Json.JsonSerializer.Deserialize<Deney>(akis!)!;
     }
 
+    public IEnumerable<Olcum> KonuToplamlari => Satirlar.GroupBy(x => x.Konu).Select(g =>
+        new Olcum(g.Key, g.Sum(s => s.Tam), g.Sum(s => s.Secili),
+            g.Sum(s => s.TamCikis), g.Sum(s => s.SeciliCikis),
+            g.Sum(s => s.TamMs), g.Sum(s => s.SeciliMs)));
+
     public int Once => Satirlar.Sum(x => x.Tam);
     public int Sonra => Satirlar.Sum(x => x.Secili);
     public double Tasarruf => 1d - (double)Sonra / Once;
@@ -24,23 +29,34 @@ public sealed record Deney(DateTimeOffset Tarih, Olcum[] Satirlar)
 
 public sealed partial class KiralamaAsistani
 {
+    internal static IEnumerable<(string Konu, string Metin)> DeneySorulari =>
+        Veri.Oku("sinama").Where(x => x.Konu != "-");
+
+    public static int DeneySoruSayisi => DeneySorulari.Count();
+
     public async Task<Deney> OlcAsync(IProgress<int>? ilerleme, CancellationToken iptal)
     {
         var tumu = string.Join("\n", bilgi.Values);
         var satirlar = new List<Olcum>();
-        foreach (var (konu, soru) in Veri.Oku("sinama").DistinctBy(x => x.Konu))
+        foreach (var (konu, soru) in DeneySorulari)
         {
-            if (konu == "-") continue;
             iptal.ThrowIfCancellationRequested();
             if (model.Tahmin(soru) != konu)
                 throw new InvalidDataException("Deney sorusu doğru yönlendirilemedi.");
-            var saat = Stopwatch.StartNew();
-            var tam = await dil.CalistirAsync(soru, tumu, iptal).ConfigureAwait(false);
-            long tamMs = saat.ElapsedMilliseconds;
-            saat.Restart();
-            var secili = await dil.CalistirAsync(soru, bilgi[konu], iptal).ConfigureAwait(false);
-            satirlar.Add(new(konu, tam.Giris, secili.Giris, tam.Cikis, secili.Cikis,
-                tamMs, saat.ElapsedMilliseconds));
+            async Task<(Uretim Yanit, long Ms)> Olc(string kaynak)
+            {
+                var saat = Stopwatch.StartNew();
+                var yanit = await dil.CalistirAsync(soru, kaynak, iptal).ConfigureAwait(false);
+                return (yanit, saat.ElapsedMilliseconds);
+            }
+
+            // Sıra etkisini dengelemek için her ikinci soruda kısa kaynakla başla.
+            bool tamIlk = satirlar.Count % 2 == 0;
+            var ilk = await Olc(tamIlk ? tumu : bilgi[konu]);
+            var ikinci = await Olc(tamIlk ? bilgi[konu] : tumu);
+            var (tam, secili) = tamIlk ? (ilk, ikinci) : (ikinci, ilk);
+            satirlar.Add(new(konu, tam.Yanit.Giris, secili.Yanit.Giris,
+                tam.Yanit.Cikis, secili.Yanit.Cikis, tam.Ms, secili.Ms));
             ilerleme?.Report(satirlar.Count);
         }
         return new(DateTimeOffset.Now, satirlar.ToArray());

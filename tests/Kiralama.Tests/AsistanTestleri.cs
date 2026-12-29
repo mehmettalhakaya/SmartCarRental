@@ -37,18 +37,24 @@ public class AsistanTestleri
     }
 
     [Fact]
-    public async Task DeneyYediEslenmisSoruKullanir()
+    public async Task DeneyHerKonudaDortSoruVeDengeliSiraKullanir()
     {
         var dil = new Model();
         var deney = await new KiralamaAsistani(dil).OlcAsync(null, default);
-        Assert.Equal(14, dil.Istekler.Count);
+        Assert.Equal(56, dil.Istekler.Count);
+        Assert.Equal(28, dil.Istekler.Select(x => x.Soru).Distinct().Count());
+        Assert.Equal(14, dil.Istekler.Chunk(2).Count(c => c[0].Bilgi.Contains('\n')));
         foreach (var cift in dil.Istekler.Chunk(2))
         {
             Assert.Equal(cift[0].Soru, cift[1].Soru);
-            Assert.Contains(cift[1].Bilgi, cift[0].Bilgi);
+            var tam = cift.Single(x => x.Bilgi.Contains('\n'));
+            var kisa = cift.Single(x => !x.Bilgi.Contains('\n'));
+            Assert.Contains(kisa.Bilgi, tam.Bilgi);
         }
-        Assert.Equal(2800, deney.Once);
-        Assert.Equal(700, deney.Sonra);
+        Assert.Equal(7, deney.KonuToplamlari.Count());
+        Assert.All(deney.KonuToplamlari, x => Assert.Equal(1600, x.Tam));
+        Assert.Equal(11200, deney.Once);
+        Assert.Equal(2800, deney.Sonra);
         Assert.Equal(0.75, deney.Tasarruf);
     }
 
@@ -61,7 +67,8 @@ public class AsistanTestleri
         var test = new KiralamaAsistani().Sina();
         Assert.Equal(sorular.Length, test.Toplam);
         Assert.True(test.Oran >= 0.8);
-        Assert.Equal(7, Deney.Referans().Satirlar.Length);
+        Assert.Equal(28, Deney.Referans().Satirlar.Length);
+        Assert.Equal(7, Deney.Referans().KonuToplamlari.Count());
     }
 
     [Theory]

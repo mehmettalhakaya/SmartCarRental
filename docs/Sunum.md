@@ -22,13 +22,13 @@ Son aramadan sonra “En ucuz araç hangisi?” sorusunu **Hızlı yanıt** ile 
 
 ## 5. Son 75 saniyede ölçüm ve sınırlar
 
-Token analizi ekranında kayıtlı deney tarihini gösterin. Aynı yedi soruyu tüm rehber ve seçilen tek kaynakla karşılaştırın. Giriş tüketimi %71,51, toplam tüketim %64,21 azaldı. Ortalama süre kısalmadı.
+Token analizi ekranında kayıtlı deney tarihini gösterin. Aynı 28 soruyu tüm rehber ve seçilen tek kaynakla karşılaştırın. Giriş tüketimi %71,45, toplam tüketim %65,11 azaldı. İlk çağrının model yükleme süresini de içerdiğini belirtin.
 
 Doğruluk grafiğini açın. Model 249 örnekle eğitildi. İlk testte 30/32’den 28/32’ye geriledik. İkinci testte 35/48’den 43/48’e çıktık. Model sabitlendikten sonra yazılan kontrol grubunda 23/40 yerine 28/40 (%70) doğru elde ettik. Kart bu grubu gösteriyor. Konu seçimi ve doğru retler sayıldı. Qwen açıklamaları puanlanmadı.
 
 **PDF kaydet** ile son tamamlanan ölçümü yeni bir dosyaya alın. Yedi satırdaki giriş ve çıkış değerlerini denetleyin. Çalışan bir deney sırasında düğme devre dışı kalır.
 
-Zaman varsa Deneyi tekrarla düğmesiyle 14 yerel çağrıyı başlatın. Ağ veya model sorunu olursa kayıtlı sonucu canlı ölçüm olarak sunmayın. Kapanışta proje için eğitilen TF-IDF sınıflandırıcısını, hazır Qwen ağırlıklarını ve geliştirmede alınan Codex yardımını ayırın.
+Zaman varsa Deneyi tekrarla düğmesiyle 56 yerel çağrıyı başlatın. Ağ veya model sorunu olursa kayıtlı sonucu canlı ölçüm olarak sunmayın. Kapanışta proje için eğitilen TF-IDF sınıflandırıcısını, hazır Qwen ağırlıklarını ve geliştirmede alınan Codex yardımını ayırın.
 
 ## Yedek video çekim listesi
 
@@ -42,6 +42,6 @@ Sunumdan önce örnek verilerle 90 saniyelik bir ekran kaydı alın. MySQL ve AP
 | 00:36–00:48 | Asistana en ucuz aracı sorma, hızlı yanıttaki sayaç | “Güncel fiyatı kayıtlar belirliyor. Hızlı yanıt Qwen çağırmıyor.” |
 | 00:48–01:02 | Yönetici rezervasyon listesi ve önceden hazırlanmış örnek kaza fotoğrafı | “Fotoğrafı ancak yetkili yönetici istediğinde indiriyorum.” |
 | 01:02–01:14 | Kullanılmamış deneme hizmetini ekleme, düzenleme ve silme | “Kullanılan hizmetin silinmesini dış anahtar engelliyor.” |
-| 01:14–01:30 | Kayıtlı token grafiği, üç doğruluk serisi ve PDF | “Giriş tüketimi %71,51 azaldı. Kontrolde 40 sorunun 28’i doğru sınıflandırıldı veya reddedildi.” |
+| 01:14–01:30 | Kayıtlı token grafiği, üç doğruluk serisi ve PDF | “Giriş tüketimi %71,45 azaldı. Kontrolde 40 sorunun 28’i doğru sınıflandırıldı veya reddedildi.” |
 
 Kaydı **SmartCarRental-Demo.mp4** adıyla bilgisayara kaydedin. İnterneti kapatıp videoyu baştan sona oynatın. Yazıların ve toplamın okunabildiğini, gizli bilgi görünmediğini kontrol edin. Video kullanırsanız bunun önceden kaydedilmiş bir gösterim olduğunu söyleyin. Canlı demo için yerel kurulum yine hazır olsun.

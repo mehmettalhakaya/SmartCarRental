@@ -37,7 +37,7 @@ public partial class AnalizPaneli : XtraUserControl
 
     private void Goster(string kaynakAdi)
     {
-        kaynak.Text = $"{kaynakAdi}   ·   {deney.Tarih.LocalDateTime:dd.MM.yyyy HH:mm}   ·   {Ollama.Model}   ·   7 soru, 14 yanıt";
+        kaynak.Text = $"{kaynakAdi}   ·   {deney.Tarih.LocalDateTime:dd.MM.yyyy HH:mm}   ·   {Ollama.Model}   ·   {deney.Satirlar.Length} soru, {2 * deney.Satirlar.Length} yanıt";
         deger0.Text = $"{deney.Once:N0} → {deney.Sonra:N0}";
         deger1.Text = $"{deney.Tasarruf:P2}";
         deger2.Text = $"{kontrol.Oran:P2}";
@@ -88,7 +88,7 @@ public partial class AnalizPaneli : XtraUserControl
             DogrulukEkle("yeni", "İkinci (%)", yeniTest);
             DogrulukEkle("kontrol", "Kontrol (%)", kontrol);
         }
-        else foreach (var s in deney.Satirlar)
+        else foreach (var s in deney.KonuToplamlari)
         {
             string ad = AsistanPaneli.Baslik(s.Konu);
             if (mod == 3)
@@ -102,7 +102,7 @@ public partial class AnalizPaneli : XtraUserControl
         detay.Text = mod switch
         {
             1 => $"Üretilen token toplamı   {deney.Satirlar.Sum(x => x.TamCikis)} → {deney.Satirlar.Sum(x => x.SeciliCikis)}",
-            2 => $"Ortalama   {deney.Satirlar.Average(x => x.TamMs):N0} → {deney.OrtalamaMs:N0} ms",
+            2 => $"Grafikte konu toplamları   ·   Soru başına ortalama   {deney.Satirlar.Average(x => x.TamMs):N0} → {deney.OrtalamaMs:N0} ms",
             3 => $"Giriş ve çıkış toplamı   {deney.ToplamOnce:N0} → {deney.ToplamSonra:N0}  ({deney.ToplamTasarruf:P2} azalma)",
             4 => "Her grupta sırasıyla 4, 6 ve 5 soru var. Kart kontrol kümesini gösterir.",
             _ => "Her soruda aynı model ve aynı talimat kullanıldı."
@@ -120,7 +120,7 @@ public partial class AnalizPaneli : XtraUserControl
         durum.Text = "Yerel model hazırlanıyor. Karşılaştırma birkaç dakika sürebilir.";
         var ilerleme = new Progress<int>(n =>
         {
-            if (islem == cts && !IsDisposed) durum.Text = $"{n}/7 soru karşılaştırıldı…";
+            if (islem == cts && !IsDisposed) durum.Text = $"{n}/{KiralamaAsistani.DeneySoruSayisi} soru karşılaştırıldı…";
         });
         try
         {

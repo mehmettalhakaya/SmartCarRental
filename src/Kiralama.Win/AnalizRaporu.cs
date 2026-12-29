@@ -42,7 +42,7 @@ internal static class AnalizRaporu
             }
             Satir(225, vurgu, "Konu", "Giriş tokenı", "Çıkış tokenı", "Süre (ms)");
             int y = 266;
-            foreach (var s in deney.Satirlar)
+            foreach (var s in deney.KonuToplamlari)
             {
                 Satir(y, null, AsistanPaneli.Baslik(s.Konu), $"{s.Tam:N0} → {s.Secili:N0}",
                     $"{s.TamCikis:N0} → {s.SeciliCikis:N0}", $"{s.TamMs:N0} → {s.SeciliMs:N0}");
@@ -53,7 +53,7 @@ internal static class AnalizRaporu
                 $"{deney.Satirlar.Sum(s => s.TamMs):N0} → {deney.Satirlar.Sum(s => s.SeciliMs):N0}");
             Metin($"Giriş ve çıkış toplamı    {deney.ToplamOnce:N0} → {deney.ToplamSonra:N0} token", 0, y + 61, font: vurgu);
             Metin("Okun solundaki değer tüm rehberi, sağındaki değer yalnızca seçilen kaynağı gösterir.", 0, y + 110);
-            Metin("Her soru iki kez soruldu. Süreler donanıma ve yanıt uzunluğuna göre değişebilir.", 0, y + 139);
+            Metin("Her konu dört sorunun toplamıdır. Soruların yarısında önce kısa kaynak kullanıldı.", 0, y + 139);
             Metin("Konu doğruluğu", 0, y + 196, font: vurgu);
             Metin($"İlk {ilk.Dogru}/{ilk.Toplam} ({ilk.Oran:P2})     İkinci {yeni.Dogru}/{yeni.Toplam} ({yeni.Oran:P2})     Kontrol {kontrol.Dogru}/{kontrol.Toplam} ({kontrol.Oran:P2})", 0, y + 225);
             Metin("Doğru konu seçimleri ve konu dışı soruların doğru reddi birlikte sayılır.", 0, y + 254);

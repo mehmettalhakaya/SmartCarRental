@@ -41,16 +41,16 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 
 **Hızlı yanıt** 249 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısını kullanır. Model yedi kiralama konusundan birini seçer veya soruyu reddeder. Hızlı yanıt dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
 
-Aynı yedi soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştırıldı.
+Aynı 28 soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştırıldı.
 
 | Ölçüm | Tüm rehber | Seçilen bölüm |
 | --- | ---: | ---: |
-| Giriş tokenı | 2.941 | 838 |
-| Çıkış tokenı | 289 | 318 |
-| **Toplam token** | **3.230** | **1.156** |
-| Ortalama süre | 1.522 ms | 1.528 ms |
+| Giriş tokenı | 11.773 | 3.361 |
+| Çıkış tokenı | 1.165 | 1.153 |
+| **Toplam token** | **12.938** | **4.514** |
+| Ortalama süre | 1.406 ms | 918 ms |
 
-Kayıtlı deneyde giriş tüketimi **%71,51**, toplam tüketim **%64,21** azaldı. Ortalama yanıt süresi kısalmadı.
+Kayıtlı deneyde giriş tüketimi **%71,45**, toplam tüketim **%65,11** azaldı. İlk çağrı modelin yüklenmesini de içerdiğinden süreler doğrudan hız kazancı göstermez.
 
 ### Konu seçimi ne kadar doğru?
 

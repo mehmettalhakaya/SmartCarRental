@@ -185,7 +185,7 @@ Token modelin metni işlediği birimdir. Her sözcük bir token olmak zorunda de
 <details>
 <summary>19. Tasarruf oranını tahtada hesapla.</summary>
 
-Giriş için (2.941 − 838) / 2.941 = %71,51. Çıkış 289’dan 318’e yükseldi. Giriş ve çıkış birlikte (3.230 − 1.156) / 3.230 = %64,21 azaldı. Yedi sorudaki toplamları kullandım.
+Giriş için (11.773 − 3.361) / 11.773 = %71,45. Çıkış 1.165’ten 1.153’e düştü. Giriş ve çıkış birlikte (12.938 − 4.514) / 12.938 = %65,11 azaldı. 28 sorudaki toplamları kullandım.
 
 [TokenDeneyi.cs](../src/Kiralama.Ai/TokenDeneyi.cs)
 
@@ -194,7 +194,7 @@ Giriş için (2.941 − 838) / 2.941 = %71,51. Çıkış 289’dan 318’e yüks
 <details>
 <summary>20. Her yanıtta iki model çağrısı yapmıyor musun?</summary>
 
-Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapar. Sadece Deneyi tekrarla, yedi sabit soru için ikişer çağrı yapar. Kayıtlı sonuçlar canlı sonuçlardan ayrı etiketlenir.
+Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapar. Sadece Deneyi tekrarla, 28 sabit soru için ikişer çağrı yapar. Kayıtlı sonuçlar canlı sonuçlardan ayrı etiketlenir.
 
 [TokenDeneyi.cs](../src/Kiralama.Ai/TokenDeneyi.cs)
 
@@ -212,7 +212,7 @@ Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapa
 <details>
 <summary>22. Token azalınca neden hızlanmadı?</summary>
 
-Seçili bağlamda çıktı biraz uzadı. Kayıtlı deneyde ortalama süre 1.522 ms’den 1.528 ms’ye çıktı. Sıra, donanım ve önbellek etkili olabilir. Hız iddiası için daha çok tekrara ve dengeli sıraya ihtiyaç var.
+Ortalama süre 1.406 ms’den 918 ms’ye indi. Çağrı sırasını dönüşümlü kullandım. İlk tam rehber isteği model yükleme süresini de içeriyor. Hız kıyası için model ısındıktan sonra birden çok tekrar gerekir.
 
 [Model.md](../docs/Model.md)
 
