@@ -15,7 +15,29 @@ public sealed partial class SiteHesapServisi
     }) { Timeout = TimeSpan.FromSeconds(25) };
 
     private readonly HttpClient istemci;
-    public SiteHesapServisi(HttpClient? istemci = null) => this.istemci = istemci ?? Site;
+    private readonly Uri temelAdres;
+    public string SunucuAdi => temelAdres.Host;
+    public bool Yerel => temelAdres.Host is "localhost" or "127.0.0.1";
+
+    public SiteHesapServisi(HttpClient? istemci = null)
+    {
+        this.istemci = istemci ?? Site;
+        temelAdres = OrtamAdresi();
+    }
+
+    public static Uri OrtamAdresi() => ApiAdresi(Environment.GetEnvironmentVariable("SMARTCAR_API"));
+
+    public static Uri ApiAdresi(string? deger)
+    {
+        if (string.IsNullOrEmpty(deger)) return new Uri("https://mtkaya.me/api/");
+        const string hata = "SMARTCAR_API geçersiz. HTTPS veya http://127.0.0.1:5138/api/ kullanın.";
+        if (!Uri.TryCreate(deger, UriKind.Absolute, out var adres) || !adres.IsWellFormedOriginalString() ||
+            adres.UserInfo.Length != 0 || adres.Query.Length != 0 || adres.Fragment.Length != 0 || adres.Port == 0)
+            throw new HesapHatasi(hata);
+        bool yerelHttp = adres.Scheme == Uri.UriSchemeHttp && adres.Host is "localhost" or "127.0.0.1";
+        if (adres.Scheme != Uri.UriSchemeHttps && !yerelHttp) throw new HesapHatasi(hata);
+        return new Uri(adres.AbsoluteUri.TrimEnd('/') + "/");
+    }
 
     private sealed record Kullanici(int Id, string Username, string Email, string Role);
     private sealed record Yanit(string? Token, Kullanici? User, string? Message, bool Updated = false);
@@ -26,7 +48,7 @@ public sealed partial class SiteHesapServisi
     private async Task<Yanit> IstekAsync(HttpMethod yontem, string yol, object? veri,
         Oturum? oturum, CancellationToken iptal)
     {
-        using var istek = new HttpRequestMessage(yontem, "https://mtkaya.me/api/" + yol);
+        using var istek = new HttpRequestMessage(yontem, new Uri(temelAdres, yol));
         if (veri != null) istek.Content = JsonContent.Create(veri);
         if (oturum != null)
             istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);

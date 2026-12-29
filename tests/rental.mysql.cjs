@@ -10,10 +10,16 @@ const registerAdmin = require('../site/smartcar-admin.cjs');
 const fmt = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Istanbul'});
 const date = offset => fmt.format(new Date(Date.now() + offset * 86400000));
 
-async function main() {
+function testPool() {
+  if (process.argv.includes('--yerel')) return require('../site/yerel/veritabani.cjs')();
   if (!process.env.SCR_TEST_PORT || !process.env.SCR_TEST_PASSWORD) throw Error('Geçici yerel MySQL gerekli.');
-  const pool = mysql.createPool({host:'127.0.0.1', port:Number(process.env.SCR_TEST_PORT),
-    user:'root', password:process.env.SCR_TEST_PASSWORD, database:'arac_kiralama', connectionLimit:5});
+  return mysql.createPool({host:'127.0.0.1', port:Number(process.env.SCR_TEST_PORT),
+    user:'root', password:process.env.SCR_TEST_PASSWORD,
+    database:'arac_kiralama', connectionLimit:5, allowPublicKeyRetrieval:true});
+}
+
+async function main() {
+  const pool = testPool();
   const app = express();
   app.use(express.json());
   function testSession(req, res, next) {

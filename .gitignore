@@ -11,6 +11,7 @@ artifacts/
 *.sqlite*
 *.log
 .env*
+/.mysql-yerel/
 *.local.*
 appsettings*.json
 secrets*.json

@@ -14,7 +14,7 @@ public sealed partial class SiteHesapServisi : IKiralamaServisi
         HttpContent? veri = null)
     {
         using var istek = new HttpRequestMessage(veri == null ? HttpMethod.Get : HttpMethod.Post,
-            "https://mtkaya.me/api/rental/me/" + yol) { Content = veri };
+            new Uri(temelAdres, "rental/me/" + yol)) { Content = veri };
         if (oturum.Rol != Rol.Kullanici) throw new OturumGecersiz();
         istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
         try

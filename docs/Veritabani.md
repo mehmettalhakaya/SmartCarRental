@@ -12,6 +12,10 @@ erDiagram
     kazalar ||--o{ hasar_fotograflari : belgelenir
 ```
 
+## Yerel demo
+
+[Yerel kurulumda](Kurulum.md#yerel-kurulum) aynı yedi tabloya ek olarak [hesap şeması](../site/yerel/hesaplar.sql) uygulanır. Yerel API, giriş ve profil işlemlerinde `users` tablosunu kullanır. Profil değişince `token_version` artar ve `password_resets` tablosundaki bekleyen kayıtlar geçersiz olur. Yerel sunucu sıfırlama e-postası göndermez. Bu iki tabloyu canlı siteye eklemeyin.
+
 ## İlk kurulum ve doğrulama
 
 Yeni bir geliştirme veritabanında `database` dizinindeki SQL dosyalarını numara sırasıyla çalıştırın. Bu betikler boş şema için tasarlandı. İlk gün sunucudaki şema oluşturuldu. Uygulamaya sunucu parolası veya veritabanı bağlantı dizesi gömülmez.

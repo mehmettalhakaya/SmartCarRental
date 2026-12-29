@@ -58,15 +58,19 @@ public partial class GirisFormu : XtraForm
         durum.Text = "";
         epostaSatiri.Visible = tekrarSatiri.Visible = kayit;
         sifreSatiri.Visible = !sifirla;
-        sifirlamaSatiri.Visible = !kayit && !sifirla;
+        sifirlamaSatiri.Visible = !model.Yerel && !kayit && !sifirla;
         baslik.Text = kayit ? "Kayıt ol" : sifirla ? "Şifremi unuttum" : "Giriş yap";
         ustCubuk.Goster(baslik.Text);
         lciUserNameTextEdit.Text = kayit ? "Kullanıcı adı" : "Kullanıcı adı veya e-posta";
         sbLogin.Text = kayit ? "Kayıt ol" : sifirla ? "Bağlantı al" : "Giriş yap";
         kayitGecis.Text = kayit || sifirla ? "Girişe dön" : "Kayıt ol";
-        yonlendirme.Text = kayit ? "mtkaya.me hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
-            : sifirla ? "Şifre yenileme bağlantısını kayıtlı e-postanıza gönderin."
-            : "mtkaya.me hesabınızla giriş yapın";
+        if (model.Yerel)
+            yonlendirme.Text = kayit ? "Yerel hesap oluşturun. Şifreniz en az 8 karakter olmalı."
+                : "Yerel demo • Yalnızca yerel hesabınızla giriş yapın.";
+        else
+            yonlendirme.Text = kayit ? $"{model.SunucuAdi} hesabı oluşturun. Şifreniz en az 8 karakter olmalı."
+                : sifirla ? "Şifre yenileme bağlantısını kayıtlı e-postanıza gönderin."
+                : $"{model.SunucuAdi} hesabınızla giriş yapın";
     }
 
     private async void Gonder(object? sender, EventArgs e)

@@ -10,10 +10,10 @@ public sealed partial class SiteHesapServisi : IYonetimServisi
 {
     private sealed record IslemSonucu(long Id);
 
-    private static HttpRequestMessage YonetimIstegi(Oturum oturum, HttpMethod metot, string yol)
+    private HttpRequestMessage YonetimIstegi(Oturum oturum, HttpMethod metot, string yol)
     {
         if (oturum.Rol != Rol.Yonetici) throw new OturumGecersiz();
-        var istek = new HttpRequestMessage(metot, "https://mtkaya.me/api/rental/admin/" + yol);
+        var istek = new HttpRequestMessage(metot, new Uri(temelAdres, "rental/admin/" + yol));
         istek.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oturum.ErisimBelirteci);
         return istek;
     }

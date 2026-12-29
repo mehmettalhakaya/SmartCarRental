@@ -1,0 +1,19 @@
+{
+  "name": "smartcar-yerel",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "ayar": "node site/yerel/ayar.cjs",
+    "mysql:windows": "node --env-file=.env site/yerel/mysql-windows.cjs",
+    "kur": "node --env-file=.env site/yerel/kur.cjs",
+    "start": "node --env-file=.env site/yerel/index.cjs",
+    "test": "node --test site/*.test.cjs",
+    "test:mysql": "node --env-file=.env tests/rental.mysql.cjs --yerel"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.0",
+    "sharp": "0.34.5"
+  }
+}

@@ -26,6 +26,88 @@
 
 Hızlı yanıt için ek model gerekmez. **Qwen ile açıkla** ve **Deneyi tekrarla** için Ollama’yı çalıştırın ve `ollama pull qwen3.5:4b` komutuyla modeli indirin. Yönetici **Token analizi → PDF kaydet** ile yeni model çağrısı yapmadan [örnek PDF](Token-Analizi.pdf) üretebilir.
 
+## Yerel kurulum
+
+Bu bölüm GitHub’daki güncel kaynak kodu içindir. v1.1.2 Setup ve ZIP paketleri yerel API seçimini desteklemez. Yerel hesaplar ve araçlar yalnızca bu bilgisayardaki veritabanında tutulur. Gerçek site parolanızı kullanmayın. **Yerel sunucu e-posta göndermez.** Şifre sıfırlama bağlantısı gizlenir ve API bu isteğe 503 döndürür.
+
+### 1. Kaynakları ve bağımlılıkları hazırlayın
+
+Windows x64 üzerinde Git, PowerShell 7, .NET 10 SDK, lisanslı DevExpress WinForms 26.1.5 paketlerine erişim ve Node.js 24 gerekir. MySQL için aşağıdaki iki yoldan birini seçin. İlk indirme ve derleme internet gerektirebilir. Sonraki gösterimlerde yerel hesap ve kiralama işlemleri internet olmadan çalışır.
+
+```powershell
+git clone https://github.com/mehmettalhakaya/SmartCarRental.git
+Set-Location SmartCarRental
+npm ci --ignore-scripts
+npm run ayar
+dotnet build Kiralama.slnx -c Release
+```
+
+Komutları depo kökünde çalıştırın. `npm run ayar`, [boş örnekteki](../yerel.env.ornek) üç parolayı rastgele üretir ve `.env` dosyasına yazar. Bu adımı ilk kurulumda bir kez yapın. Dosya varsa komut üzerine yazmaz. Dosyayı paylaşmayın ve Git’e eklemeyin.
+
+### 2. MySQL 8.4’ü başlatın
+
+**A · Docker Desktop** kullanıyorsanız Linux kapsayıcılarını çalıştırın ve şu komutu verin.
+
+```powershell
+docker compose up -d --wait
+```
+
+MySQL yalnızca `127.0.0.1:33078` üzerinden yayımlanır. Veriler Compose biriminde kalır. Sanallaştırma kullanılamıyorsa B yolunu seçin.
+
+**B · Windows için MySQL Server 8.4** varsayılan `C:\Program Files\MySQL\MySQL Server 8.4` dizininde kuruluysa şu komutu çalıştırın.
+
+```powershell
+npm run mysql:windows
+```
+
+`ready for connections` mesajını bekleyin ve pencereyi açık bırakın. Betik, sistemdeki MySQL hizmetinden bağımsız bir örneği `.mysql-yerel` altında açar. İlk başlatmada parolaları MySQL bağlantı kabul etmeden önce atar. Bu klasörü paylaşmayın. A ve B aynı portu kullandığı için ikisini aynı anda çalıştırmayın.
+
+### 3. Şemayı kurun ve API’yi çalıştırın
+
+Windows MySQL kullanıyorsanız depo kökünde yeni bir PowerShell penceresi açın.
+
+```powershell
+npm run kur
+npm start
+```
+
+`npm run kur` yedi kiralama tablosunu, yerel `users` ve `password_resets` tablolarını, altı aracı, üç ek hizmeti ve ilk yöneticiyi oluşturur. Tekrar çalıştırmak mevcut yöneticinin parolasını değiştirmez. API, `smartcar` MySQL hesabıyla bağlanır ve yalnızca `127.0.0.1:5138` üzerinde dinler. Hazır mesajından sonra bu pencereyi açık bırakın.
+
+### 4. Masaüstünü başlatın
+
+Depo kökünde ayrı bir PowerShell penceresinde çalıştırın.
+
+```powershell
+$env:SMARTCAR_API = 'http://127.0.0.1:5138/api/'
+dotnet run --project src/Kiralama.Win -c Release --no-build
+```
+
+Giriş ekranında **Yerel demo** yazısını kontrol edin. Bu ayar yalnızca o PowerShell penceresinden açılan uygulamaya geçer. Visual Studio zaten açıksa onun yerine yukarıdaki komutu kullanın.
+
+1. **Yönetici** olarak `yonetici` kullanıcı adını ve kendi `.env` dosyanızdaki `SCR_ADMIN_PASSWORD` değerini kullanın. **Araçlar → Araç ekle** ile plaka, marka, model ve günlük ücret girin. Kaydedip **Hesap ayarları → Çıkış yap** seçeneğini kullanın.
+2. **Kayıt ol** ile yerel müşteri oluşturun. Çıkış yapıp kullanıcı adı veya e-posta ile tekrar girin. Alış ve iade tarihlerini belirleyin, **Araç bul** ile eklediğiniz aracı seçin ve toplamı onaylayın.
+3. **Rezervasyonlarım** listesini açın. Yönetici hesabına dönerek aynı kaydı **Rezervasyonlar** altında kontrol edin.
+
+Oturumlar bir saat geçerlidir. Profil güncellemesinde veya API yeniden başladığında tekrar giriş yapın. Hızlı yanıt yerel çalışır. Qwen için Ollama ve önceden indirilmiş model gerekir.
+
+### 5. Kapatma ve yeniden başlatma
+
+Uygulamayı kapatın. API penceresinde **Ctrl+C** kullanın. Docker için `docker compose down` çalıştırın veya Windows MySQL penceresinde **Ctrl+C** kullanın. Yeniden başlatırken 2. adımı, `npm start` komutunu ve 4. adımı tekrarlayın.
+
+Varsayılan siteye dönmek için masaüstü uygulamasını kapatıp aynı pencerede `Remove-Item Env:SMARTCAR_API` çalıştırın. Değişken tanımlı değilken hedef `https://mtkaya.me/api/` olur. Özel adresler HTTPS olmalıdır. HTTP yalnızca `localhost` ve `127.0.0.1` için kabul edilir. Geçersiz adres girilirse uygulama uyarı gösterip kapanır.
+
+### Testler
+
+Varsayılan adresi de sınayan birim testleri için `SMARTCAR_API` tanımlı olmayan yeni bir terminal kullanın. Bu testler canlı siteye bağlanmaz.
+
+```powershell
+dotnet build Kiralama.slnx -c Release
+dotnet test Kiralama.slnx -c Release --no-build
+node --test site/*.test.cjs
+```
+
+**MySQL bütünleşme testi yalnızca geçici bir kurulum içindir.** Yeni ve boş bir veri dizini veya Compose birimiyle 1–3. adımları `npm run kur` sonuna kadar uygulayın. API’yi başlatmadan ve rezervasyon yapmadan önce `npm run test:mysql` çalıştırın. [Test](../tests/rental.mysql.cjs) kendi HTTP sunucusunu açar, örnek araç ve hizmetleri kullanır ve veri yazar. Günlük kullandığınız veritabanında çalıştırmayın.
+
 ## Kaynak kodundan paket oluşturma
 
 Visual Studio 2026, .NET 10 SDK, DevExpress WinForms 26.1.5, PowerShell 7 ve Türkçe dil dosyasını içeren Inno Setup 6.7.3 kullanıldı. Depo kökünde kurulu derleyicinin yolunu verin.

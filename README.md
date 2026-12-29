@@ -58,6 +58,8 @@ Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pu
 
 ## Kaynak koddan çalıştırma
 
+**İnternetsiz demo** için [yerel kurulum adımlarını](docs/Kurulum.md#yerel-kurulum) izleyin. Kaynak sürüm, yerel Express API’si ve MySQL 8.4 ile yönetici ve müşteri hesaplarını, araçları ve rezervasyonları aynı bilgisayarda çalıştırır. İlk kurulumda bağımlılıkları indirmek gerekir. Yerel mod v1.1.2 paketlerinde bulunmaz.
+
 1. Windows’ta Visual Studio 2026, **.NET masaüstü geliştirme** iş yükü ve .NET 10 SDK’yı kurun. DevExpress WinForms **26.1.5** paketlerine erişimi ve lisansınızı kontrol edin.
 2. Depoyu klonlayıp `Kiralama.slnx` çözümünü açın. Başlangıç projesini **Kiralama.Win** seçin ve **F5** tuşuna basın.
 3. Tasarım için bir form veya panelin `.cs` dosyasını seçip **Shift+F7** tuşlarına basın. Paket üretimi için [kurulum rehberini](docs/Kurulum.md) izleyin.
@@ -73,11 +75,11 @@ dotnet run --project src/Kiralama.Win -c Release --no-build
 | --- | --- |
 | [Kiralama.Win](src/Kiralama.Win) | C# WinForms, DevExpress XtraForm, GridControl ve ChartControl |
 | [Kiralama.Core](src/Kiralama.Core) | Tarih aralığı, ücret hesaplama, doğrulama ve servis arayüzleri |
-| [Kiralama.Data](src/Kiralama.Data) | mtkaya.me için HTTPS istemcisi ve oturum yönetimi |
+| [Kiralama.Data](src/Kiralama.Data) | API adresi seçimi, HTTP istemcisi ve oturum yönetimi |
 | [Kiralama.Ai](src/Kiralama.Ai) | TF-IDF, rehber seçimi, Ollama ve token karşılaştırması |
 | [Site modülleri](site) ve [SQL](database) | Node.js, Express ve MySQL 8 üzerinde kiralama işlemleri |
 
-Masaüstü istemcisi mevcut siteye bağlanır. Depodaki sunucu modülleri mtkaya.me uygulamasına eklenmek üzere hazırlanmıştır. Yerel site testleri Node.js 24 ile `node --test site/*.test.cjs` komutuyla çalışır.
+Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` ile adres değiştirilebilir. [Yerel sunucu](site/yerel) aynı profil, yönetim ve kiralama modüllerini kullanır. Node.js 24 ile depo kökünde önce `npm ci --ignore-scripts`, ardından `node --test site/*.test.cjs` çalıştırın.
 
 ## Proje dosyaları
 
