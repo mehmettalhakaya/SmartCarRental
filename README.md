@@ -12,7 +12,7 @@ SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmet
 
 ![Araç seçimi, çocuk koltuğu ekleme, hızlı fiyat yanıtı, yönetici araması ve token grafikleri](docs/gorseller/kullanim.gif)
 
-*18 saniyelik demo, örnek hesap ve araçlarla çalışan uygulamadan kaydedildi.*
+*v1.2.0 · 19 saniyelik demo. Yerel örnek hesaplarla araç seçimi, ek hizmet, hızlı yanıt, filo araması ve token analizi.*
 
 ## İndir ve çalıştır
 
@@ -41,7 +41,7 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 
 **Hızlı yanıt** 249 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısını kullanır. Model yedi kiralama konusundan birini seçer veya soruyu reddeder. Hızlı yanıt dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
 
-Aynı 28 soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştırıldı.
+Her biri yedi konudan birine ait 28 soruyu aynı model ve ayarlarla iki kez sorduk. Birinde tüm rehberi, diğerinde yalnızca seçilen bölümü gönderdik. 14 soruda önce kısa bölümü kullandık.
 
 | Ölçüm | Tüm rehber | Seçilen bölüm |
 | --- | ---: | ---: |
@@ -60,7 +60,7 @@ Kayıtlı deneyde giriş tüketimi **%71,45**, toplam tüketim **%65,11** azald�
 | İkinci test, 48 soru | 35/48 (%72,92) | 43/48 (%89,58) |
 | Kontrol, 40 soru | 23/40 (%57,50) | **28/40 (%70,00)** |
 
-İlk iki kümenin hataları daha önce görüldü. Ayrı yazılan 40 kontrol sorusunda doğru sayısı beş arttı. İlk testte iki doğru kaybedildi. Ölçüm, doğru konu seçimlerini ve konu dışı soruların doğru reddini sayar. Qwen açıklamaları puanlanmadı. GIF önceki sürümü, [doğruluk grafiği](docs/gorseller/analiz4.png) güncel ölçümü gösterir.
+İlk iki kümenin hataları daha önce görüldü. Ayrı yazılan 40 kontrol sorusunda doğru sayısı beş arttı. İlk testte iki doğru kaybedildi. Ölçüm, doğru konu seçimlerini ve konu dışı soruların doğru reddini sayar. Qwen açıklamaları puanlanmadı. [Doğruluk grafiğinde](docs/gorseller/analiz4.png) üç kümenin sonuçlarını konu bazında karşılaştırabilirsiniz.
 
 Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pull qwen3.5:4b` komutunu kullanın. Kayıtlı sonuçları görüntülemek ve PDF almak için model indirmeniz gerekmez.
 
@@ -90,6 +90,10 @@ dotnet run --project src/Kiralama.Win -c Release --no-build
 | [Site modülleri](site) ve [SQL](database) | Node.js, Express ve MySQL 8 üzerinde kiralama işlemleri |
 
 Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` ile adres değiştirilebilir. [Yerel sunucu](site/yerel) aynı profil, yönetim ve kiralama modüllerini kullanır. Node.js 24 ile depo kökünde önce `npm ci --ignore-scripts`, ardından `node --test site/*.test.cjs` çalıştırın.
+
+## Doğrulama
+
+v1.2.0 Release derlemesinde 115 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
 
 ## Proje dosyaları
 

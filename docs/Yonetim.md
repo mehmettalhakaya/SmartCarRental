@@ -62,9 +62,22 @@ v1.2.0 için önce [009 şema geçişini](Veritabani.md#v120-yükseltmesi) uygul
 ## Doğrulama
 
 - Proje kökünde `dotnet test Kiralama.slnx -c Release` ve `node --test site/*.test.cjs` komutlarıyla çevrimdışı testler çalışır.
-- Geçici MySQL 8.4 örneğinde aynı kazaya iki fotoğraf eklendi. Yönetici ilk JPEG’i aldı (200). Bildirimi yapan normal kullanıcıya erişim reddedildi (403). Geçersiz kaza numarası 400, bulunmayan fotoğraf 404 döndürdü. Yerel arayüzde örnek JPEG açıldı. Canlı sunucuda fotoğraf görüntüleme denenmedi.
-- [Yerel MySQL testi](Kiralama.md) hizmet ekleme, güncelleme, silme ve fiyat geçmişini de sınar. Geçici MySQL 8.4 örneğinde hizmet bedeli 250 TL’den 260 TL’ye çıkarıldığında mevcut rezervasyonun toplamı 4.700 TL kaldı. Yeni hizmet işlemleri canlı sunucuda denenmedi.
+- Geçici MySQL 8.4 örneğinde aynı kazaya iki fotoğraf eklendi. Yönetici ilk JPEG’i aldı (200). Bildirimi yapan normal kullanıcıya erişim reddedildi (403). Geçersiz kaza numarası 400, bulunmayan fotoğraf 404 döndürdü. Yerel arayüzde örnek JPEG açıldı.
+- [Yerel MySQL testi](Kiralama.md) hizmet ekleme, güncelleme, silme ve fiyat geçmişini de sınar. Geçici MySQL 8.4 örneğinde hizmet bedeli 250 TL’den 260 TL’ye çıkarıldığında mevcut rezervasyonun toplamı 4.700 TL kaldı.
 - Canlıda beş liste oturumsuz isteğe 401, geçici normal kullanıcıya 403 döndürdü. Geçici hesap kaldırıldı.
 - Yönetim modülü gerçek MySQL bağlantısıyla işlem içinde sınandı. Ekleme, mükerrer plaka, güncelleme, okuma, silme ve olmayan kaydı silme denendi. Testler kalıcı kiralama verisi bırakmadı.
 - İlişkili testte üç gün × 750,50 TL + 199,25 TL = 2.450,75 TL sonucu alındı. Bir fotoğraf sayıldı ve yabancı anahtar araç silmeyi engelledi.
-- Panel, yerel örnek hizmetle çalıştırıldı. Gerçek yönetici hesabı ile masaüstünden canlıya uçtan uca kayıt yapılmadı.
+- Masaüstü ekranları yerel örnek hesaplarla kontrol edildi.
+
+## Canlı API kontrolleri
+
+v1.2.0 yayımlandıktan sonra geçici müşteri ve yönetici hesaplarıyla HTTPS üzerinden şu işlemler doğrulandı.
+
+| Senaryo | Gözlenen sonuç |
+| --- | --- |
+| Araç ve ek hizmet yönetimi | Ekleme, düzenleme ve kullanılmayan kayıtları silme başarılı oldu. Tekrarlanan hizmet adı ve kullanılan kaydın silinmesi 409 döndürdü. |
+| Aynı araç ve tarihler için iki eş zamanlı istek | Biri 201 ile kabul edildi, diğeri 409 ile reddedildi. İptal edilen araç yeniden müsait oldu. |
+| Hizmet adını ve bedelini değiştirme | Önceki rezervasyonun hizmet adı ve 2.651 TL tutarı korundu. |
+| Fotoğraflı hasar | Yönetici ilk fotoğrafı JPEG olarak aldı (200). Müşteri aynı yönetim yoluna erişemedi (403). Kayıt kaldırıldığında 404 döndü. |
+
+Tüm geçici hesaplar ve test kayıtları kaldırıldı. Bu kontroller API üzerinden yapıldı. Son kontrolde şifre sıfırlama e-postasının teslimi sınanmadı.

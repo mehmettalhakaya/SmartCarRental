@@ -5,7 +5,7 @@ Fırat Üniversitesi, Yazılım Mühendisliği Bölümü · YMH219
 
 [25 sayfalık PDF raporu aç](SmartCarRental-Rapor.pdf) veya [düzenlenebilir Word dosyasını indir](SmartCarRental-Rapor.docx).
 
-v1.2.0 raporu [28 soruluk deneyin bulunduğu sürümü](https://github.com/mehmettalhakaya/SmartCarRental/tree/e957dde) temel alır. 115 .NET ve 32 site testi geçti. Müşteri, hizmet, kaza ve analiz görüntüleri [yerel uygulamadan](Kurulum.md#yerel-kurulum) alındı. Kurulum adımlarını gösteren görseller v1.1.2 sürümüne aittir.
+Rapor [v1.2.0 kaynak kodunu](https://github.com/mehmettalhakaya/SmartCarRental/tree/v1.2.0) ve [yayımdan sonraki canlı API kontrollerini](Yonetim.md#canlı-api-kontrolleri) kapsar. 115 .NET ve 32 site testi geçti. Yönetim ve analiz ekranları [yerel örnek hesaplarla](Kurulum.md#yerel-kurulum) görüntülendi. Kurulum adımlarını gösteren görseller v1.1.2 sürümüne aittir.
 
 | Rapordaki bölüm | Sayfalar | Ek dosyalar |
 | --- | --- | --- |
