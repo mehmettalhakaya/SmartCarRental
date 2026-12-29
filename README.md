@@ -23,7 +23,7 @@ SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmet
 
 Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest) **Source code** arşivleri geliştiriciler içindir. Kurulum dosyası imzasızdır. SHA-256 değerleri sürüm notlarında yer alır.
 
-[mtkaya.me](https://mtkaya.me) hesabınızla giriş yapın veya **Kayıt ol** ile müşteri hesabı açın. Hesap ve kiralama işlemleri internet gerektirir. Yönetici paneli yetkili hesaplarda otomatik açılır.
+[mtkaya.me](https://mtkaya.me) hesabınızla giriş yapın veya **Kayıt ol** ile müşteri hesabı açın. Ortak hesapla kullanım internet gerektirir. Sunucuyu kendiniz yönetiyorsanız önce [veritabanı ve API geçişini](docs/Veritabani.md#v120-yükseltmesi) tamamlayın. Yönetici paneli yetkili hesaplarda otomatik açılır.
 
 ## Uygulamadan görüntüler
 
@@ -34,7 +34,7 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 | [![Araç tablosu ve işlem düğmeleri](docs/gorseller/yonetim.png)](docs/gorseller/yonetim.png) | [![Token karşılaştırma grafiği](docs/gorseller/analiz0.png)](docs/gorseller/analiz0.png) |
 
 - **Müşteri** tarih aralığına göre araç bulur, hizmetleri seçer, rezervasyon yapar ve geçmişini inceler. Uygun kayıtlarda iptal veya [fotoğraflı hasar bildirimi](docs/gorseller/hasar.png) yapabilir.
-- **Yönetici** araç ekler, arar ve düzenler. Rezervasyon geçmişi bulunmayan aracı silebilir. Müşterileri, hizmetleri, rezervasyonları ve kazaları ayrı listelerde görür. Kaynak sürümde [ek hizmetleri yönetebilir](docs/Yonetim.md#ek-hizmet-işlemleri) ve [hasar fotoğrafını açabilir](docs/Yonetim.md#hasar-fotoğrafı). Bu iki özellik güncel yönetim API’sini gerektirir ve v1.1.2 paketlerinde bulunmaz.
+- **Yönetici** araç ekler, arar ve düzenler. Rezervasyon geçmişi bulunmayan aracı silebilir. Müşterileri, hizmetleri, rezervasyonları ve kazaları ayrı listelerde görür. [Ek hizmetleri yönetebilir](docs/Yonetim.md#ek-hizmet-işlemleri) ve [hasar fotoğrafını açabilir](docs/Yonetim.md#hasar-fotoğrafı). Bu iki özellik için sunucuda güncel yönetim API’si gerekir.
 - **Her iki rol** [profil ayarlarını](docs/YoneticiProfili.png) değiştirebilir ve [kiralama asistanını](docs/gorseller/asistan.png) kullanabilir.
 
 ## Asistan ne kadar token kullanıyor?
@@ -68,7 +68,7 @@ Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pu
 
 ## Kaynak koddan çalıştırma
 
-**İnternetsiz demo** için [yerel kurulum adımlarını](docs/Kurulum.md#yerel-kurulum) izleyin. Kaynak sürüm, yerel Express API’si ve MySQL 8.4 ile yönetici ve müşteri hesaplarını, araçları ve rezervasyonları aynı bilgisayarda çalıştırır. İlk kurulumda bağımlılıkları indirmek gerekir. Yerel mod v1.1.2 paketlerinde bulunmaz.
+**İnternetsiz demo** için [yerel kurulum adımlarını](docs/Kurulum.md#yerel-kurulum) izleyin. v1.2.0 paketleri yerel Express ve MySQL 8.4 ile çalışabilir. Yerel sunucuyu kaynak kodundan ayrı olarak kurun. İlk indirme için internet gerekir.
 
 1. Windows’ta Visual Studio 2026, **.NET masaüstü geliştirme** iş yükü ve .NET 10 SDK’yı kurun. DevExpress WinForms **26.1.5** paketlerine erişimi ve lisansınızı kontrol edin.
 2. Depoyu klonlayıp `Kiralama.slnx` çözümünü açın. Başlangıç projesini **Kiralama.Win** seçin ve **F5** tuşuna basın.
