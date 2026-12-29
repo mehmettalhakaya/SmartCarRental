@@ -33,7 +33,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("[]");
         using var http = new HttpClient(sunucu);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         var normal = new Oturum(1, "test", "test@example.org", Rol.Kullanici, "test");
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.AraclarAsync(normal, default));
         await Assert.ThrowsAsync<OturumGecersiz>(() => servis.KaydetAsync(normal, Arac, default));
@@ -67,7 +67,7 @@ public sealed class YonetimTestleri
         veri[2] = 0xff;
         var sunucu = FotografSunucusu(veri);
         using var http = new HttpClient(sunucu);
-        var sonuc = await new SiteHesapServisi(http).FotografAsync(Admin, 17, default);
+        var sonuc = await new SiteHesapServisi(http, adres: null).FotografAsync(Admin, 17, default);
         Assert.Equal("GET /api/rental/admin/accidents/17/photo", sunucu.Yol);
         Assert.Equal(veri, sonuc);
     }
@@ -81,7 +81,7 @@ public sealed class YonetimTestleri
         Assert.Equal(uzunlukBiliniyor, sunucu.Icerik!.Headers.ContentLength.HasValue);
         using var http = new HttpClient(sunucu);
         var hata = await Assert.ThrowsAsync<HesapHatasi>(() =>
-            new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+            new SiteHesapServisi(http, adres: null).FotografAsync(Admin, 1, default));
         Assert.Contains("5 MiB", hata.Message);
     }
 
@@ -91,7 +91,7 @@ public sealed class YonetimTestleri
     public async Task FotografYetkisiReddedilirseOturumKapanir(HttpStatusCode kod)
     {
         using var http = new HttpClient(new Sunucu("", kod));
-        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http, adres: null).FotografAsync(Admin, 1, default));
     }
 
     [Fact]
@@ -99,7 +99,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("", HttpStatusCode.NotFound);
         using var http = new HttpClient(sunucu);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         foreach (var id in new long[] { -1, 0 })
             await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => servis.FotografAsync(Admin, id, default));
         Assert.Null(sunucu.Yol);
@@ -113,7 +113,7 @@ public sealed class YonetimTestleri
         foreach (var sunucu in new[] { new Sunucu("metin"), FotografSunucusu([]), FotografSunucusu([1, 2, 3]) })
         {
             using var http = new HttpClient(sunucu);
-            await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).FotografAsync(Admin, 1, default));
+            await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null).FotografAsync(Admin, 1, default));
         }
     }
 
@@ -122,7 +122,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("""[{"id":5,"ad":"Koltuk","bedel":"100.25"}]""");
         using var http = new HttpClient(sunucu);
-        var satir = Assert.Single(await new SiteHesapServisi(http).HizmetlerAsync(Admin, default));
+        var satir = Assert.Single(await new SiteHesapServisi(http, adres: null).HizmetlerAsync(Admin, default));
         Assert.Equal("GET /api/rental/admin/services", sunucu.Yol);
         Assert.Equal(5, satir.Id);
         Assert.Equal(100.25m, satir.Bedel);
@@ -138,7 +138,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("""{"id":17}""");
         using var http = new HttpClient(sunucu);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         var hizmet = new HizmetSatiri { Ad = "  Çocuk koltuğu  ", Bedel = 0 };
         Assert.Equal(17, await servis.HizmetKaydetAsync(Admin, hizmet, default));
         Assert.Equal("POST /api/rental/admin/services", sunucu.Yol);
@@ -162,7 +162,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("{}");
         using var http = new HttpClient(sunucu);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         foreach (string ad in new[] { "", "  ", new string('a', 101), "A\nB", "\tAd", "Ad\u007f" })
             await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetKaydetAsync(Admin, new(0, ad, 5), default));
         foreach (decimal bedel in new[] { -1m, 0.001m, 10000000000m })
@@ -180,7 +180,7 @@ public sealed class YonetimTestleri
     public async Task HizmetHatasiAracaAitMesajGostermez(HttpStatusCode kod, string mesaj)
     {
         using var http = new HttpClient(new Sunucu("{}", kod));
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         var hata = await Assert.ThrowsAsync<HesapHatasi>(() =>
             servis.HizmetKaydetAsync(Admin, new(8, "Koltuk", 5), default));
         Assert.Contains(mesaj, hata.Message);
@@ -190,7 +190,7 @@ public sealed class YonetimTestleri
     public async Task KullanilanHizmetSilinemez()
     {
         using var http = new HttpClient(new Sunucu("{}", HttpStatusCode.Conflict));
-        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).HizmetSilAsync(Admin, 7, default));
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null).HizmetSilAsync(Admin, 7, default));
         Assert.Contains("Rezervasyonda kullanılan ek hizmet silinemez", hata.Message);
     }
 
@@ -198,7 +198,7 @@ public sealed class YonetimTestleri
     public async Task HizmetYanitindaFarkliKimlikReddedilir()
     {
         using var http = new HttpClient(new Sunucu("""{"id":2}"""));
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetKaydetAsync(Admin, new(7, "Koltuk", 0), default));
         await Assert.ThrowsAsync<HesapHatasi>(() => servis.HizmetSilAsync(Admin, 7, default));
     }
@@ -209,7 +209,7 @@ public sealed class YonetimTestleri
     public async Task YetkiKaybiOturumuKapatir(HttpStatusCode kod)
     {
         using var http = new HttpClient(new Sunucu("{}", kod));
-        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http).MusterilerAsync(Admin, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http, adres: null).MusterilerAsync(Admin, default));
     }
 
     [Fact]
@@ -217,7 +217,7 @@ public sealed class YonetimTestleri
     {
         var sunucu = new Sunucu("""{"id":17}""");
         using var http = new HttpClient(sunucu);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         Assert.Equal(17, await servis.KaydetAsync(Admin, Arac, default));
         Assert.Equal("POST /api/rental/admin/vehicles", sunucu.Yol);
         var veri = JsonSerializer.Deserialize<JsonElement>(sunucu.Govde!);
@@ -238,7 +238,7 @@ public sealed class YonetimTestleri
               "bitis":"2026-03-03","toplam":"3125.75","durum":"Onaylı"}]
             """);
         using var http = new HttpClient(sunucu);
-        var r = Assert.Single(await new SiteHesapServisi(http).RezervasyonlarAsync(Admin, default));
+        var r = Assert.Single(await new SiteHesapServisi(http, adres: null).RezervasyonlarAsync(Admin, default));
         Assert.Equal(new DateOnly(2026, 3, 1), r.Baslangic);
         Assert.Equal(3125.75m, r.Toplam);
         Assert.Equal("GET /api/rental/admin/reservations", sunucu.Yol);
@@ -251,7 +251,7 @@ public sealed class YonetimTestleri
             [{"id":1,"rezervasyonNo":2,"plaka":"34ABC56","musteri":"Örnek",
               "zaman":"2026-12-25T22:15:00Z","aciklama":"Çizik","fotografSayisi":2}]
             """));
-        var kaza = Assert.Single(await new SiteHesapServisi(http).KazalarAsync(Admin, default));
+        var kaza = Assert.Single(await new SiteHesapServisi(http, adres: null).KazalarAsync(Admin, default));
         Assert.Equal(new DateTime(2026, 12, 26, 1, 15, 0), kaza.Tarih);
         Assert.Equal(2, kaza.FotografSayisi);
     }
@@ -260,7 +260,7 @@ public sealed class YonetimTestleri
     public async Task BagliAracSilinemez()
     {
         using var http = new HttpClient(new Sunucu("{}", HttpStatusCode.Conflict));
-        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).SilAsync(Admin, 7, default));
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null).SilAsync(Admin, 7, default));
         Assert.Contains("Rezervasyon", hata.Message);
     }
 

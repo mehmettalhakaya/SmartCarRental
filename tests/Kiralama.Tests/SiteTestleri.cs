@@ -34,7 +34,7 @@ public sealed partial class SiteTestleri
     {
         var taklit = new Taklit("login", Cevap(rol));
         using var http = new HttpClient(taklit);
-        var sonuc = await new SiteHesapServisi(http).GirisAsync(" ornek ", " test ");
+        var sonuc = await new SiteHesapServisi(http, adres: null).GirisAsync(" ornek ", " test ");
         Assert.Equal(beklenen, sonuc.Rol);
         Assert.Equal("ornek", taklit.Govde.GetProperty("login").GetString());
         Assert.Equal(" test ", taklit.Govde.GetProperty("password").GetString());
@@ -47,6 +47,6 @@ public sealed partial class SiteTestleri
     public async Task GecersizYanitYetkiVermez(int kod)
     {
         using var http = new HttpClient(new Taklit("login", Cevap("unknown"), (HttpStatusCode)kod));
-        await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).GirisAsync("ornek", "test"));
+        await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null).GirisAsync("ornek", "test"));
     }
 }

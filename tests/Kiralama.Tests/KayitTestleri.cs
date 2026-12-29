@@ -10,7 +10,7 @@ public sealed partial class SiteTestleri
     {
         var taklit = new Taklit("register", Cevap("user"), System.Net.HttpStatusCode.Created);
         using var http = new HttpClient(taklit);
-        var sonuc = await new SiteHesapServisi(http).KaydolAsync("ornek", "ornek@example.org", "deneme123");
+        var sonuc = await new SiteHesapServisi(http, adres: null).KaydolAsync("ornek", "ornek@example.org", "deneme123");
         Assert.Equal(5, sonuc.Id);
         Assert.Equal(sonuc.Eposta, taklit.Govde.GetProperty("email").GetString());
         Assert.Equal(sonuc.KullaniciAdi, taklit.Govde.GetProperty("username").GetString());
@@ -28,7 +28,7 @@ public sealed partial class SiteTestleri
     {
         var taklit = new Taklit("forgot-password", """{"message":"ok"}""");
         using var http = new HttpClient(taklit);
-        await new SiteHesapServisi(http).SifirlaAsync("ornek");
+        await new SiteHesapServisi(http, adres: null).SifirlaAsync("ornek");
         Assert.Single(taklit.Govde.EnumerateObject());
         Assert.Equal("ornek", taklit.Govde.GetProperty("login").GetString());
     }

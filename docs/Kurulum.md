@@ -98,7 +98,7 @@ Varsayılan siteye dönmek için masaüstü uygulamasını kapatıp aynı pencer
 
 ### Testler
 
-Varsayılan adresi de sınayan birim testleri için `SMARTCAR_API` tanımlı olmayan yeni bir terminal kullanın. Bu testler canlı siteye bağlanmaz.
+Birim testleri kendi API adreslerini ve taklit HTTP istemcilerini kullanır. Aynı terminalde `SMARTCAR_API` tanımlıyken de çalışır ve canlı siteye bağlanmaz.
 
 ```powershell
 dotnet build Kiralama.slnx -c Release

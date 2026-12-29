@@ -5,6 +5,15 @@ namespace Kiralama.Tests;
 
 public sealed class ApiAdresiTestleri
 {
+    [Fact]
+    public void AcikAdresIstemcininHedefiniBelirler()
+    {
+        using var http = new HttpClient();
+        var servis = new SiteHesapServisi(http, "http://localhost:5138/api");
+        Assert.True(servis.Yerel);
+        Assert.Equal("localhost", servis.SunucuAdi);
+    }
+
     [Theory]
     [InlineData(null, "https://mtkaya.me/api/")]
     [InlineData("http://127.0.0.1:5138/api", "http://127.0.0.1:5138/api/")]

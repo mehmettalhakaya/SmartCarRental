@@ -21,7 +21,7 @@ public sealed class KiralamaTestleri
             """);
         using var http = new HttpClient(site);
         var eski = new KiralamaTalebi(1, Aralik.Alis, Aralik.Iade, [2], 1m);
-        var ozet = await KiralamaOzeti.KullaniciAsync(Kisi, new SiteHesapServisi(http), Aralik, eski, "ucret", default);
+        var ozet = await KiralamaOzeti.KullaniciAsync(Kisi, new SiteHesapServisi(http, adres: null), Aralik, eski, "ucret", default);
         Assert.Contains($"{427.13m:N2} TL", ozet);
         Assert.Contains($"{370.35m:N2} TL", ozet);
         Assert.DoesNotContain("06SCR102", ozet);
@@ -34,7 +34,7 @@ public sealed class KiralamaTestleri
     {
         var site = new Ornek("");
         using var http = new HttpClient(site);
-        var servis = new SiteHesapServisi(http);
+        var servis = new SiteHesapServisi(http, adres: null);
         await Assert.ThrowsAsync<HesapHatasi>(() => KiralamaOzeti.YoneticiAsync(Kisi, servis, "kayit", default));
         Assert.Empty(await KiralamaOzeti.KullaniciAsync(Kisi, servis, Aralik, null, "sifre", default));
         Assert.Null(site.Yol);
@@ -62,7 +62,7 @@ public sealed class KiralamaTestleri
              "hizmetler":[{"id":2,"ad":"Ek sürücü","bedel":"56.78"}]}
             """);
         using var http = new HttpClient(site);
-        var sonuc = await new SiteHesapServisi(http).AraAsync(Kisi, Aralik, default);
+        var sonuc = await new SiteHesapServisi(http, adres: null).AraAsync(Kisi, Aralik, default);
         Assert.Equal("GET /api/rental/me/available?alis=2030-05-01&iade=2030-05-04", site.Yol);
         Assert.Equal(123.45m, Assert.Single(sonuc.Araclar).GunlukBedel);
         Assert.Equal(56.78m, Assert.Single(sonuc.Hizmetler).Bedel);
@@ -75,7 +75,7 @@ public sealed class KiralamaTestleri
         using var http = new HttpClient(site);
         var talep = KiralamaTalebi.Hazirla(Arac, Aralik, [new(2, "Ek sürücü", 150), new(3, "Koltuk", 100)]);
         Assert.Equal(550.75m, talep.Toplam);
-        Assert.Equal(13, await new SiteHesapServisi(http).KiralaAsync(Kisi, talep, default));
+        Assert.Equal(13, await new SiteHesapServisi(http, adres: null).KiralaAsync(Kisi, talep, default));
         Assert.Equal("POST /api/rental/me/bookings", site.Yol);
         var veri = JsonSerializer.Deserialize<JsonElement>(site.Veri);
         Assert.Equal(550.75m, veri.GetProperty("toplam").GetDecimal());
@@ -89,7 +89,7 @@ public sealed class KiralamaTestleri
         var site = new Ornek("""{"id":42}""");
         using var http = new HttpClient(site);
         byte[] foto = [0, 10, 255];
-        var sonuc = await new SiteHesapServisi(http).HasarAsync(Kisi, 13, new(2025, 5, 4, 1, 2, 3),
+        var sonuc = await new SiteHesapServisi(http, adres: null).HasarAsync(Kisi, 13, new(2025, 5, 4, 1, 2, 3),
             "Sağ kapıda çizik", foto, default);
         Assert.Equal(42, sonuc);
         Assert.Equal("POST /api/rental/me/bookings/13/damage", site.Yol);
@@ -107,7 +107,7 @@ public sealed class KiralamaTestleri
         var site = new Ornek("{}");
         using var http = new HttpClient(site);
         foreach (int boyut in new[] { 0, 5242881 })
-            await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http)
+            await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null)
                 .HasarAsync(Kisi, 2, Turkiye.Simdi, "Hasar", new byte[boyut], default));
         Assert.Null(site.Yol);
     }
@@ -119,7 +119,7 @@ public sealed class KiralamaTestleri
     {
         var site = new Ornek(JsonSerializer.Serialize(new { code = kod }), HttpStatusCode.Conflict);
         using var http = new HttpClient(site);
-        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http)
+        var hata = await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null)
             .KiralaAsync(Kisi, KiralamaTalebi.Hazirla(Arac, Aralik, []), default));
         Assert.Contains(mesaj, hata.Message);
     }
@@ -129,7 +129,7 @@ public sealed class KiralamaTestleri
     {
         var site = new Ornek("""{"id":999}""");
         using var http = new HttpClient(site);
-        await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http).IptalAsync(Kisi, 21, default));
+        await Assert.ThrowsAsync<HesapHatasi>(() => new SiteHesapServisi(http, adres: null).IptalAsync(Kisi, 21, default));
         Assert.Equal("POST /api/rental/me/bookings/21/cancel", site.Yol);
     }
 
@@ -139,7 +139,7 @@ public sealed class KiralamaTestleri
         var site = new Ornek("[]");
         using var http = new HttpClient(site);
         var admin = new Oturum(10, "admin", "admin@example.org", Rol.Yonetici, "test");
-        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http).GecmisAsync(admin, default));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http, adres: null).GecmisAsync(admin, default));
         Assert.Null(site.Yol);
     }
 }

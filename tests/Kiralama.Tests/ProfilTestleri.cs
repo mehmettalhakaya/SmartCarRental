@@ -33,7 +33,7 @@ public sealed class ProfilTestleri
     {
         var cevap = new { user = new { id = 7, username = "deniz", email = "d@example.org", role = apiRol } };
         using var http = new HttpClient(new Taklit(HttpMethod.Get, JsonSerializer.Serialize(cevap)));
-        var profil = await new SiteHesapServisi(http).OkuAsync(Ornek(rol));
+        var profil = await new SiteHesapServisi(http, adres: null).OkuAsync(Ornek(rol));
         Assert.Equal(rol, profil.Rol);
         Assert.Equal("d@example.org", profil.Eposta);
         Assert.Null(http.DefaultRequestHeaders.Authorization);
@@ -46,7 +46,7 @@ public sealed class ProfilTestleri
     {
         var cevap = new { user = new { id, username = "ornek", email = "d@example.org", role } };
         using var http = new HttpClient(new Taklit(HttpMethod.Get, JsonSerializer.Serialize(cevap)));
-        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http).OkuAsync(Ornek()));
+        await Assert.ThrowsAsync<OturumGecersiz>(() => new SiteHesapServisi(http, adres: null).OkuAsync(Ornek()));
     }
 
     [Theory]
@@ -56,7 +56,7 @@ public sealed class ProfilTestleri
     {
         var taklit = new Taklit(HttpMethod.Patch, """{"updated":true}""");
         using var http = new HttpClient(taklit);
-        await new SiteHesapServisi(http).GuncelleAsync(Ornek(), " adim ", " a@b.co ", " eski ", yeni);
+        await new SiteHesapServisi(http, adres: null).GuncelleAsync(Ornek(), " adim ", " a@b.co ", " eski ", yeni);
         var govde = taklit.Govde;
         Assert.Equal(yeni == null ? 3 : 4, govde.EnumerateObject().Count());
         Assert.Equal("adim", govde.GetProperty("username").GetString());
@@ -75,7 +75,7 @@ public sealed class ProfilTestleri
     {
         using var http = new HttpClient(new Taklit(HttpMethod.Patch, "{}", (HttpStatusCode)durum));
         await Assert.ThrowsAsync<HesapHatasi>(() =>
-            new SiteHesapServisi(http).GuncelleAsync(Ornek(), "adim", "a@b.co", "mevcut"));
+            new SiteHesapServisi(http, adres: null).GuncelleAsync(Ornek(), "adim", "a@b.co", "mevcut"));
     }
 
     [Fact]
@@ -83,7 +83,7 @@ public sealed class ProfilTestleri
     {
         using var http = new HttpClient(new Taklit(HttpMethod.Patch, "{}", HttpStatusCode.Forbidden));
         await Assert.ThrowsAsync<OturumGecersiz>(() =>
-            new SiteHesapServisi(http).GuncelleAsync(Ornek(), "adim", "a@b.co", "mevcut"));
+            new SiteHesapServisi(http, adres: null).GuncelleAsync(Ornek(), "adim", "a@b.co", "mevcut"));
     }
 
     [Fact]

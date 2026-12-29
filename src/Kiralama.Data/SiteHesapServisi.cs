@@ -20,9 +20,12 @@ public sealed partial class SiteHesapServisi
     public bool Yerel => temelAdres.Host is "localhost" or "127.0.0.1";
 
     public SiteHesapServisi(HttpClient? istemci = null)
+        : this(istemci ?? Site, Environment.GetEnvironmentVariable("SMARTCAR_API")) { }
+
+    public SiteHesapServisi(HttpClient istemci, string? adres)
     {
-        this.istemci = istemci ?? Site;
-        temelAdres = OrtamAdresi();
+        this.istemci = istemci;
+        temelAdres = ApiAdresi(adres);
     }
 
     public static Uri OrtamAdresi() => ApiAdresi(Environment.GetEnvironmentVariable("SMARTCAR_API"));
