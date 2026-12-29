@@ -60,7 +60,7 @@ Kayıtlı deneyde giriş tüketimi **%71,45**, toplam tüketim **%65,11** azald�
 | İkinci test, 48 soru | 35/48 (%72,92) | 43/48 (%89,58) |
 | Kontrol, 40 soru | 23/40 (%57,50) | **28/40 (%70,00)** |
 
-İlk iki kümenin hataları daha önce görüldü. Ayrı yazılan 40 kontrol sorusunda doğru sayısı beş arttı. İlk testte iki doğru kaybedildi. Ölçüm, doğru konu seçimlerini ve konu dışı soruların doğru reddini sayar. Qwen açıklamaları puanlanmadı. Yukarıdaki ekran görüntüsü ve GIF önceki sürüme aittir.
+İlk iki kümenin hataları daha önce görüldü. Ayrı yazılan 40 kontrol sorusunda doğru sayısı beş arttı. İlk testte iki doğru kaybedildi. Ölçüm, doğru konu seçimlerini ve konu dışı soruların doğru reddini sayar. Qwen açıklamaları puanlanmadı. GIF önceki sürümü, [doğruluk grafiği](docs/gorseller/analiz4.png) güncel ölçümü gösterir.
 
 Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pull qwen3.5:4b` komutunu kullanın. Kayıtlı sonuçları görüntülemek ve PDF almak için model indirmeniz gerekmez.
 
@@ -99,4 +99,4 @@ Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` il
 
 **Mehmet Talha Kaya** · Fırat Üniversitesi, Yazılım Mühendisliği · YMH219
 
-Kod, görsel, test ve belgeleme çalışmalarında yapay zekâ desteği kullanıldı. Ayrıntılar [raporun 21. sayfasında](docs/SmartCarRental-Rapor.pdf#page=21) yer alır.
+Kod, görsel, test ve belgeleme çalışmalarında yapay zekâ desteği kullanıldı. Ayrıntılar [raporun 24. sayfasında](docs/SmartCarRental-Rapor.pdf#page=24) yer alır.

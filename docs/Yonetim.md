@@ -51,9 +51,13 @@ Visual Studio’da `YoneticiFormu.cs` tasarımında menü ve panel, `YonetimList
 | POST | `/api/rental/admin/vehicles`, `/api/rental/admin/services` |
 | PUT, DELETE | `/api/rental/admin/vehicles/:id`, `/api/rental/admin/services/:id` |
 
+### Yerel örnekler
+
+[Müşteriler](gorseller/musteriler.png) · [Ek hizmetler](gorseller/hizmetler.png) · [Kazalar](gorseller/kazalar.png) · [Örnek dosya görüntüleme](gorseller/fotograf.png) · [Müşteri çakışma uyarısı](gorseller/cakisma.png)
+
 ### Yayımlama sırası
 
-Önce mevcut Express uygulamasındaki [yönetim modülünü](../site/smartcar-admin.cjs) güncelleyip uygulamayı yeniden başlatın. Ardından yeni masaüstü sürümünü dağıtın. Modül zaten bağlıysa bağlantı betiğini tekrar çalıştırmayın. Mevcut MySQL şeması yeterlidir.
+v1.2.0 için önce [009 şema geçişini](Veritabani.md#v120-yükseltmesi) uygulayın. [Kiralama](../site/rental/index.cjs) ve [yönetim](../site/smartcar-admin.cjs) modüllerini birlikte güncelleyip uygulamayı yeniden başlatın. Modüller zaten bağlıysa bağlantı betiğini tekrar çalıştırmayın. Masaüstü paketleri sunucuyu güncellemez.
 
 ## Doğrulama
 
