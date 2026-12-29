@@ -86,13 +86,16 @@ async function main() {
     const used = extra[0];
     assert.deepEqual(await service('DELETE', used.id), {status:409, data:{code:'linked'}});
     const oldPrice = Number(used.bedel);
-    assert.equal((await service('PUT', used.id, {ad:used.ad, bedel:oldPrice + 10})).status, 200);
+    assert.equal((await service('PUT', used.id, {ad:'Güncellenen hizmet', bedel:oldPrice + 10})).status, 200);
     const changed = (await request(101,path)).data.hizmetler.find(h => h.id === used.id);
+    assert.equal(changed.ad, 'Güncellenen hizmet');
     assert.equal(Number(changed.bedel), oldPrice + 10);
     const after = (await request(winner.uid,'bookings')).data[0];
+    assert.ok(history.data[0].hizmetler.split(', ').includes(used.ad));
+    assert.equal(after.hizmetler, history.data[0].hizmetler);
     assert.equal(Number(after.toplam), body.toplam);
     assert.equal((await service('PUT', used.id, {ad:used.ad, bedel:oldPrice})).status, 200);
-    console.log('OK service CRUD, duplicate, linked, price change', oldPrice, '->', oldPrice + 10,
+    console.log('OK service CRUD, duplicate, linked, historical name, price change', oldPrice, '->', oldPrice + 10,
       'booking', history.data[0].toplam, '->', after.toplam);
     assert.equal((await request(other.uid,'bookings')).data.length,0);
     assert.equal((await request(other.uid,base+'/cancel',{})).status,404);

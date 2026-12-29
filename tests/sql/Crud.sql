@@ -10,7 +10,7 @@ SELECT @m,id,'2030-01-01','2030-01-04',gunluk_bedel FROM araclar WHERE id=@a;
 SET @r=LAST_INSERT_ID();
 INSERT INTO ek_hizmetler(ad,bedel) VALUES('Test hizmeti',250);
 SET @h=LAST_INSERT_ID();
-INSERT INTO rezervasyon_hizmetleri VALUES(@r,@h,250);
+INSERT INTO rezervasyon_hizmetleri (rezervasyon_id,hizmet_id,bedel,hizmet_adi) VALUES(@r,@h,250,'Test hizmeti');
 INSERT INTO kazalar(rezervasyon_id,olay_zamani_utc,aciklama) VALUES(@r,'2030-01-02 12:00:00','Test');
 SET @k=LAST_INSERT_ID();
 INSERT INTO hasar_fotograflari(kaza_id,tur,icerik) VALUES(@k,'image/jpeg',X'FFD8FFD9');

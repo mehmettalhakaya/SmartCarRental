@@ -20,7 +20,7 @@ Yönetici hesabıyla giriş yapıldığında **Araçlar** açılır. Soldaki men
 
 Hizmet adı benzersiz olmalıdır. Baştaki ve sondaki boşluklar temizlendikten sonra ad 1–100 karakter olmalıdır. Kontrol karakterleri kabul edilmez. Ücret 0 ile 9.999.999.999,99 TL arasında olabilir ve en fazla iki ondalık basamak içerebilir.
 
-Fiyat değişikliği sonraki kiralamalara uygulanır. Mevcut rezervasyonların toplamı, kayıt sırasında `rezervasyon_hizmetleri.bedel` alanına yazılan tutarla hesaplanır.
+Ad ve fiyat değişiklikleri sonraki kiralamalara uygulanır. Eski hizmet adını `rezervasyon_hizmetleri.hizmet_adi` saklar. Mevcut rezervasyonların toplamı, kayıt sırasında `rezervasyon_hizmetleri.bedel` alanına yazılan tutarla hesaplanır.
 
 ## Diğer listeler
 

@@ -22,6 +22,12 @@ Yeni bir geliştirme veritabanında `database` dizinindeki SQL dosyalarını num
 
 `tests/sql/Crud.sql` yalnızca yeni test verileriyle bir işlem açar. Üç günlük kiralamanın ek hizmet dahil bedeli 3.250,00 TL, silinen satır sayısı 1, geri alma sonrasındaki örnek kayıt sayısı 0 olmalıdır. Otomatik artan kimlikler geri alınmayabilir. Fotoğraf alanı için kullanılan birkaç bayt yalnızca sütun ilişkisini sınar. Gerçek dosya biçimi doğrulaması sonraki aşamadadır.
 
+## v1.2.0 yükseltmesi
+
+Mevcut 001–008 şeması için yedek alın ve rezervasyon yazma işlemlerine ara verin. [009_hizmet_adi.sql](../database/009_hizmet_adi.sql) betiğini çalıştırın, ardından güncel `site/rental/index.cjs` ve yönetim modülünü birlikte yayımlayın. Yeni sütun zorunlu olduğundan eski API ile rezervasyon açmayın. Yerel kurulumda `npm run kur` bu adımı otomatik uygular.
+
+Eski satırlar o anda katalogda bulunan adla doldurulur. Daha önce değiştirilmiş bir adın eski hâli veritabanında yoksa geri getirilemez. Betiği tekrar çalıştırmak kaydedilmiş adları değiştirmez. Yeni rezervasyonlar hizmetin adını ve bedelini aynı işlemde saklar.
+
 ## Kiralama kuralları
 
 - Kiralama aralığı alış günü dahil, iade günü hariç kabul edildi. Ek hizmet başına bir defa ücret alınır. Ücretler rezervasyon anındaki değerlerle saklanır.

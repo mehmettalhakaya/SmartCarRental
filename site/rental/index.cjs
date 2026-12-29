@@ -85,7 +85,7 @@ module.exports = function register(app, pool, authenticateToken) {
       let extras = [];
       if (hizmetler.length) {
         const args = hizmetler.map(() => '?').join(',');
-        [extras] = await conn.execute(`SELECT id,bedel FROM ${db}ek_hizmetler
+        [extras] = await conn.execute(`SELECT id,ad,bedel FROM ${db}ek_hizmetler
           WHERE id IN (${args}) ORDER BY id FOR SHARE`, hizmetler);
       }
       const price = extras.reduce((sum, x) => sum + cents(x.bedel), cents(car.gunluk_bedel) * BigInt(days));
@@ -97,8 +97,8 @@ module.exports = function register(app, pool, authenticateToken) {
         SELECT id,?,?,?,? FROM ${db}musteriler WHERE site_kullanici_id=?`,
         [aracId, alis, iade, car.gunluk_bedel, uid]);
       for (const extra of extras)
-        await conn.execute(`INSERT INTO ${db}rezervasyon_hizmetleri (rezervasyon_id,hizmet_id,bedel)
-          VALUES (?,?,?)`, [result.insertId, extra.id, extra.bedel]);
+        await conn.execute(`INSERT INTO ${db}rezervasyon_hizmetleri (rezervasyon_id,hizmet_id,bedel,hizmet_adi)
+          VALUES (?,?,?,?)`, [result.insertId, extra.id, extra.bedel, extra.ad]);
       return { id: result.insertId };
     });
   }));
@@ -113,8 +113,8 @@ module.exports = function register(app, pool, authenticateToken) {
       FROM ${db}rezervasyonlar r JOIN ${db}musteriler m ON r.musteri_id=m.id
       JOIN ${db}araclar a ON r.arac_id=a.id
       LEFT JOIN (SELECT rh.rezervasyon_id,SUM(rh.bedel) AS tutar,
-        GROUP_CONCAT(e.ad ORDER BY e.ad SEPARATOR ', ') AS adlar
-        FROM ${db}rezervasyon_hizmetleri rh JOIN ${db}ek_hizmetler e ON e.id=rh.hizmet_id
+        GROUP_CONCAT(rh.hizmet_adi ORDER BY rh.hizmet_adi SEPARATOR ', ') AS adlar
+        FROM ${db}rezervasyon_hizmetleri rh
         GROUP BY rh.rezervasyon_id) h ON h.rezervasyon_id=r.id
       LEFT JOIN (SELECT rezervasyon_id, COUNT(*) AS adet FROM ${db}kazalar
         GROUP BY rezervasyon_id) k ON k.rezervasyon_id=r.id

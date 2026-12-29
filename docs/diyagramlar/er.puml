@@ -30,7 +30,7 @@ entity rezervasyon_hizmetleri {
  * rezervasyon_id (PK, FK)
  * hizmet_id (PK, FK)
  --
- bedel
+ hizmet_adi, bedel
 }
 entity ek_hizmetler {
  * id (PK)
