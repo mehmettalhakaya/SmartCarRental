@@ -128,7 +128,7 @@ Kaza ile fotoğraf arasında bire çok ilişki var. Listeye her fotoğrafın iki
 <details>
 <summary>14. Kendi eğittiğin model hangisi?</summary>
 
-69 etiketli Türkçe cümleden yedi konu merkezini öğrenen sınıflandırıcı. TF-IDF vektörleri oluşturup her sınıfın normalize edilmiş merkezini hesaplıyorum. Qwen 3.5 4B hazır model, ağırlıklarını değiştirmedim.
+TF-IDF sınıflandırıcısını 169 Türkçe örnekle eğittim. Yedi kiralama konusu ve bir konu dışı sınıfı var. Her sınıf için merkeze ve en yakın örneğe kosinüs benzerliklerinin ortalamasını alıyorum. Qwen 3.5 4B hazır model, ağırlıklarını değiştirmedim.
 
 [KonuModeli.cs](../src/Kiralama.Ai/KonuModeli.cs)
 
@@ -146,7 +146,7 @@ Bir sözcük veya üç karakterli parça örnekte sık, diğer örneklerde seyre
 <details>
 <summary>16. Bir soru belirsizse ne yapıyorsun?</summary>
 
-En yüksek benzerlik 0,21’in altındaysa veya ilk iki puanın farkı 0,06’dan küçükse soru netleştirilir. Bunlar deneysel eşiklerdir. Olasılık veya garantili doğruluk anlamına gelmez.
+En yüksek puan 0,21’in altındaysa, ilk iki puanın farkı 0,03’ten küçükse veya konu dışı sınıf kazanırsa açıklama isterim. Eşikleri yalnızca sinama.tsv ile seçtim. Bu durumda Qwen çağrılmaz.
 
 [KonuModeli.cs](../src/Kiralama.Ai/KonuModeli.cs)
 
@@ -189,11 +189,11 @@ Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapa
 </details>
 
 <details>
-<summary>21. %84,38 neyin doğruluğu?</summary>
+<summary>21. Konu seçimini nasıl ölçtün ve iki testte ne sonuç aldın?</summary>
 
-Eğitimden ve geliştirmeden ayrılmış 32 soruda 27 doğru sınıflandırma veya doğru ret. Yedi konuya ait 28 soru ve dört konu dışı örnek var. Bu, Qwen cevaplarının doğruluk oranı değildir. Otobüs bileti fiyatı hatalı bir eşleşmedir.
+İlk testte 27/32’den (%84,38) 30/32’ye (%93,75) çıktım. Modeli sabitledikten sonra hazırlanan yeni testte önceki model 25/48 (%52,08), güncel model 35/48 (%72,92) aldı. 10 gereksiz ret ve 3 yanlış konu seçimi kaldı. Doğru konu seçimlerini ve doğru retleri saydım. Qwen yanıtlarını puanlamadım.
 
-[test.tsv](../src/Kiralama.Ai/test.tsv)
+[İlk test](../src/Kiralama.Ai/test.tsv) ve [yeni test](../src/Kiralama.Ai/yeni.tsv)
 
 </details>
 

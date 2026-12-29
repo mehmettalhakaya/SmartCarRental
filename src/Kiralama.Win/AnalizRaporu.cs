@@ -7,7 +7,7 @@ namespace Kiralama.Win;
 
 internal static class AnalizRaporu
 {
-    internal static void Yaz(Stream hedef, Deney deney, Sinama sinama)
+    internal static void Yaz(Stream hedef, Deney deney, Sinama ilk, Sinama yeni)
     {
         using var sistem = new PrintingSystem();
         using var belge = new Link(sistem)
@@ -33,7 +33,7 @@ internal static class AnalizRaporu
             Metin("Token analizi", 0, 28, font: baslik);
             Metin($"Deney tarihi {deney.Tarih:dd.MM.yyyy HH:mm zzz}     /     {Ollama.Model}     /     {deney.Satirlar.Length} soru", 0, 81);
             Metin($"Giriş tasarrufu {deney.Tasarruf:P2}       Toplam tasarruf {deney.ToplamTasarruf:P2}", 0, 136, font: vurgu);
-            Metin($"Konu doğruluğu {sinama.Dogru}/{sinama.Toplam} ({sinama.Oran:P2})       Seçili kaynakla ortalama süre {deney.OrtalamaMs:N0} ms", 0, 166);
+            Metin($"Seçili kaynakla ortalama süre {deney.OrtalamaMs:N0} ms", 0, 166);
             int[] x = [0, 145, 325, 492, 678];
             void Satir(int y, Font? stil, params string[] alanlar)
             {
@@ -54,7 +54,10 @@ internal static class AnalizRaporu
             Metin($"Giriş ve çıkış toplamı    {deney.ToplamOnce:N0} → {deney.ToplamSonra:N0} token", 0, y + 61, font: vurgu);
             Metin("Okun solundaki değer tüm rehberi, sağındaki değer yalnızca seçilen kaynağı gösterir.", 0, y + 110);
             Metin("Her soru iki kez soruldu. Süreler donanıma ve yanıt uzunluğuna göre değişebilir.", 0, y + 139);
-            Metin("Doğruluk, ayrı bir soru kümesinde konu seçimini ve konu dışı soruların reddini ölçer.", 0, y + 168);
+            Metin("Konu doğruluğu", 0, y + 196, font: vurgu);
+            Metin($"İlk küme   {ilk.Dogru}/{ilk.Toplam} ({ilk.Oran:P2})       Yeni küme   {yeni.Dogru}/{yeni.Toplam} ({yeni.Oran:P2})", 0, y + 225);
+            Metin("Doğru konu seçimleri ve konu dışı soruların doğru reddi birlikte sayılır.", 0, y + 254);
+            Metin("Yeni sorular model sabitlendikten sonra yazıldı. Qwen yanıtları puanlanmadı.", 0, y + 283);
         };
         belge.CreateDocument();
         belge.ExportToPdf(hedef);

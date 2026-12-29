@@ -9,6 +9,8 @@ namespace Kiralama.Win;
 public partial class AnalizPaneli : XtraUserControl
 {
     private readonly KiralamaAsistani asistan = new();
+    private Sinama ilkTest = null!;
+    private Sinama yeniTest = null!;
     private Deney deney = Deney.Referans();
     private CancellationTokenSource? islem;
     private sealed record Nokta(string Seri, string Ad, double Deger);
@@ -20,6 +22,8 @@ public partial class AnalizPaneli : XtraUserControl
 
     internal void Bagla()
     {
+        ilkTest = asistan.Sina("test");
+        yeniTest = asistan.Sina("yeni");
         Disposed += (_, _) => islem?.Cancel();
         VisibleChanged += (_, _) => { if (!Visible) islem?.Cancel(); };
         pdfKaydet.Click += (_, _) => Kaydet();
@@ -31,14 +35,14 @@ public partial class AnalizPaneli : XtraUserControl
 
     private void Goster(string kaynakAdi)
     {
-        var test = asistan.Sina();
         kaynak.Text = $"{kaynakAdi}   ·   {deney.Tarih.LocalDateTime:dd.MM.yyyy HH:mm}   ·   {Ollama.Model}   ·   7 soru, 14 yanıt";
         deger0.Text = $"{deney.Once:N0} → {deney.Sonra:N0}";
         deger1.Text = $"{deney.Tasarruf:P2}";
-        deger2.Text = $"{test.Oran:P1}";
-        deger2.ToolTip = $"{test.Toplam} sorudan {test.Dogru} doğru tahmin";
+        deger2.Text = $"{yeniTest.Oran:P2}";
+        deger2.ToolTip = $"Yeni kümede {yeniTest.Dogru}/{yeniTest.Toplam} doğru sınıflandırma veya doğru ret";
         deger3.Text = $"{deney.OrtalamaMs:N0} ms";
-        durum.Text = "Ortalama süre seçili kaynakla üretilen yedi yanıtı kapsar. Doğruluk, 32 ayrı sorunun konu tahminini ölçer.";
+        durum.Text = $"Konu doğruluğu   Yeni küme {yeniTest.Dogru}/{yeniTest.Toplam} ({yeniTest.Oran:P2})" +
+            $"   ·   İlk küme {ilkTest.Dogru}/{ilkTest.Toplam} ({ilkTest.Oran:P2})   ·   Süre 7 yanıtın ortalamasıdır.";
         Ciz();
     }
 
@@ -54,7 +58,7 @@ public partial class AnalizPaneli : XtraUserControl
         try
         {
             using var pdf = new MemoryStream();
-            AnalizRaporu.Yaz(pdf, deney, asistan.Sina());
+            AnalizRaporu.Yaz(pdf, deney, ilkTest, yeniTest);
             File.WriteAllBytes(secim.FileName, pdf.ToArray());
             durum.Text = $"PDF kaydedildi. {Path.GetFileName(secim.FileName)}";
         }
@@ -71,10 +75,15 @@ public partial class AnalizPaneli : XtraUserControl
         var seri = new List<Nokta>();
         if (mod == 4)
         {
-            var hatalar = asistan.Sina().Hatalar.ToHashSet();
-            foreach (var grup in Veri.Oku("test").GroupBy(x => x.Konu))
-                seri.Add(new("Doğru sınıflandırma (%)", AsistanPaneli.Baslik(grup.Key),
-                    100d * grup.Count(x => !hatalar.Contains(x.Metin)) / grup.Count()));
+            void DogrulukEkle(string kume, string baslik, Sinama sonuc)
+            {
+                var hatalar = sonuc.Hatalar.ToHashSet();
+                foreach (var grup in Veri.Oku(kume).GroupBy(x => x.Konu))
+                    seri.Add(new(baslik, AsistanPaneli.Baslik(grup.Key),
+                        100d * grup.Count(x => !hatalar.Contains(x.Metin)) / grup.Count()));
+            }
+            DogrulukEkle("test", "İlk küme (%)", ilkTest);
+            DogrulukEkle("yeni", "Yeni küme (%)", yeniTest);
         }
         else foreach (var s in deney.Satirlar)
         {
@@ -92,7 +101,7 @@ public partial class AnalizPaneli : XtraUserControl
             1 => $"Üretilen token toplamı   {deney.Satirlar.Sum(x => x.TamCikis)} → {deney.Satirlar.Sum(x => x.SeciliCikis)}",
             2 => $"Ortalama   {deney.Satirlar.Average(x => x.TamMs):N0} → {deney.OrtalamaMs:N0} ms",
             3 => $"Giriş ve çıkış toplamı   {deney.ToplamOnce:N0} → {deney.ToplamSonra:N0}  ({deney.ToplamTasarruf:P2} azalma)",
-            4 => "Her grupta 4 soru var. Diğer, konu dışı soruları gösterir.",
+            4 => "Grup başına ilk kümede 4, yeni kümede 6 soru var. Diğer, konu dışı sorulardır.",
             _ => "Her soruda aynı model ve aynı talimat kullanıldı."
         };
         grafik.DataSource = seri;

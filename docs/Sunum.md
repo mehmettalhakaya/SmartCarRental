@@ -22,7 +22,9 @@ Ana sayfada iki gün seçip araç arayın. Bir ek hizmeti işaretleyin. Günlük
 
 ## 5. Son 75 saniyede ölçüm ve sınırlar
 
-Token analizi ekranında kayıtlı deney tarihini işaret edin. İki çubuğun aynı soruya gönderilen yedi kaynak ile tek kaynak olduğunu açıklayın. Girişten sonra çıkış ve tasarruf grafiklerini açın. Yedi soruda giriş %71,51, toplam %64,21 azaldı. Ortalama süre kısalmadı. 27/32 sonucu konu seçimini ölçüyor. “Otobüs biletinin fiyatı ne kadar?” sorusunun yanlış yönlendirilmesini bir hata örneği olarak açıklayın.
+Token analizi ekranında kayıtlı deney tarihini gösterin. Aynı yedi soruyu tüm rehber ve seçilen tek kaynakla karşılaştırın. Giriş tüketimi %71,51, toplam tüketim %64,21 azaldı. Ortalama süre kısalmadı.
+
+Doğruluk grafiğini açın. Model 169 örnekle eğitildi. İlk testte 27/32’den (%84,38) 30/32’ye (%93,75) çıktı. Modeli sabitledikten sonra hazırlanan yeni testte önceki sürüm 25/48 (%52,08), güncel sürüm 35/48 (%72,92) aldı. Kart yeni testi gösterir. 10 gereksiz ret ve 3 yanlış konu seçimi kaldı. “Arka farı kırdım, uygulamada bunu kime ileteceğim?” sorusunun reddedilmesini örnek verin. Bu ölçümde Qwen yanıtları puanlanmadı.
 
 **PDF kaydet** ile son tamamlanan ölçümü yeni bir dosyaya alın. Yedi satırdaki giriş ve çıkış değerlerini denetleyin. Çalışan bir deney sırasında düğme devre dışı kalır.
 

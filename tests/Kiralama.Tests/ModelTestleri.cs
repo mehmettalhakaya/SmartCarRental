@@ -4,6 +4,14 @@ namespace Kiralama.Tests;
 
 public class ModelTestleri
 {
+    [Fact]
+    public void KonuDisiSinifRehberSecmez()
+    {
+        var model = new KonuModeli([("ucret", "ödeme TL"), ("-", "yemek siparişi")]);
+        Assert.Null(model.Tahmin("yemek siparişi"));
+        Assert.Equal("ucret", model.Tahmin("TL"));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("kuantum fiziği")]

@@ -20,14 +20,21 @@ internal sealed class TfIdf
         foreach (Match eslesme in Regex.Matches(metin.ToLower(Turkce), @"[\p{L}\d]+"))
         {
             string kelime = eslesme.Value;
+            if (kelime is "tl" or "ek")
+            {
+                yield return "w:" + kelime;
+                continue;
+            }
             if (kelime.StartsWith("rezervasyon", StringComparison.Ordinal))
             {
                 if (kelime is "rezervasyonlarım" or "rezervasyonum" or "rezervasyonlar")
                     yield return "w:rezervasyonlar";
                 continue;
             }
-            if (kelime.Length < 3 || kelime is "nasıl" or "istiyorum" or "bir" or "için"
-                or "misin" or "bana" or "miyim" or "olur" or "nerede" or "hangi" or "kaç") continue;
+            if (kelime.Length < 3 || kelime.StartsWith("hangi", StringComparison.Ordinal)
+                || kelime is "nasıl" or "istiyorum" or "bir" or "için"
+                or "misin" or "bana" or "miyim" or "olur" or "nerede" or "kaç"
+                or "nereden" or "öğrenirim" or "alabilirim" or "görebilirim" or "yapabilirim") continue;
             yield return "w:" + kelime;
             // Ekleri değişen sözcüklerin ortak gövdesini de karşılaştır.
             for (int i = 0; i + 3 <= kelime.Length; i++)

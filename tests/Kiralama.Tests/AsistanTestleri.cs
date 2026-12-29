@@ -79,6 +79,34 @@ public class AsistanTestleri
     }
 
     [Fact]
+    public void YeniKumeDengeliVeDigerKumelerdenAyridir()
+    {
+        static string Anahtar(string metin) => string.Concat(metin.ToLower(
+            System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Where(char.IsLetterOrDigit));
+        var onceki = new[] { "egitim", "sinama", "test" }
+            .SelectMany(Veri.Oku).Select(x => Anahtar(x.Metin)).ToHashSet();
+        var yeni = Veri.Oku("yeni").ToArray();
+        var konular = Veri.Oku("bilgi").Select(x => x.Konu).Append("-").Order().ToArray();
+        Assert.Equal(konular, yeni.Select(x => x.Konu).Distinct().Order().ToArray());
+        Assert.All(yeni.GroupBy(x => x.Konu), grup => Assert.Equal(6, grup.Count()));
+        Assert.Equal(48, yeni.Select(x => Anahtar(x.Metin)).Distinct().Count());
+        Assert.DoesNotContain(yeni, x => onceki.Contains(Anahtar(x.Metin)));
+        var sonuc = new KiralamaAsistani().Sina("yeni");
+        Assert.Equal(yeni.Length, sonuc.Toplam);
+        Assert.Equal(yeni.Length - sonuc.Hatalar.Length, sonuc.Dogru);
+    }
+
+    [Fact]
+    public async Task KonuDisiOrnekIcinDilModeliCagrilmaz()
+    {
+        var dil = new Model();
+        var yanit = await new KiralamaAsistani(dil).SorAsync("Döviz kuru yükseldi mi?", true, default);
+        Assert.Null(yanit.Konu);
+        Assert.Empty(dil.Istekler);
+        Assert.Equal(0, yanit.Giris);
+    }
+
+    [Fact]
     public async Task TekKaynakTekUretim()
     {
         var dil = new Model();

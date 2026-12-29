@@ -67,3 +67,103 @@ kayit	kayıtlarımı listele
 kayit	kiralama kayıtları
 kayit	toplam rezervasyonlarım
 kayit	rezervasyonum bulunuyor mu
+musaitlik	takvimde boş günleri göremedim
+musaitlik	teslim saati gelince araç ne zaman müsait olur
+musaitlik	haftaya kiralık araba bakıyorum
+musaitlik	aynı saate denk gelen rezervasyonlar sorun olur mu
+musaitlik	birbirine denk gelen tarihler çakışma sayılır mı
+musaitlik	dolu bir otomobil arama sonuçlarında çıkar mı
+musaitlik	alış gününü takvimden belirlemek
+musaitlik	araç ararken tarih aralığını seçemiyorum
+musaitlik	farklı müşteriler aynı aracı sırayla alabilir mi
+musaitlik	teslimle yeni kiralamanın başlangıcı çakışırsa ne olur
+musaitlik	yarın yola çıkacağım araba bulmam lazım
+musaitlik	arabanın boşta kaldığı süreyi öğrenmek istiyorum
+ucret	ödenecek tutara neler dahil
+ucret	ekranda yazan rakam günlük mü
+ucret	hesaplanan bedeli TL cinsinden görmem lazım
+ucret	kiraya ne ödeyeceğimi önceden öğrenebilir miyim
+ucret	bütçeme uygun en ucuz seçenek
+ucret	haftalık tarife üzerinden hesaplama yapılıyor mu
+ucret	bütçem bin TL hangi arabayı önerirsin
+ucret	ne kadar ödeme yapmam gerekiyor
+ucret	tutarın hesabında dönüş sayılıyor mu
+ucret	günlük kira bedellerini karşılaştır
+ucret	bana toplamda neye patlar
+ucret	kirada ödediğim para nasıl belirleniyor
+iptal	planım değişti aracı artık almayacağım
+iptal	yolculuğum ertelendi ayırttığım arabayı bırakmak istiyorum
+iptal	yanlışlıkla kiraladım işlemi geri alabilir miyiz
+iptal	vazgeçmek için sürem doldu mu
+iptal	ayırtmayı kaldırmanın bir yolu var mı
+iptal	seyahate çıkmıyorum rezervasyonumu silmek istiyorum
+iptal	iptalin şartlarını öğrenebilir miyim
+iptal	planımdan vazgeçince neye basmam gerek
+iptal	yanlış seçim yaptım işlemi geri döndürmek istiyorum
+iptal	ayırttığım araca ihtiyacım kalmadı
+iptal	kiralamayı sonlandırmak için iptal süresi var mı
+iptal	iptal talebim kabul edilmiyor
+hasar	kaportada çizik fark ettim
+hasar	tamponu duvara sürttüm
+hasar	aynam kırıldı bunu nereye bildireyim
+hasar	bir yere çarptım şimdi ne yapmam gerek
+hasar	kapının boyasını çizdim ne yapacağımı bilmiyorum
+hasar	arabanın camı çatladı
+hasar	olayı belgelemek için hangi dosya türleri destekleniyor
+hasar	hasarlı bölgeyi nasıl bildirebilirim
+hasar	aracı teslim ederken göçük gördüm
+hasar	başka bir araba bana çarptı
+hasar	lastik patladı bildirim yapmak istiyorum
+hasar	kazayı belgelemek için çektiğim görüntü kabul edilmiyor
+hizmet	çocuk koltuğu kiralayabiliyor muyuz
+hizmet	bebek koltuğunu da istiyorum
+hizmet	aracı eşim de kullanacak ek sürücü seçebilir miyim
+hizmet	navigasyon cihazını sepete koyamıyorum
+hizmet	ekstra seçenekler arasında neler sunuyorsunuz
+hizmet	ikinci şoför eklemek mümkün mü
+hizmet	ek hizmet kutularını işaretlemem şart mı
+hizmet	arabayı navigasyonla birlikte tutmak istiyorum
+hizmet	ekstralar kiralama sırasında mı seçiliyor
+hizmet	hizmet listesindeki bir seçeneği kaldırmak istiyorum
+hizmet	aynı rezervasyona farklı ekstralar eklemek
+hizmet	hizmetler arasında bebek için koltuk göremedim
+sifre	giriş yapamıyorum yardım eder misiniz
+sifre	hesabım kilitlendi parolayı değiştirmem lazım
+sifre	şifremi yenilemek için gelen bağlantının süresi geçti
+sifre	şifre alanına ne yazdığımı hatırlamıyorum
+sifre	gelen kutusunda yenileme mesajı yok
+sifre	parolayı kurtarmak mümkün mü
+sifre	şifreyi yanlış giriyorum
+sifre	şifremi değiştirirken eskisini soruyor
+sifre	e-posta adresime bağlantı düşmedi
+sifre	sisteme giriş yaparken parolam kabul edilmiyor
+sifre	unutulan şifreyi geri almak
+sifre	sıfırlama talebi oluşturdum mesaj bekliyorum
+kayit	daha önce hangi arabaları tuttum
+kayit	rezervasyonların durumunu kontrol edebilir miyim
+kayit	yaklaşan kiralarımı görmek istiyorum
+kayit	şu an devam eden işlemlerimi listele
+kayit	araba kiraladım ama kaydını göremiyorum
+kayit	eski sözleşmelerim nerede
+kayit	kiralamalarımın dökümünü arıyorum
+kayit	önceki rezervasyon bilgilerine ulaşabilir miyim
+kayit	aktif olanları listele
+kayit	rezervasyon numaramı nereden öğrenebilirim
+kayit	onaylanmış kiralama var mı hesabımda
+kayit	benim adıma yapılan işlemleri göster
+-	tren bileti değişimi yapabilir miyim
+-	uçuşumu iptal etmek için nereyi arayacağım
+-	şehirler arası otobüs seferlerine bak
+-	konser biletleri satışa çıktı mı
+-	kurabiye tarifi verir misin
+-	döviz fiyatları bugün yükseldi mi
+-	dolar ve euro arasındaki kur farkı
+-	güzel bir film öner
+-	yemek siparişi vermek istiyorum
+-	bilgisayarım açılmıyor
+-	en ucuz cep telefonunu bul
+-	otel odası ayırtmak istiyorum
+-	bana ders programı hazırla
+-	kargo takibi yapabilir miyiz
+-	bir futbol takımının puan durumu
+-	elektrik faturasını hesapla

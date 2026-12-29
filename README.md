@@ -39,7 +39,7 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 
 ## Asistan ne kadar token kullanıyor?
 
-**Hızlı yanıt** 69 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısıyla yedi konudan birini seçer. Dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
+**Hızlı yanıt** 169 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısını kullanır. Model yedi kiralama konusundan birini seçer veya soruyu reddeder. Hızlı yanıt dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
 
 Aynı yedi soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştırıldı.
 
@@ -50,7 +50,16 @@ Aynı yedi soru, aynı model ve aynı üretim ayarlarıyla iki kez çalıştır�
 | **Toplam token** | **3.230** | **1.156** |
 | Ortalama süre | 1.522 ms | 1.528 ms |
 
-Giriş tüketimi **%71,51**, toplam tüketim **%64,21** azaldı. Ortalama yanıt süresi kısalmadı. Ayrı bir testte 32 sorunun 27’si doğru konuya yönlendirildi veya konu dışı olarak tanındı.
+Kayıtlı deneyde giriş tüketimi **%71,51**, toplam tüketim **%64,21** azaldı. Ortalama yanıt süresi kısalmadı.
+
+### Konu seçimi ne kadar doğru?
+
+| Soru kümesi | Önceki model | Güncel model |
+| --- | ---: | ---: |
+| İlk test, 32 soru | 27/32 (%84,38) | 30/32 (%93,75) |
+| Yeni test, 48 soru | 25/48 (%52,08) | **35/48 (%72,92)** |
+
+Yeni sorular model sabitlendikten sonra yazıldı. Güncel model bu kümede 10 soruyu gereksiz yere reddetti, 3 soruyu yanlış konuya yönlendirdi. Ölçüm, doğru konu seçimlerini ve konu dışı soruların doğru reddini sayar. Qwen açıklamaları puanlanmadı. Yukarıdaki ekran görüntüsü ve GIF önceki sürüme aittir.
 
 Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pull qwen3.5:4b` komutunu kullanın. Kayıtlı sonuçları görüntülemek ve PDF almak için model indirmeniz gerekmez.
 
