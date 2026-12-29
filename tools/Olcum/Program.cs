@@ -5,6 +5,9 @@ if (args.Contains("--ayar"))
 {
     var model = new KonuModeli(Veri.Oku("egitim"));
     var sorular = Veri.Oku("sinama").ToArray();
+    foreach (var (konu, soru) in sorular)
+        if ((model.Tahmin(soru) ?? "-") != konu)
+            Console.WriteLine($"Geliştirme hatası | {konu} | {soru}");
     foreach (double sinir in new[] { 0.18, 0.21, 0.24, 0.27, 0.30 })
     foreach (double fark in new[] { 0.03, 0.06, 0.09, 0.12 })
     {
@@ -15,7 +18,7 @@ if (args.Contains("--ayar"))
 }
 
 var asistan = new KiralamaAsistani();
-foreach (string kume in new[] { "test", "yeni" })
+foreach (string kume in new[] { "test", "yeni", "kontrol" })
 {
     var test = asistan.Sina(kume);
     Console.WriteLine($"TF-IDF {kume}.tsv {test.Dogru}/{test.Toplam} ({test.Oran:P2})");

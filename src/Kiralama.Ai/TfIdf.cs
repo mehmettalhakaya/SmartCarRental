@@ -36,6 +36,8 @@ internal sealed class TfIdf
                 or "misin" or "bana" or "miyim" or "olur" or "nerede" or "kaç"
                 or "nereden" or "öğrenirim" or "alabilirim" or "görebilirim" or "yapabilirim") continue;
             yield return "w:" + kelime;
+            // Uzun sözcüklerin başı, çekim ekleri değiştiğinde de ayırt edici olur.
+            if (kelime.Length >= 4) yield return "k:" + kelime[..4];
             // Ekleri değişen sözcüklerin ortak gövdesini de karşılaştır.
             for (int i = 0; i + 3 <= kelime.Length; i++)
                 yield return "g:" + kelime.Substring(i, 3);

@@ -97,6 +97,18 @@ public class AsistanTestleri
     }
 
     [Fact]
+    public void KontrolSorulariHerGruptanBesYeniOrnekIcerir()
+    {
+        var onceki = new[] { "egitim", "sinama", "test", "yeni" }
+            .SelectMany(Veri.Oku).Select(x => x.Metin).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var kontrol = Veri.Oku("kontrol").ToArray();
+        Assert.Equal(40, kontrol.Select(x => x.Metin).Distinct().Count());
+        Assert.DoesNotContain(kontrol, x => onceki.Contains(x.Metin));
+        foreach (var konu in Veri.Oku("bilgi").Select(x => x.Konu).Append("-"))
+            Assert.Equal(5, kontrol.Count(x => x.Konu == konu));
+    }
+
+    [Fact]
     public async Task KonuDisiOrnekIcinDilModeliCagrilmaz()
     {
         var dil = new Model();

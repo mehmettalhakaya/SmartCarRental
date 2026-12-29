@@ -7,7 +7,7 @@ namespace Kiralama.Win;
 
 internal static class AnalizRaporu
 {
-    internal static void Yaz(Stream hedef, Deney deney, Sinama ilk, Sinama yeni)
+    internal static void Yaz(Stream hedef, Deney deney, Sinama ilk, Sinama yeni, Sinama kontrol)
     {
         using var sistem = new PrintingSystem();
         using var belge = new Link(sistem)
@@ -55,9 +55,9 @@ internal static class AnalizRaporu
             Metin("Okun solundaki değer tüm rehberi, sağındaki değer yalnızca seçilen kaynağı gösterir.", 0, y + 110);
             Metin("Her soru iki kez soruldu. Süreler donanıma ve yanıt uzunluğuna göre değişebilir.", 0, y + 139);
             Metin("Konu doğruluğu", 0, y + 196, font: vurgu);
-            Metin($"İlk küme   {ilk.Dogru}/{ilk.Toplam} ({ilk.Oran:P2})       Yeni küme   {yeni.Dogru}/{yeni.Toplam} ({yeni.Oran:P2})", 0, y + 225);
+            Metin($"İlk {ilk.Dogru}/{ilk.Toplam} ({ilk.Oran:P2})     İkinci {yeni.Dogru}/{yeni.Toplam} ({yeni.Oran:P2})     Kontrol {kontrol.Dogru}/{kontrol.Toplam} ({kontrol.Oran:P2})", 0, y + 225);
             Metin("Doğru konu seçimleri ve konu dışı soruların doğru reddi birlikte sayılır.", 0, y + 254);
-            Metin("Yeni sorular model sabitlendikten sonra yazıldı. Qwen yanıtları puanlanmadı.", 0, y + 283);
+            Metin("Kontrol soruları ayrı tutuldu. Qwen yanıtları puanlanmadı.", 0, y + 283);
         };
         belge.CreateDocument();
         belge.ExportToPdf(hedef);

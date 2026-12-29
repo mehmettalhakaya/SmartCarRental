@@ -140,7 +140,7 @@ Kaza ile fotoğraf arasında bire çok ilişki var. Listede yalnızca sayı gös
 <details>
 <summary>14. Kendi eğittiğin model hangisi?</summary>
 
-TF-IDF sınıflandırıcısını 169 Türkçe örnekle eğittim. Yedi kiralama konusu ve bir konu dışı sınıfı var. Her sınıf için merkeze ve en yakın örneğe kosinüs benzerliklerinin ortalamasını alıyorum. Qwen 3.5 4B hazır model, ağırlıklarını değiştirmedim.
+TF-IDF sınıflandırıcısını 249 Türkçe örnekle eğittim. Yedi kiralama konusu ve bir konu dışı sınıfı var. Her sınıf için merkeze ve en yakın örneğe kosinüs benzerliklerinin ortalamasını alıyorum. Qwen 3.5 4B hazır model, ağırlıklarını değiştirmedim.
 
 [KonuModeli.cs](../src/Kiralama.Ai/KonuModeli.cs)
 
@@ -201,9 +201,9 @@ Hayır. Hızlı yanıt sıfır, konu eşleşen Qwen seçeneği bir çağrı yapa
 </details>
 
 <details>
-<summary>21. Konu seçimini nasıl ölçtün ve iki testte ne sonuç aldın?</summary>
+<summary>21. Konu seçimini nasıl ölçtün ve üç testte ne sonuç aldın?</summary>
 
-İlk testte 27/32’den (%84,38) 30/32’ye (%93,75) çıktım. Modeli sabitledikten sonra hazırlanan yeni testte önceki model 25/48 (%52,08), güncel model 35/48 (%72,92) aldı. 10 gereksiz ret ve 3 yanlış konu seçimi kaldı. Doğru konu seçimlerini ve doğru retleri saydım. Qwen yanıtlarını puanlamadım.
+İlk testte 30/32’den 28/32’ye geriledik. İkinci testte 35/48’den 43/48’e çıktık. Model sabitlendikten sonra yazılan kontrol grubunda 23/40 yerine 28/40 (%70) doğru elde ettik. Kart bu grubu gösteriyor. Konu seçimi ve doğru retler sayıldı. Qwen açıklamaları puanlanmadı.
 
 [İlk test](../src/Kiralama.Ai/test.tsv) ve [yeni test](../src/Kiralama.Ai/yeni.tsv)
 
