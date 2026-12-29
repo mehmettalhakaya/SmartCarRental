@@ -2,6 +2,18 @@
 
 Soruyu okuyun, yanıtı açmadan önce kendi cümlelerinizle açıklayın. Her soruda koddaki karşılığını gösterin. İlk tur için 4, 8, 14, 19, 21 ve 25. soruları seçebilirsiniz.
 
+## Hangi OOP kavramı nerede kullanıldı?
+
+| Kavram | Kodda göster | Açıklama |
+| --- | --- | --- |
+| Kapsülleme | [Rezervasyon.cs](../src/Kiralama.Core/Rezervasyon.cs) | Kurucu ücretleri doğrular ve toplamı hesaplar. Arayüz toplamı sonradan değiştiremez. |
+| Kalıtım | [IslemPaneli.cs](../src/Kiralama.Win/IslemPaneli.cs) | KiralamaPaneli, YonetimListesi ve ProfilAyarlari ortak işlem akışını devralır. |
+| Soyutlama | [IKiralamaServisi.cs](../src/Kiralama.Core/IKiralamaServisi.cs) | Panel arama ve kiralama işlemlerini arayüzden çağırır. SQL ayrıntılarını bilmez. |
+| Çok biçimlilik | [Ollama.cs](../src/Kiralama.Ai/Ollama.cs) ve [AsistanTestleri.cs](../tests/Kiralama.Tests/AsistanTestleri.cs) | Aynı IDilModeli çağrısını uygulamada Ollama, testte istekleri sayan Model karşılar. |
+| Bileşim | [KullaniciFormu.Designer.cs](../src/Kiralama.Win/KullaniciFormu.Designer.cs) | Form kendi KiralamaPaneli nesnesini oluşturur ve yönetir. |
+
+[Panel sınıfları](diyagramlar/sinif.png) ve [servis arayüzleri](diyagramlar/servisler.png) üzerinden iki örnek seçip koddaki karşılıklarını gösterin.
+
 ## OOP kararları ve arayüz
 
 <details>
@@ -25,9 +37,9 @@ Rezervasyon kurucusu araç kimliğini ve ücretleri doğrular. AracId, Aralik ve
 <details>
 <summary>3. Kalıtım ile bileşim arasındaki farkı bu projede gösterebilir misin?</summary>
 
-KullaniciFormu bir XtraForm türüdür. İçerdiği KiralamaPaneli ise formun parçasıdır. Formun yaşam döngüsü denetimi de yönetir.
+KiralamaPaneli, ProfilAyarlari ve YonetimListesi, IslemPaneli sınıfından ortak işlem akışını devralır. Bu kalıtımdır. KullaniciFormu kendi KiralamaPaneli nesnesini oluşturur ve yönetir. Bu da bileşimdir.
 
-[KullaniciFormu.Designer.cs](../src/Kiralama.Win/KullaniciFormu.Designer.cs)
+[IslemPaneli.cs](../src/Kiralama.Win/IslemPaneli.cs)
 
 </details>
 
@@ -52,7 +64,7 @@ Model veya site yanıtını beklerken pencere kullanılabilir kalır. Durdur dü
 <details>
 <summary>6. DevExpress hangi işi görüyor?</summary>
 
-GridControl ilişkili verileri listeler. DateEdit tarihler, CheckedComboBoxEdit hizmet seçimi, ChartControl deneyler, PrintingSystem ise PDF içindir. Form tasarımları Visual Studio tasarımcısında açılır.
+GridControl kayıtları listeler. DateEdit ile tarih, CheckedComboBoxEdit ile hizmet seçilir. PictureEdit hasar fotoğrafını, ChartControl ölçümleri gösterir. PrintingSystem PDF üretir.
 
 [AnalizRaporu.cs](../src/Kiralama.Win/AnalizRaporu.cs)
 
@@ -99,16 +111,16 @@ Bir rezervasyon birden fazla hizmet içerir, bir hizmet farklı rezervasyonlara 
 <details>
 <summary>11. İptal, silme ve CRUD farkı nedir?</summary>
 
-Rezervasyon iptal edildiğinde geçmiş kaybolmasın diye iptal zamanı yazılır. CRUD gösterimi için ilişkisiz bir deneme aracı ekler, okur, düzenler ve silerim. Geçmiş kaydı olan aracın silinmesini dış anahtar engeller.
+Araç ve ek hizmetlerde ekleme, okuma, güncelleme ve silme işlemlerini gösterebilirim. Rezervasyonda kullanılan hizmet silinemez. İptal edilen rezervasyonun geçmişi korunur ve iptal zamanı yazılır.
 
-[Yonetim.md](../docs/Yonetim.md)
+[smartcar-admin.cjs](../site/smartcar-admin.cjs)
 
 </details>
 
 <details>
 <summary>12. Başka müşterinin kayıtları neden görünmüyor?</summary>
 
-Sunucu oturumdan kullanıcı kimliğini bulur ve kaydı bu kimlikle sınırlar. Menü gizlemek tek başına yeterli değildir. Masaüstü MySQL parolasını bilmez. API ile HTTPS üzerinden konuşur.
+Sunucu kullanıcı kimliğini oturumdan alır ve kaydın sahibini kontrol eder. Masaüstü MySQL parolasını bilmez. API’ye canlıda HTTPS ile, yerel gösterimde yalnızca aynı bilgisayardaki adrese bağlanır.
 
 [index.cjs](../site/rental/index.cjs)
 
@@ -117,9 +129,9 @@ Sunucu oturumdan kullanıcı kimliğini bulur ve kaydı bu kimlikle sınırlar. 
 <details>
 <summary>13. Fotoğraf neden ayrı tutuluyor?</summary>
 
-Kaza ile fotoğraf arasında bire çok ilişki var. Listeye her fotoğrafın ikili içeriğini taşımak gerekmiyor. Sunucuda dosya doğrulanıyor ve boyut sınırı uygulanıyor.
+Kaza ile fotoğraf arasında bire çok ilişki var. Listede yalnızca sayı gösterilir. Yönetici düğmeye bastığında sunucu yetkiyi yeniden denetler ve ilk JPEG’i gönderir. İstemci 5 MiB sınırını uygular.
 
-[008_fotograflar.sql](../database/008_fotograflar.sql)
+[SiteHesapServisi.Yonetim.cs](../src/Kiralama.Data/SiteHesapServisi.Yonetim.cs)
 
 </details>
 
@@ -209,9 +221,9 @@ Seçili bağlamda çıktı biraz uzadı. Kayıtlı deneyde ortalama süre 1.522 
 <details>
 <summary>23. İnternet veya Ollama kesilirse ne çalışır?</summary>
 
-Giriş ve güncel veriler siteye bağlıdır. Ollama çalışmıyorsa oturumdaki kullanıcı rehber yanıtı alabilir. Önceki deney görülebilir ve PDF olarak kaydedilebilir. Yeni ölçüm için yerel model gerekir.
+İnternet kesildiğinde önceden kurduğum yerel API ve MySQL ile ayrı demo hesaplarını kullanabilirim. Yerel mod e-posta göndermez. Ollama kapalıysa hızlı yanıt, kayıtlı deney ve PDF çalışır. Yeni token deneyi için Ollama gerekir.
 
-[AsistanPaneli.cs](../src/Kiralama.Win/AsistanPaneli.cs)
+[Kurulum.md](../docs/Kurulum.md)
 
 </details>
 

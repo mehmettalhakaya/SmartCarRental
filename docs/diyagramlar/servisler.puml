@@ -1,0 +1,55 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 190
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+skinparam nodesep 18
+skinparam ranksep 30
+hide circle
+hide empty members
+
+interface IHesapServisi {
+  + GirisAsync()
+  + KaydolAsync()
+  + SifirlaAsync()
+}
+interface IProfilServisi {
+  + OkuAsync()
+  + GuncelleAsync()
+}
+interface IKiralamaServisi {
+  + AraAsync()
+  + KiralaAsync()
+  + HasarAsync()
+}
+interface IYonetimServisi {
+  + KazalarAsync()
+  + FotografAsync()
+  + HizmetKaydetAsync()
+}
+class SiteHesapServisi
+IHesapServisi <|.. SiteHesapServisi
+IProfilServisi <|.. SiteHesapServisi
+IKiralamaServisi <|.. SiteHesapServisi
+IYonetimServisi <|.. SiteHesapServisi
+
+class KiralamaAsistani {
+  + SorAsync()
+  + BaglamSec()
+}
+class KonuModeli {
+  + Tahmin()
+}
+interface IDilModeli {
+  + CalistirAsync()
+}
+class Ollama {
+  + CalistirAsync()
+}
+SiteHesapServisi -[hidden]down- KiralamaAsistani
+KonuModeli <-left- KiralamaAsistani
+KiralamaAsistani -right-> IDilModeli
+IDilModeli <|.. Ollama
+@enduml

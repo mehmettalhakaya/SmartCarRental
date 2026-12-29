@@ -92,8 +92,10 @@ Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` il
 
 ## Proje dosyaları
 
-[PDF raporu](docs/SmartCarRental-Rapor.pdf) · [Word raporu](docs/SmartCarRental-Rapor.docx) · [Dönem planı](docs/Plan.md) · [UML ve ER diyagramları](docs/diyagramlar) · [Veritabanı](docs/Veritabani.md) · [Canlı demo](docs/Sunum.md) · [25 teknik soru](docs/Savunma.md) · [Prova kartları](docs/Prova.html)
+[PDF raporu](docs/SmartCarRental-Rapor.pdf) · [Word raporu](docs/SmartCarRental-Rapor.docx) · [Raporun sayfa dizini](docs/Rapor.md) · [Dönem planı](docs/Plan.md) · [UML ve ER diyagramları](docs/diyagramlar) · [Veritabanı](docs/Veritabani.md)
+
+[Beş dakikalık demo](docs/Sunum.md) · [Video çekim listesi](docs/Sunum.md#yedek-video-çekim-listesi) · [OOP örnekleri ve 25 teknik soru](docs/Savunma.md) · [Prova kartları](docs/Prova.html)
 
 **Mehmet Talha Kaya** · Fırat Üniversitesi, Yazılım Mühendisliği · YMH219
 
-Kod, görsel, test ve belgeleme çalışmalarında yapay zekâ desteği kullanıldı. Ayrıntılar [raporun 18. sayfasında](docs/SmartCarRental-Rapor.pdf#page=18) yer alır.
+Kod, görsel, test ve belgeleme çalışmalarında yapay zekâ desteği kullanıldı. Ayrıntılar [raporun 21. sayfasında](docs/SmartCarRental-Rapor.pdf#page=21) yer alır.

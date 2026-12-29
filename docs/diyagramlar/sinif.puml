@@ -22,6 +22,8 @@ interface IKiralamaServisi {
  + AraAsync()
  + GecmisAsync()
  + KiralaAsync()
+ + IptalAsync()
+ + HasarAsync()
 }
 class SiteHesapServisi
 class KiralamaTalebi {
@@ -45,6 +47,6 @@ KiralamaPaneli --> IKiralamaServisi
 SiteHesapServisi ..|> IKiralamaServisi
 KiralamaPaneli --> KiralamaTalebi
 KiralamaTalebi ..> Rezervasyon : oluşturur
-KiralamaTalebi ..> KiralamaAraligi : tarihleri karşılaştırır
+KiralamaTalebi ..> KiralamaAraligi : Cakisir()
 Rezervasyon --> "1" KiralamaAraligi
 @enduml
