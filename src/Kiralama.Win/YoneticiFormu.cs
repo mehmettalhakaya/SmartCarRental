@@ -43,7 +43,8 @@ public partial class YoneticiFormu : XtraForm
             _ => throw new HesapHatasi("Bu kayıt silinemez.")
         };
 
-        asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.YoneticiAsync(oturum, yonetim, konu, ct), Kapat);
+        asistanPaneli1.Bagla((konu, tercih, ct) =>
+            KiralamaOzeti.YoneticiAsync(oturum, yonetim, konu, ct, tercih), Kapat);
         asistanMenusu.Click += (_, _) =>
         {
             yonetimListesi1.Visible = profilAyarlari1.Visible = analizPaneli1.Visible = false;

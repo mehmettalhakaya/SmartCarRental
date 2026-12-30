@@ -3,7 +3,7 @@ namespace Kiralama.Core;
 public static partial class KiralamaOzeti
 {
     public static async Task<string> YoneticiAsync(Oturum oturum, IYonetimServisi servis,
-        string konu, CancellationToken iptal)
+        string konu, CancellationToken iptal, FiyatTercihi tercih = FiyatTercihi.Yok)
     {
         if (oturum.Rol != Rol.Yonetici) throw new HesapHatasi("Yönetici oturumu gerekiyor.");
         switch (konu)
@@ -21,8 +21,10 @@ public static partial class KiralamaOzeti
             case "ucret":
             case "musaitlik":
                 var filo = await servis.AraclarAsync(oturum, iptal);
-                return filo.Length == 0 ? "Filoda araç yok." :
-                    $"Filo toplamı {filo.Length} araç  ·  Günlük ücret {filo.Min(x => x.GunlukBedel):N2} – {filo.Max(x => x.GunlukBedel):N2} TL. " +
+                if (filo.Length == 0) return "Filoda araç yok.";
+                if (tercih != FiyatTercihi.Yok)
+                    return $"Filo toplamı {filo.Length} araç\r\n" + FiyatKarsilastir(filo, tercih);
+                return $"Filo toplamı {filo.Length} araç  ·  Günlük ücret {FiyatAraligi(filo)}. " +
                     "Tarihe göre müsaitlik kullanıcı panelinde sorgulanır.";
             default: return "";
         }

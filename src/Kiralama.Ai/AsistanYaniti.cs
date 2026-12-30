@@ -1,9 +1,10 @@
 using System.Text.Json;
+using Kiralama.Core;
 
 namespace Kiralama.Ai;
 
 public sealed record AsistanYaniti(string? Konu, string Kaynak, string? Aciklama,
-    string Durum, int? Giris, int? Cikis);
+    string Durum, int? Giris, int? Cikis, FiyatTercihi Tercih = FiyatTercihi.Yok);
 
 public sealed partial class KiralamaAsistani
 {
@@ -15,10 +16,13 @@ public sealed partial class KiralamaAsistani
     {
         iptal.ThrowIfCancellationRequested();
         if (soru.Length > 300) throw new ArgumentException("En fazla 300 karakter yazın.");
-        var konu = model.Tahmin(soru);
+        var (konu, tercih) = SorguSec(soru);
         if (konu == null)
             return new(null, Yanitla(soru), null, "Konu belirsiz", 0, 0);
         string kaynak = bilgi[konu];
+        // Modelin görmediği filo için araç adı veya fiyat tahmin etmesini istemiyoruz.
+        if (tercih != FiyatTercihi.Yok)
+            return new(konu, kaynak, null, "Fiyat karşılaştırması", 0, 0, tercih);
         if (!acikla)
             return new(konu, kaynak, null, "TF-IDF", 0, 0);
         try

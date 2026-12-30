@@ -27,8 +27,8 @@ public partial class KullaniciFormu : XtraForm
         kiralamaPaneli1.OturumuKapat += Kapat;
         kiralamaPaneli1.GezisIzni += izin => yanMenu.Enabled = izin;
         kiralamaPaneli1.Bagla(oturum, kiralama);
-        asistanPaneli1.Bagla((konu, ct) => KiralamaOzeti.KullaniciAsync(oturum, kiralama,
-            kiralamaPaneli1.SonArama, kiralamaPaneli1.Talep(), konu, ct), Kapat);
+        asistanPaneli1.Bagla((konu, tercih, ct) => KiralamaOzeti.KullaniciAsync(oturum, kiralama,
+            kiralamaPaneli1.SonArama, kiralamaPaneli1.Talep(), konu, ct, tercih), Kapat);
         asistanMenusu.Click += (_, _) =>
         {
             profilAyarlari1.Visible = kiralamaPaneli1.Visible = false;

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Kiralama.Ai;
 using Kiralama.Core;
 using Kiralama.Data;
 
@@ -38,6 +39,55 @@ public sealed class KiralamaTestleri
         await Assert.ThrowsAsync<HesapHatasi>(() => KiralamaOzeti.YoneticiAsync(Kisi, servis, "kayit", default));
         Assert.Empty(await KiralamaOzeti.KullaniciAsync(Kisi, servis, Aralik, null, "sifre", default));
         Assert.Null(site.Yol);
+    }
+
+    [Theory]
+    [InlineData("En pahalı araç hangisi?", "Volkswagen Passat", "Fiat Egea", 2700)]
+    [InlineData("En ucuz araç hangisi?", "Fiat Egea", "Volkswagen Passat", 200)]
+    public async Task AsistanMusaitAraclariSecimdenBagimsizKarsilastirir(
+        string soru, string beklenen, string diger, int gunluk)
+    {
+        using var http = new HttpClient(new Ornek("""
+            {"araclar":[{"id":1,"marka":"Fiat","model":"Egea","gunlukBedel":"200.00"},
+                        {"id":2,"marka":"Volkswagen","model":"Passat","gunlukBedel":"2700.00"}],
+             "hizmetler":[{"id":5,"ad":"Ek sürücü","bedel":"123.00"}]}
+            """));
+        var secim = new KiralamaTalebi(1, Aralik.Alis, Aralik.Iade, [5], 723m);
+        var yanit = await new KiralamaAsistani().SorAsync(soru, false, default);
+        var ozet = await KiralamaOzeti.KullaniciAsync(Kisi, new SiteHesapServisi(http, adres: null),
+            Aralik, secim, yanit.Konu!, default, yanit.Tercih);
+        Assert.Contains(beklenen, ozet);
+        Assert.Contains($"Günlük {gunluk:N2} TL", ozet);
+        Assert.Contains($"3 günlük toplam {gunluk * 3:N2} TL", ozet);
+        Assert.DoesNotContain(diger, ozet);
+        Assert.DoesNotContain("Seçiminiz", ozet);
+    }
+
+    [Fact]
+    public async Task GenelMusaitlikSorusuTekAracOnermekYerineFiyatAraliginiGosterir()
+    {
+        using var http = new HttpClient(new Ornek("""
+            {"araclar":[{"id":1,"marka":"Fiat","model":"Egea","gunlukBedel":"200.00"},
+                        {"id":2,"marka":"Volkswagen","model":"Passat","gunlukBedel":"2700.00"}],
+             "hizmetler":[]}
+            """));
+        var ozet = await KiralamaOzeti.KullaniciAsync(Kisi, new SiteHesapServisi(http, adres: null),
+            Aralik, null, "musaitlik", default);
+        Assert.Contains($"{600m:N2} – {8100m:N2} TL", ozet);
+        Assert.DoesNotContain("Fiat", ozet);
+    }
+
+    [Fact]
+    public async Task AsistanAramaYoksaVeyaAracKalmadiysaFiyatVermez()
+    {
+        var site = new Ornek("""{"araclar":[],"hizmetler":[]}""");
+        using var http = new HttpClient(site);
+        var servis = new SiteHesapServisi(http, adres: null);
+        Task<string> Sorgula(KiralamaAraligi? tarih) => KiralamaOzeti.KullaniciAsync(
+            Kisi, servis, tarih, null, "ucret", default, FiyatTercihi.EnPahali);
+        Assert.Contains("Araç bul", await Sorgula(null));
+        Assert.Null(site.Yol);
+        Assert.Contains("Müsait araç yok", await Sorgula(Aralik));
     }
 
     private sealed class Ornek(string icerik, HttpStatusCode kod = HttpStatusCode.OK) : HttpMessageHandler

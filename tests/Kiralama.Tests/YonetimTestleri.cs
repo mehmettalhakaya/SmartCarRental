@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Kiralama.Ai;
 using Kiralama.Core;
 using Kiralama.Data;
 
@@ -26,6 +27,40 @@ public sealed class YonetimTestleri
             Govde = req.Content == null ? null : await req.Content.ReadAsStringAsync(token);
             return new HttpResponseMessage(kod) { Content = Icerik ?? new StringContent(yanit) };
         }
+    }
+
+    [Theory]
+    [InlineData("En pahalı araç hangisi?", false, true)]
+    [InlineData("En ucuz araç hangisi?", true, false)]
+    [InlineData("En pahalı ve en ucuz araçları göster", true, true)]
+    public async Task AsistanFilodaIstenenFiyatiVeEsitModelleriGosterir(string soru, bool ucuz, bool pahali)
+    {
+        var site = new Sunucu("""
+            [{"id":1,"marka":"Volkswagen","model":"Passat","gunlukBedel":"2700.50"},
+             {"id":2,"marka":"Fiat","model":"Egea","gunlukBedel":"200.00"},
+             {"id":3,"marka":"Hyundai","model":"Tucson","gunlukBedel":"2700.50"},
+             {"id":4,"marka":"Toyota","model":"Corolla","gunlukBedel":"1825.50"}]
+            """);
+        using var http = new HttpClient(site);
+        var yanit = await new KiralamaAsistani().SorAsync(soru, true, default);
+        var ozet = await KiralamaOzeti.YoneticiAsync(Admin, new SiteHesapServisi(http, adres: null),
+            yanit.Konu!, default, yanit.Tercih);
+        Assert.Equal("GET /api/rental/admin/vehicles", site.Yol);
+        Assert.Equal(ucuz, ozet.Contains("Fiat Egea"));
+        Assert.Equal(ucuz, ozet.Contains($"{200m:N2} TL"));
+        Assert.Equal(pahali, ozet.Contains("Volkswagen Passat"));
+        Assert.Equal(pahali, ozet.Contains("Hyundai Tucson"));
+        Assert.Equal(pahali, ozet.Contains($"{2700.50m:N2} TL"));
+        Assert.DoesNotContain("Toyota", ozet);
+    }
+
+    [Fact]
+    public async Task BosFilodaKarsilastirmaYapilmaz()
+    {
+        using var http = new HttpClient(new Sunucu("[]"));
+        var ozet = await KiralamaOzeti.YoneticiAsync(Admin, new SiteHesapServisi(http, adres: null),
+            "ucret", default, FiyatTercihi.EnPahali);
+        Assert.Equal("Filoda araç yok.", ozet);
     }
 
     [Fact]

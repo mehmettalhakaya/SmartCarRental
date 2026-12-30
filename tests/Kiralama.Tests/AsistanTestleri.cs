@@ -1,4 +1,5 @@
 using Kiralama.Ai;
+using Kiralama.Core;
 
 namespace Kiralama.Tests;
 
@@ -73,6 +74,9 @@ public class AsistanTestleri
 
     [Theory]
     [InlineData("En ucuz araç hangisi?", false, "ucret")]
+    [InlineData("En pahalı araç hangisi?", false, "ucret")]
+    [InlineData("En pahalı araç hangisi?", true, "ucret")]
+    [InlineData("En ucuz cep telefonunu bul", true, null)]
     [InlineData("Rezervasyonlarım nerede?", false, "kayit")]
     [InlineData("kuantum fiziği", true, null)]
     public async Task GereksizCagriYapmaz(string soru, bool acikla, string? konu)
@@ -101,6 +105,27 @@ public class AsistanTestleri
         var sonuc = new KiralamaAsistani().Sina("yeni");
         Assert.Equal(yeni.Length, sonuc.Toplam);
         Assert.Equal(yeni.Length - sonuc.Hatalar.Length, sonuc.Dogru);
+    }
+
+    [Theory]
+    [InlineData("EN PAHALI ARAÇ HANGİSİ?", FiyatTercihi.EnPahali)]
+    [InlineData("en pahali araci goster", FiyatTercihi.EnPahali)]
+    [InlineData("Fiyatı en yüksek otomobil hangisi?", FiyatTercihi.EnPahali)]
+    [InlineData("En pahalısı hangisi?", FiyatTercihi.EnPahali)]
+    [InlineData("En düşük ücretli araba hangisi?", FiyatTercihi.EnUcuz)]
+    [InlineData("En ucuz ve en pahalı araçlar?", FiyatTercihi.Ikisi)]
+    [InlineData("En pahalı ve en ucuz", FiyatTercihi.Ikisi)]
+    [InlineData("En pahalı ek hizmet hangisi?", FiyatTercihi.Yok)]
+    [InlineData("En yüksek hız hangi araçta?", FiyatTercihi.Yok)]
+    [InlineData("Kiralama ücretim neden pahalı?", FiyatTercihi.Yok)]
+    public async Task YalnizcaAracFiyatlariniKarsilastirir(string soru, FiyatTercihi tercih)
+    {
+        var asistan = new KiralamaAsistani(new Model());
+        var yanit = await asistan.SorAsync(soru, false, default);
+        Assert.Equal(tercih, yanit.Tercih);
+        if (tercih == FiyatTercihi.Yok) return;
+        Assert.Equal("ucret", yanit.Konu);
+        Assert.Equal(asistan.BaglamSec(soru), yanit.Kaynak);
     }
 
     [Fact]

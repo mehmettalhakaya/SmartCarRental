@@ -2,6 +2,10 @@
 
 Her iki panelden **Kiralama asistanı** menüsünü açın. Ana sayfadaki arama aralığı ve araç seçimi fiyat hesabını belirler. Asistan serbest metindeki tarihleri ayrıştırmaz. Örneğin üç günlük fiyat için ana sayfada üç günlük arama yapıp “En ucuz araç hangisi?” diye sorun.
 
+“En pahalı araç hangisi?” ve “En ucuz araç hangisi?” gibi açık karşılaştırma sorularını asistan TF-IDF sınıflandırmasından önce tanır. İki düğmede de C# güncel günlük bedelleri karşılaştırır ve eşit fiyatlı modelleri birlikte gösterir. Yönetici tüm filoyu, müşteri son aramasındaki müsait araçları ve ek hizmetler hariç dönem toplamını görür. Bu sorular için Qwen çağrılmaz ve token tüketilmez. Aşağıdaki doğruluk ölçümleri yalnızca TF-IDF modeline aittir.
+
+Diğer sorularda düğmeler şöyle çalışır.
+
 - **Hızlı yanıt** veya Enter, yerel konu modelini ve rehberi kullanır. Dil modeli çağrısı yapmaz.
 - **Qwen ile açıkla**, soru ve seçilen tek rehber metniyle bilgisayardaki Ollama'ya bir istek gönderir. Soruya şifre veya kişisel bilgi yazmayın. Kaynak, üretilen açıklamanın altında görünür. Qwen hata yapabilir. Ollama yanıt vermezse rehber kullanılır, ölçülemeyen token sayısı sıfır sayılmaz.
 - **Durdur** isteği iptal eder. Menü değişince de bekleyen istek durur. Uygulama sohbet geçmişini dosyaya kaydetmez.

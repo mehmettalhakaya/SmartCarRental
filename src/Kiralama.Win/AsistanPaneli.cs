@@ -22,7 +22,7 @@ public partial class AsistanPaneli : XtraUserControl
         "kayit" => "Geçmiş", _ => "Diğer"
     };
 
-    internal void Bagla(Func<string, CancellationToken, Task<string>> ozet, Action<string> kapat)
+    internal void Bagla(Func<string, FiyatTercihi, CancellationToken, Task<string>> ozet, Action<string> kapat)
     {
         sor.Click += async (_, _) => await Calistir(false);
         acikla.Click += async (_, _) => await Calistir(true);
@@ -49,7 +49,7 @@ public partial class AsistanPaneli : XtraUserControl
             durdur.Enabled = true;
             cevap.Text = "";
             konu.Text = "Yanıt";
-            sayac.Text = qwen ? "Konu seçiliyor ve yerel Qwen bekleniyor…" : "Yanıt hazırlanıyor…";
+            sayac.Text = "Yanıt hazırlanıyor…";
             try
             {
                 var yanit = await asistan.SorAsync(metin, qwen, ct);
@@ -57,7 +57,7 @@ public partial class AsistanPaneli : XtraUserControl
                 string guncel = "";
                 if (yanit.Konu != null)
                 {
-                    try { guncel = await ozet(yanit.Konu, ct); }
+                    try { guncel = await ozet(yanit.Konu, yanit.Tercih, ct); }
                     catch (HesapHatasi e) { guncel = $"Güncel bilgiler alınamadı. {e.Message}"; }
                 }
                 ct.ThrowIfCancellationRequested();

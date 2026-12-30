@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Kiralama.Core/Kiralama.Core.csproj" />
     <EmbeddedResource Include="*.tsv" />
     <EmbeddedResource Include="deney.json" />
   </ItemGroup>
