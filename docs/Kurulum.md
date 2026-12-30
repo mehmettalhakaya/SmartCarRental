@@ -28,7 +28,7 @@ Hızlı yanıt için ek model gerekmez. **Qwen ile açıkla** ve **Deneyi tekrar
 
 ## Yerel kurulum
 
-v1.2.0 Setup ve ZIP paketleri yerel API seçimini destekler. Express sunucusu ve veritabanı pakete dahil değildir. Yerel hesaplar ve araçlar yalnızca bu bilgisayardaki veritabanında tutulur. Gerçek site parolanızı kullanmayın. **Yerel sunucu e-posta göndermez.** Şifre sıfırlama bağlantısı gizlenir ve API bu isteğe 503 döndürür.
+v1.2.0 ve sonraki sürümlerin Setup ve ZIP paketleri yerel API seçimini destekler. Express sunucusu ve veritabanı pakete dahil değildir. Yerel hesaplar ve araçlar yalnızca bu bilgisayardaki veritabanında tutulur. Gerçek site parolanızı kullanmayın. **Yerel sunucu e-posta göndermez.** Şifre sıfırlama bağlantısı gizlenir ve API bu isteğe 503 döndürür.
 
 ### 1. Kaynakları ve bağımlılıkları hazırlayın
 
@@ -83,7 +83,7 @@ $env:SMARTCAR_API = 'http://127.0.0.1:5138/api/'
 dotnet run --project src/Kiralama.Win -c Release --no-build
 ```
 
-v1.2.0 paketini kullanıyorsanız yukarıdaki ilk satırla adresi ayarlayın. İkinci satır yerine aynı PowerShell oturumunda ZIP’i çıkardığınız klasörden `.\Kiralama.Win.exe` çalıştırın. Varsayılan konuma kurulan Setup için `& "$env:LOCALAPPDATA\Programs\SmartCarRental\Kiralama.Win.exe"` kullanın.
+Hazır paketi kullanıyorsanız yukarıdaki ilk satırla adresi ayarlayın. İkinci satır yerine aynı PowerShell oturumunda ZIP’i çıkardığınız klasörden `.\Kiralama.Win.exe` çalıştırın. Varsayılan konuma kurulan Setup için `& "$env:LOCALAPPDATA\Programs\SmartCarRental\Kiralama.Win.exe"` kullanın.
 
 Giriş ekranında **Yerel demo** yazısını kontrol edin. Bu ayar yalnızca o PowerShell penceresinden açılan uygulamaya geçer. Visual Studio zaten açıksa onun yerine yukarıdaki komutu kullanın.
 

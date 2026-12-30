@@ -8,7 +8,7 @@
 
 </div>
 
-SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmetler dahil ne kadar ödeyeceğinizi gösterir. Kiralama asistanına **“En ucuz araç hangisi?”** diye sorduğunuzda son aramanızdaki gerçek fiyatları karşılaştırır. Yönetici panelinde filoyu düzenleyebilir ve asistanın token tüketimini ölçebilirsiniz.
+SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmetler dahil ne kadar ödeyeceğinizi gösterir. Kiralama asistanına **“En pahalı araç hangisi?”** veya **“En ucuz araç hangisi?”** diye sorabilirsiniz. Asistan müşteriler için son aramadaki müsait araçları, yöneticiler için tüm filoyu karşılaştırır. Yönetici panelinde filoyu düzenleyebilir ve asistanın token tüketimini ölçebilirsiniz.
 
 ![Araç seçimi, çocuk koltuğu ekleme, hızlı fiyat yanıtı, yönetici araması ve token grafikleri](docs/gorseller/kullanim.gif)
 
@@ -68,7 +68,7 @@ Yeni deney veya Qwen açıklaması için Ollama’yı çalıştırıp `ollama pu
 
 ## Kaynak koddan çalıştırma
 
-**İnternetsiz demo** için [yerel kurulum adımlarını](docs/Kurulum.md#yerel-kurulum) izleyin. v1.2.0 paketleri yerel Express ve MySQL 8.4 ile çalışabilir. Yerel sunucuyu kaynak kodundan ayrı olarak kurun. İlk indirme için internet gerekir.
+**İnternetsiz demo** için [yerel kurulum adımlarını](docs/Kurulum.md#yerel-kurulum) izleyin. v1.2.0 ve sonraki sürümler yerel Express ve MySQL 8.4 ile çalışabilir. Yerel sunucuyu kaynak kodundan ayrı olarak kurun. İlk indirme için internet gerekir.
 
 1. Windows’ta Visual Studio 2026, **.NET masaüstü geliştirme** iş yükü ve .NET 10 SDK’yı kurun. DevExpress WinForms **26.1.5** paketlerine erişimi ve lisansınızı kontrol edin.
 2. Depoyu klonlayıp `Kiralama.slnx` çözümünü açın. Başlangıç projesini **Kiralama.Win** seçin ve **F5** tuşuna basın.
@@ -93,7 +93,7 @@ Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` il
 
 ## Doğrulama
 
-v1.2.0 Release derlemesinde 115 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
+v1.2.1 Release derlemesinde 136 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Önceki canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
 
 ## Proje dosyaları
 
