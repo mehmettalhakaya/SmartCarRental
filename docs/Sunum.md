@@ -18,7 +18,7 @@ Beş dakikalık prova için [yerel kurulumu](Kurulum.md#yerel-kurulum) önceden 
 
 ## 4. Bir dakikada asistan
 
-Son aramadan sonra “En ucuz araç hangisi?” sorusunu **Hızlı yanıt** ile çalıştırın. Güncel fiyatların kaynağını ve sıfır token sayacını gösterin. Yöneticiye geçin. **Rezervasyonlar** listesindeki kaydı ve **Kazalar** listesinden önceden hazırladığınız bir örnek fotoğrafı açın. Ollama hazırsa “Kaza fotoğrafı hangi formatta olmalı?” sorusunu Qwen ile açıklatın. “Kuantum fiziği” sorusuyla gereksiz çağrının nasıl önlendiğini gösterin.
+Son aramadan sonra “En pahalı araç hangisi?” sorusunu **Hızlı yanıt** ile çalıştırın. Hesaplanan tutarı ve sıfır token sayacını gösterin. Soruyu değiştirmeden **Qwen ile açıkla** düğmesine basın. Fiyatı C# karşılaştırır, Qwen sonucu açıklar. Ollama’nın bildirdiği giriş ve çıkış tokenlarını ve iki yanıtın sürelerini karşılaştırın. “Kuantum fiziği” sorusuyla gereksiz çağrının nasıl önlendiğini gösterin. Yöneticiye geçin. **Rezervasyonlar** listesindeki kaydı ve **Kazalar** listesinden önceden hazırladığınız bir örnek fotoğrafı açın.
 
 ## 5. Son 75 saniyede ölçüm ve sınırlar
 

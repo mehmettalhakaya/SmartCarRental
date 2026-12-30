@@ -75,7 +75,7 @@ public class AsistanTestleri
     [Theory]
     [InlineData("En ucuz araç hangisi?", false, "ucret")]
     [InlineData("En pahalı araç hangisi?", false, "ucret")]
-    [InlineData("En pahalı araç hangisi?", true, "ucret")]
+    [InlineData("En pahalı araç hangisi?", true, "ucret")] // Fiyat kaynağı bağlanmadığında tahmin istenmez.
     [InlineData("En ucuz cep telefonunu bul", true, null)]
     [InlineData("Rezervasyonlarım nerede?", false, "kayit")]
     [InlineData("kuantum fiziği", true, null)]
@@ -87,6 +87,92 @@ public class AsistanTestleri
         Assert.Empty(dil.Istekler);
         Assert.Equal(0, yanit.Giris);
         Assert.Equal(0, yanit.Cikis);
+    }
+
+    [Theory]
+    [InlineData("en pahalı", FiyatTercihi.EnPahali, "En pahalı · Volkswagen Passat · Günlük 2.700,00 TL")]
+    [InlineData("En ucuz araç hangisi?", FiyatTercihi.EnUcuz, "En ucuz · Fiat Egea · Günlük 200,00 TL")]
+    [InlineData("En ucuz ve en pahalı araçlar?", FiyatTercihi.Ikisi, "En ucuz · Fiat Egea · 200 TL\r\nEn pahalı · Volkswagen Passat · 2700 TL")]
+    public async Task AyniFiyatiHizliYanitDogrudanGosterirQwenBirKezAciklar(
+        string soru, FiyatTercihi beklenen, string sonuc)
+    {
+        var dil = new Model();
+        var asistan = new KiralamaAsistani(dil);
+        int sorgular = 0;
+        Task<string> Ozet(string konu, FiyatTercihi tercih, CancellationToken ct)
+        {
+            Assert.Equal("ucret", konu);
+            Assert.Equal(beklenen, tercih);
+            sorgular++;
+            return Task.FromResult(sonuc);
+        }
+        var hizli = await asistan.SorAsync(soru, false, default, Ozet);
+        Assert.Empty(dil.Istekler);
+        Assert.Equal(0, hizli.Giris);
+        Assert.Equal(0, hizli.Cikis);
+        Assert.Equal(sonuc, hizli.Guncel);
+        var qwen = await asistan.SorAsync(soru, true, default, Ozet);
+        Assert.Equal(2, sorgular);
+        Assert.Equal(sonuc, Assert.Single(dil.Istekler).Bilgi);
+        Assert.Equal(hizli.Guncel, qwen.Guncel);
+        Assert.Equal(beklenen, qwen.Tercih);
+        Assert.Equal("Örnek yanıt", qwen.Aciklama);
+        Assert.Equal(sonuc.Contains('\n') ? 400 : 100, qwen.Giris);
+        Assert.Equal(24, qwen.Cikis);
+    }
+
+    [Fact]
+    public async Task FiyatAlinamazsaQwenTahminYapmaz()
+    {
+        var dil = new Model();
+        var yanit = await new KiralamaAsistani(dil).SorAsync("En pahalı araç hangisi?", true, default,
+            (_, _, _) => throw new HesapHatasi("Siteye erişilemiyor."));
+        Assert.Equal("ucret", yanit.Konu);
+        Assert.Empty(dil.Istekler);
+        Assert.Contains("Siteye erişilemiyor", yanit.Guncel);
+        Assert.Equal(0, yanit.Giris);
+        Assert.Equal(0, yanit.Cikis);
+    }
+
+    [Fact]
+    public async Task OllamaKapaliysaFiyatKorunurSayacSifirGostermez()
+    {
+        var dil = new Model(new HttpRequestException());
+        const string sonuc = "En pahalı · Volkswagen Passat · Günlük 2.700,00 TL";
+        var yanit = await new KiralamaAsistani(dil).SorAsync("en pahalı", true, default,
+            (_, _, _) => Task.FromResult(sonuc));
+        Assert.Single(dil.Istekler);
+        Assert.Equal(sonuc, yanit.Guncel);
+        Assert.Null(yanit.Aciklama);
+        Assert.Null(yanit.Giris);
+        Assert.Null(yanit.Cikis);
+    }
+
+    [Fact]
+    public async Task GecmisOzetiModeleGitmez()
+    {
+        var dil = new Model();
+        const string kayit = "Özel rezervasyon kaydı";
+        var yanit = await new KiralamaAsistani(dil).SorAsync("Rezervasyonlarım nerede?", true, default,
+            (_, _, _) => Task.FromResult(kayit));
+        Assert.Equal(kayit, yanit.Guncel);
+        var istek = Assert.Single(dil.Istekler);
+        Assert.Equal(yanit.Kaynak, istek.Bilgi);
+        Assert.DoesNotContain(kayit, istek.Bilgi + istek.Soru);
+    }
+
+    [Fact]
+    public async Task FiyatGelirkenIptalEdilirseQwenCagrilmaz()
+    {
+        var dil = new Model();
+        using var iptal = new CancellationTokenSource();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            new KiralamaAsistani(dil).SorAsync("en pahalı", true, iptal.Token, (_, _, _) =>
+            {
+                iptal.Cancel();
+                return Task.FromResult("En pahalı araç");
+            }));
+        Assert.Empty(dil.Istekler);
     }
 
     [Fact]

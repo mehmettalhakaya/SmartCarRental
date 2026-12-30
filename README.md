@@ -39,7 +39,9 @@ Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](h
 
 ## Asistan ne kadar token kullanıyor?
 
-**Hızlı yanıt** 249 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısını kullanır. Model yedi kiralama konusundan birini seçer veya soruyu reddeder. Hızlı yanıt dil modeli çağırmaz. **Qwen ile açıkla** seçeneği, ilgili rehber bölümünü soruyla birlikte yerel modele gönderir. Kişisel kayıtlar ve fiyatlar uygulamada işlenir.
+**Hızlı yanıt** dil modeli çağırmaz. “En pahalı araç hangisi?” sorusunu önce bu düğmeyle, sonra **Qwen ile açıkla** ile deneyin. İki durumda da günlük fiyatları C# karşılaştırır. İkinci düğme, hesaplanan özeti yerel Qwen modeline açıklatır ve Ollama’nın bildirdiği giriş ve çıkış tokenlarını gösterir.
+
+Diğer sorularda 249 Türkçe örnekle eğitilen TF-IDF sınıflandırıcısı yedi kiralama konusundan birini seçer veya soruyu reddeder. Qwen açıklaması istendiğinde soru ve ilgili rehber bölümü yerel modele gönderilir. Hesap bilgileri ve rezervasyon geçmişi model isteğine eklenmez.
 
 Her biri yedi konudan birine ait 28 soruyu aynı model ve ayarlarla iki kez sorduk. Birinde tüm rehberi, diğerinde yalnızca seçilen bölümü gönderdik. 14 soruda önce kısa bölümü kullandık.
 
@@ -93,7 +95,7 @@ Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` il
 
 ## Doğrulama
 
-v1.2.1 Release derlemesinde 136 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Önceki canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
+v1.2.2 Release derlemesinde 143 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Önceki canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
 
 ## Proje dosyaları
 

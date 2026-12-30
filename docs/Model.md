@@ -2,14 +2,16 @@
 
 Her iki panelden **Kiralama asistanı** menüsünü açın. Ana sayfadaki arama aralığı ve araç seçimi fiyat hesabını belirler. Asistan serbest metindeki tarihleri ayrıştırmaz. Örneğin üç günlük fiyat için ana sayfada üç günlük arama yapıp “En ucuz araç hangisi?” diye sorun.
 
-“En pahalı araç hangisi?” ve “En ucuz araç hangisi?” gibi açık karşılaştırma sorularını asistan TF-IDF sınıflandırmasından önce tanır. İki düğmede de C# güncel günlük bedelleri karşılaştırır ve eşit fiyatlı modelleri birlikte gösterir. Yönetici tüm filoyu, müşteri son aramasındaki müsait araçları ve ek hizmetler hariç dönem toplamını görür. Bu sorular için Qwen çağrılmaz ve token tüketilmez. Aşağıdaki doğruluk ölçümleri yalnızca TF-IDF modeline aittir.
+“En pahalı araç hangisi?” ve “En ucuz araç hangisi?” gibi açık karşılaştırma sorularını asistan TF-IDF sınıflandırmasından önce tanır. İki düğmede de C# güncel günlük bedelleri karşılaştırır ve eşit fiyatlı modelleri birlikte gösterir. Yönetici tüm filoyu, müşteri son aramasındaki müsait araçları ve ek hizmetler hariç dönem toplamını görür.
+
+**Hızlı yanıt** bu sonucu sıfır tokenla gösterir. **Qwen ile açıkla** aynı hesabı ekrana getirir ve yerel modele yalnızca karşılaştırma özetini ve kısa bir açıklama talimatını gönderir. Ollama yanıt verirse açıklama ile gerçek giriş ve çıkış tokenları görünür. Ollama kapalıysa hesap ekranda kalır ve sayaç alınamadığı belirtilir. Fiyat sorgusu başarısız olursa modelden tahmin istenmez. Aşağıdaki doğruluk ölçümleri yalnızca TF-IDF modeline aittir.
 
 Diğer sorularda düğmeler şöyle çalışır.
 
 - **Hızlı yanıt** veya Enter, yerel konu modelini ve rehberi kullanır. Dil modeli çağrısı yapmaz.
 - **Qwen ile açıkla**, soru ve seçilen tek rehber metniyle bilgisayardaki Ollama'ya bir istek gönderir. Soruya şifre veya kişisel bilgi yazmayın. Kaynak, üretilen açıklamanın altında görünür. Qwen hata yapabilir. Ollama yanıt vermezse rehber kullanılır, ölçülemeyen token sayısı sıfır sayılmaz.
 - **Durdur** isteği iptal eder. Menü değişince de bekleyen istek durur. Uygulama sohbet geçmişini dosyaya kaydetmez.
-- Müşteri kendi aralığındaki fiyatları, seçili hizmetleri ve kendi geçmişinin özetini görebilir. Yönetici filo, hasar ve rezervasyon özetlerini görür. Güncel veriler için site bağlantısı gerekir. Uygulama mevcut rolün okuma API'sini kullanır, sonucu C# ile hesaplar ve yanıta ekler. Bu kayıtlar ve oturum belirteci model isteğine eklenmez. Asistan işlem yapamaz.
+- Müşteri kendi aralığındaki fiyatları, seçili hizmetleri ve kendi geçmişinin özetini görebilir. Yönetici filo, hasar ve rezervasyon özetlerini görür. Güncel veriler için site bağlantısı gerekir. Uygulama mevcut rolün okuma API'sini kullanır, sonucu C# ile hesaplar ve yanıta ekler. Ham kayıtlar, hesap bilgileri, rezervasyon geçmişi ve oturum belirteci model isteğine eklenmez. Asistan işlem yapamaz.
 
 ![Kullanıcı için hızlı fiyat yanıtı](gorseller/asistan.png)
 ![Örnek kayıtlar ve yerel Qwen açıklaması](gorseller/qwen.png)

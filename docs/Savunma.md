@@ -167,7 +167,7 @@ En yüksek puan 0,21’in altındaysa, ilk iki puanın farkı 0,03’ten küçü
 <details>
 <summary>17. RAG burada nasıl işliyor?</summary>
 
-Konu belirlendikten sonra rehberden o konuya ait tek metin seçilir. Qwen seçeneğinde soru ve bu metin yerel modele gider. Kullanıcının kayıtlarını uygulama ayrıca alır. Fiyatı dil modeli hesaplamaz.
+Genel sorularda konu belirlendikten sonra rehberden o konuya ait tek metin seçilir. Qwen seçeneğinde soru ve bu metin yerel modele gider. En ucuz veya en pahalı araç sorulduğunda günlük ücretleri C# karşılaştırır. Hızlı yanıt sonucu doğrudan gösterir. Qwen seçeneği ise karşılaştırma özetini yerel modele açıklatır. Hesap bilgileri ve rezervasyon geçmişi modele gönderilmez.
 
 [AsistanYaniti.cs](../src/Kiralama.Ai/AsistanYaniti.cs)
 

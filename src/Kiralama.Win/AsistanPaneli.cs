@@ -52,18 +52,23 @@ public partial class AsistanPaneli : XtraUserControl
             sayac.Text = "Yanıt hazırlanıyor…";
             try
             {
-                var yanit = await asistan.SorAsync(metin, qwen, ct);
-                ct.ThrowIfCancellationRequested();
-                string guncel = "";
-                if (yanit.Konu != null)
+                async Task<string> OzetGetir(string baslik, FiyatTercihi tercih, CancellationToken iptal)
                 {
-                    try { guncel = await ozet(yanit.Konu, yanit.Tercih, ct); }
-                    catch (HesapHatasi e) { guncel = $"Güncel bilgiler alınamadı. {e.Message}"; }
+                    var guncel = await ozet(baslik, tercih, iptal);
+                    iptal.ThrowIfCancellationRequested();
+                    if (qwen)
+                    {
+                        konu.Text = Baslik(baslik);
+                        cevap.Text = guncel;
+                        sayac.Text = "Qwen açıklaması hazırlanıyor…";
+                    }
+                    return guncel;
                 }
+                var yanit = await asistan.SorAsync(metin, qwen, ct, OzetGetir);
                 ct.ThrowIfCancellationRequested();
                 konu.Text = yanit.Konu == null ? "Soruyu netleştirelim" : Baslik(yanit.Konu);
                 var bolumler = new List<string>();
-                if (!string.IsNullOrEmpty(guncel)) bolumler.Add(guncel);
+                if (!string.IsNullOrEmpty(yanit.Guncel)) bolumler.Add(yanit.Guncel);
                 if (yanit.Aciklama != null) bolumler.Add("Qwen açıklaması\r\n" + yanit.Aciklama);
                 bolumler.Add((yanit.Konu == null ? "" : "Kiralama rehberi\r\n") + yanit.Kaynak);
                 cevap.Text = string.Join("\r\n\r\n", bolumler);
