@@ -7,12 +7,13 @@
 1. [SmartCarRental-Windows-x64.zip](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip) dosyasını indirin. GitHub’ın eklediği **Source code** arşivlerinde çalıştırılabilir uygulama bulunmaz.
 2. ZIP’e sağ tıklayıp **Tümünü ayıkla** seçeneğini kullanın. Yazma izniniz olan boş bir klasör seçin.
 3. Çıkardığınız klasörde **Kiralama.Win.exe** dosyasını açın. DLL dosyalarını ve alt klasörleri birlikte tutun.
-4. Güncellemek için uygulamayı kapatıp yeni sürümü ayrı bir klasöre çıkarın. Kaldırmak için taşınabilir klasörü silebilirsiniz.
+4. Masaüstü kısayolu isterseniz `KisayolOlustur.ps1` dosyasına sağ tıklayıp **PowerShell ile çalıştır** seçeneğini kullanın. Windows 11’de önce **Daha fazla seçenek göster** gerekebilir. Kısayol, MTK Sedan simgesini doğrudan uygulamadan alır.
+5. Yeni sürümü ayrı bir klasöre çıkarırsanız veya mevcut klasörü taşırsanız betiği yeni konumda tekrar çalıştırın. Kaldırmak için taşınabilir klasörü ve oluşturduğunuz kısayolu silebilirsiniz.
 
 ## Kurulum yardımcısı
 
 1. [SmartCarRental-Setup.exe](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) dosyasını çalıştırın. Paket imzasızdır. Dosyanın SHA-256 değerini [sürüm sayfasındaki](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest) değerle karşılaştırabilirsiniz.
-2. **Sonraki** ile ilerleyin. Varsayılan dizin `%LOCALAPPDATA%\Programs\SmartCarRental` olup yaklaşık 350 MB boş alan gerekir.
+2. **Sonraki** ile ilerleyin. Varsayılan dizin `%LOCALAPPDATA%\Programs\SmartCarRental` olup yaklaşık 350 MB boş alan gerekir. İsterseniz **Masaüstü simgesi oluşturulsun** kutusunu işaretleyin.
 3. **Kur** ve **Bitti** adımlarından sonra Başlat menüsünde **SmartCarRental** arayın.
 4. Kaldırmak için Windows **Ayarlar → Uygulamalar → Yüklü uygulamalar** ekranını kullanın.
 
@@ -119,4 +120,4 @@ Visual Studio 2026, .NET 10 SDK, DevExpress WinForms 26.1.5, PowerShell 7 ve Tü
 pwsh -File ./setup/Paketle.ps1 -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 ```
 
-Betik her derlemede ayrı bir yayın klasörü açar. Aynı klasörden `artifacts/SmartCarRental-Setup.exe` ve `artifacts/SmartCarRental-Windows-x64.zip` üretir, iki dosyanın SHA-256 değerini gösterir.
+Betik her derlemede ayrı bir yayın klasörü açar. Aynı klasörden `artifacts/SmartCarRental-Setup.exe` ve `artifacts/SmartCarRental-Windows-x64.zip` üretir, iki dosyanın SHA-256 değerini gösterir. ZIP paketine ayrıca [kısayol betiğini](../setup/KisayolOlustur.ps1) ekler. Betik kısayolu kullanıcının bilgisayarında oluşturur.

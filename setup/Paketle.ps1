@@ -20,5 +20,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $portable = Join-Path $root 'artifacts\SmartCarRental-Windows-x64.zip'
 $tempZip = $publish + '.zip'
 [System.IO.Compression.ZipFile]::CreateFromDirectory($publish, $tempZip)
+$zip = [System.IO.Compression.ZipFile]::Open($tempZip, 'Update')
+try {
+    $kisayol = Join-Path $PSScriptRoot 'KisayolOlustur.ps1'
+    [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $kisayol, 'KisayolOlustur.ps1')
+}
+finally { $zip.Dispose() }
 Move-Item -LiteralPath $tempZip -Destination $portable -Force
 Get-FileHash -LiteralPath $portable -Algorithm SHA256

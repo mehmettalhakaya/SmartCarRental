@@ -18,8 +18,8 @@ SmartCarRental, seçtiğiniz tarihlerde müsait araçları listeler ve ek hizmet
 
 | Windows x64 | Nasıl açılır? |
 | --- | --- |
-| [**Kurulum yardımcısı**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) | `SmartCarRental-Setup.exe` dosyasını çalıştırın. Ardından Başlat menüsünden **SmartCarRental** uygulamasını açın. |
-| [**Taşınabilir ZIP**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip) | Arşivin tamamını bir klasöre çıkarın. Klasördeki **`Kiralama.Win.exe`** dosyasını açın ve DLL dosyalarını yerinde bırakın. |
+| [**Kurulum yardımcısı**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Setup.exe) | `SmartCarRental-Setup.exe` dosyasını çalıştırın. Kurulum sırasında masaüstü kısayolunu seçebilir veya uygulamayı Başlat menüsünden açabilirsiniz. |
+| [**Taşınabilir ZIP**](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest/download/SmartCarRental-Windows-x64.zip) | Arşivin tamamını bir klasöre çıkarın. **`Kiralama.Win.exe`** dosyasını açın. İsteğe bağlı [masaüstü kısayolu](docs/Kurulum.md#kurulumsuz-zip) için `KisayolOlustur.ps1` dosyasını PowerShell ile çalıştırın. |
 
 Her iki pakette de .NET 10 çalışma zamanı bulunur. [Sürüm sayfasındaki](https://github.com/mehmettalhakaya/SmartCarRental/releases/latest) **Source code** arşivleri geliştiriciler içindir. Kurulum dosyası imzasızdır. SHA-256 değerleri sürüm notlarında yer alır.
 
@@ -95,7 +95,7 @@ Varsayılan API adresi `https://mtkaya.me/api/` olarak kalır. `SMARTCAR_API` il
 
 ## Doğrulama
 
-v1.2.2 Release derlemesinde 143 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Önceki canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
+v1.2.3 Release derlemesinde 143 .NET ve 32 site testi geçti. [Yerel MySQL testleri](docs/Kiralama.md) rezervasyon çakışmasını, ücret hesabını ve fotoğraf erişimini denetler. [Önceki canlı API kontrollerinde](docs/Yonetim.md#canlı-api-kontrolleri) geçici hesaplar kullanıldı.
 
 ## Proje dosyaları
 
